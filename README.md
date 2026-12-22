@@ -20,7 +20,9 @@ Open live site or any static server. Tick consent, run success / reject / tamper
 - Conformance table: `docs/CONFORMANCE.md`
 - Integrate a seller: `docs/INTEGRATION.md`, example `examples/independent-seller/` (same-team example, not third-party claim)
 - Manifest & Network Validator (structural checks only): `docs/CHECKER.md`
-- Impact protocol, no invented results: `docs/IMPACT-EXPERIMENT.md`
+- Independent seller deployment (separate repo/origin, same team — not third-party): Northwind Data Seller, cross-origin peer `https://cdn.jsdelivr.net/gh/phuoclh123/proofpay-independent-seller@main/northwind-seller`
+- 68 automated demo transactions log (not users/revenue): `docs/AUTOMATED-TRANSACTIONS.md`, `data/automated-transactions-68.json`
+- User experiment protocol + internal pilot, no invented results: `docs/USER-EXPERIMENT.md`, `docs/IMPACT-EXPERIMENT.md`
 - Video script: `docs/VIDEO-SCRIPT.md`
 - Tests: `node tests/test_runtime.mjs`
 
