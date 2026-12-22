@@ -1,1 +1,53 @@
-{"metadata":{"description":"Dataset seller peer","front_man":"seller_front","name":"proofpay-seller"},"runtime_limits":{"max_depth":2,"max_invocations":6,"max_remote_calls":0,"timeout_ms":10000},"sly_data":{"allow_downstream":[],"deny_by_default":true},"tools":[{"function":{"description":"Quote and deliver dataset-v1","parameters":{"properties":{"budget_usd":{"type":"number"}},"required":["budget_usd"],"type":"object"}},"instructions":"Quote honestly, deliver only after buyer policy accepts, include proof hash and attestation.","name":"seller_front","tools":["catalog_agent"]},{"function":{"description":"Publish offers with price, schema, freshness and proof"},"instructions":"Do not request private context or credentials.","name":"catalog_agent","tools":[]}]}
+{
+  "metadata": {
+    "description": "Dataset seller peer",
+    "front_man": "seller_front",
+    "name": "proofpay-seller",
+    "execution": {
+      "type": "browser-module",
+      "module": "seller-agent.js",
+      "entry": "executeSellerFront"
+    }
+  },
+  "runtime_limits": {
+    "max_depth": 2,
+    "max_invocations": 6,
+    "max_remote_calls": 0,
+    "timeout_ms": 10000
+  },
+  "sly_data": {
+    "allow_downstream": [],
+    "deny_by_default": true
+  },
+  "tools": [
+    {
+      "function": {
+        "description": "Quote and deliver dataset-v1",
+        "parameters": {
+          "properties": {
+            "budget_usd": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "budget_usd"
+          ],
+          "type": "object"
+        }
+      },
+      "instructions": "Quote honestly, deliver only after buyer policy accepts, include proof hash and attestation.",
+      "name": "seller_front",
+      "tools": [
+        "catalog_agent"
+      ]
+    },
+    {
+      "function": {
+        "description": "Publish offers with price, schema, freshness and proof"
+      },
+      "instructions": "Do not request private context or credentials.",
+      "name": "catalog_agent",
+      "tools": []
+    }
+  ]
+}
