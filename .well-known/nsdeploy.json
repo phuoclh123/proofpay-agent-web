@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "exports": [
+    {
+      "network": "proofpay-buyer",
+      "manifest": "../agent-manifest.json"
+    },
+    {
+      "network": "proofpay-seller",
+      "manifest": "../seller/agent-manifest.json"
+    }
+  ]
+}
