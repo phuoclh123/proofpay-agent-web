@@ -25,3 +25,19 @@ assert.equal(runScenario('reject').decision,'REJECTED');
 assert.equal(runScenario('tamper').decision,'BLOCKED');
 assert.equal(siteActions[0].effect,'read');
 console.log('SCENARIOS PASS');
+import {executePeer,evaluateOffers,verifyIntegrityTag} from '../runtime.js';
+import {executeSellerFront} from '../seller/seller-agent.js';
+const resp=await executeSellerFront({need:'x',now});
+assert.equal(resp.front_agent,'seller_front'); assert.equal(resp.offers.length,3);
+assert.deepEqual(resp.offers.map(o=>o.price_usd),[4,15,9]);
+for(const [budget,decision,acceptedId] of [[1,'REJECTED',null],[5,'REJECTED',null],[9,'ACCEPTED','proofpay-seller'],[10,'ACCEPTED','proofpay-seller']]){
+ const r=evaluateOffers(resp.offers,{budget,now}); assert.equal(r.decision,decision,'budget '+budget); assert.equal(r.accepted?.id||null,acceptedId,'budget '+budget);
+}
+assert.equal(await verifyIntegrityTag(resp.attestation,resp.dataset_sha256),true);
+const peer={base:new URL('../seller/',import.meta.url).href,network:sellerN};
+const resp2=await executePeer(peer,{need:'x',now},true); assert.equal(resp2.offers[2].price_usd,9);
+await assert.rejects(()=>executePeer(peer,{need:'x'},false),/consent/);
+const rootM=JSON.parse(fs.readFileSync(new URL('../agent-manifest.json',import.meta.url)));
+assert.equal(rootM.llm.byok.supported,false);
+assert.ok(rootM.peer_policy.allowed_origins.includes('explicit-user-approved-external-peer'));
+console.log('SELLER EXECUTION + BUDGETS 1/5/9/10 PASS');
