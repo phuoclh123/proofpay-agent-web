@@ -1,1 +1,40 @@
-{"links":"links.json","llm":{"byok":{"protocol":"openai-compatible","supported":true},"default_model":"policy-runtime-v1","default_router":"deterministic-local"},"networks":[{"description":"Buyer, policy, verifier and audit agents","front_man":"buyer_front","hocon":"proofpay-buyer.network.json","name":"proofpay-buyer"},{"description":"Dataset seller peer network","front_man":"seller_front","hocon":"../seller/proofpay-seller.network.json","name":"proofpay-seller"}],"peer_policy":{"allowed_origins":["self"],"consent":"explicit-before-contact","private_context":"deny-by-default"},"site":{"description":"Trusted agent commerce in the browser","name":"ProofPay Agent Web"},"version":1}
+{
+  "links": "links.json",
+  "llm": {
+    "byok": {
+      "supported": false,
+      "status": "not-implemented",
+      "note": "Deterministic policy runtime only; no LLM inference or BYOK call in this demo."
+    },
+    "default_model": "policy-runtime-v1",
+    "default_router": "deterministic-local"
+  },
+  "networks": [
+    {
+      "description": "Buyer, policy, verifier and audit agents",
+      "front_man": "buyer_front",
+      "hocon": "proofpay-buyer.network.json",
+      "name": "proofpay-buyer"
+    },
+    {
+      "description": "Dataset seller peer network",
+      "front_man": "seller_front",
+      "hocon": "../seller/proofpay-seller.network.json",
+      "name": "proofpay-seller"
+    }
+  ],
+  "peer_policy": {
+    "allowed_origins": [
+      "self",
+      "explicit-user-approved-external-peer"
+    ],
+    "consent": "explicit-before-contact",
+    "private_context": "deny-by-default",
+    "external_peer_note": "External peer only when user types its URL and ticks consent; CORS required."
+  },
+  "site": {
+    "description": "Trusted agent commerce in the browser",
+    "name": "ProofPay Agent Web"
+  },
+  "version": 1
+}
