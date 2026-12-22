@@ -253,13 +253,13 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;bac
   </section>
 
   <footer>
-    <span>ProofPay Agent Web · Cognizant Open Agentic Web</span>
+    <span>ProofPay Agent Web · Cognizant Open Agentic Web · Build: proofpay-agent-web/2026-12-22-p0p1-v2</span>
     <span><a href="docs/CONFORMANCE.md">Conformance evidence</a> · <a href="docs/CHECKER.md">Validator docs</a> · <a href="LICENSE">MIT License</a></span>
   </footer>
 </main>
 
 <script type="module">
-import {loadPeer,executePeer,evaluateOffers,policyCheck,verifyIntegrityTag,sha256,canonical,redact,checkerReport,validateManifest,validateNetwork} from './runtime.js';
+import {loadPeer,executePeer,evaluateOffers,policyCheck,verifyIntegrityTag,sha256,canonical,redact,checkerReport,validateManifest,validateNetwork,buildReceipt,BUILD_VERSION} from './runtime.js';
 const $=id=>document.getElementById(id);
 const steps=$('steps');
 const runButtons=[$('run'),$('tamper'),$('reject'),$('scenario-success'),$('scenario-reject'),$('scenario-tamper')];
@@ -301,11 +301,11 @@ async function run(tamper=false){
       setStage('discover','blocked');
       document.querySelector('.consent').classList.add('attention');$('consent').focus();
       setDecision('BLOCKED','Peer contact blocked','Consent was not given, so no peer was contacted.');
-      $('receipt').textContent='Blocked: consent not given. Peer was not contacted.';
+      $('receipt').textContent=JSON.stringify(buildReceipt({decision:'BLOCKED',reason:'Explicit consent is required before contacting the peer agent.',need:$('need').value,budget}),null,2);
       return;
     }
     setStage('discover','running');
-    const peer=await loadPeer($('peerUrl').value.trim()||'seller/proofpay-seller',true);
+    const typedPeer=$('peerUrl').value.trim();const peer=await loadPeer(typedPeer||'seller/proofpay-seller',true,{explicitExternal:!!typedPeer});
     $('metricPeer').textContent=peer.entry.name;
     step('Peer manifest loaded after consent',true,'EVIDENCE',peer.entry.name+(peer.external_origin?' · '+peer.external_origin:' · same-origin seller manifest'));
     step('Peer network validated',true,'EVIDENCE','front agent: '+peer.network.metadata.front_man);
@@ -318,7 +318,7 @@ async function run(tamper=false){
     if(!accepted){
       setStage('evaluate','blocked');setStage('trust','blocked');
       setDecision('REJECTED','No offer passed policy','Seller prices are independent of buyer budget; no offer satisfied policy.');
-      $('receipt').textContent='Fail closed: no offer passed policy. Offers: '+response.offers.map(o=>o.id+' $'+o.price_usd).join(', ');
+      $('receipt').textContent=JSON.stringify(buildReceipt({decision:'REJECTED',reason:'no offer passed policy: '+evaluated.map(e=>e.offer.id+' ('+e.reasons.join(', ')+')').join('; '),need:$('need').value,budget,peer,response,now}),null,2);
       addHistory(new Date(now).toLocaleTimeString()+' — REJECTED — no offer in budget');
       return;
     }
@@ -334,23 +334,16 @@ async function run(tamper=false){
     step('Demo attestation integrity check '+(tagOk?'passed':'failed'),tagOk,'EVIDENCE','Public-label SHA-256 tag, not a digital signature.');
     const released=hashOk&&tagOk;
     setStage('verify',released?'passed':'blocked');setStage('trust',released?'passed':'blocked');
-    const receipt=redact({
-      type:'proofpay-audit-receipt/v1',need:$('need').value,budget_usd:budget,peer:peer.entry.name,
-      seller_front_agent:response.front_agent,offers:response.offers.map(o=>({id:o.id,price_usd:o.price_usd})),
-      offer:accepted.id,price_usd:accepted.price_usd,dataset_sha256:deliveredHash,
-      proof_sha256:accepted.proof_sha256,attestation_verdict:attestation.verdict,
-      attestation_note:'Demo integrity tag only; not a production digital signature.',
-      decision:released?'RELEASE':'BLOCKED',private_context_sent:[]
-    });
+    const receipt=buildReceipt({decision:released?'RELEASE':'VERIFICATION_FAILED',reason:released?'hash and demo integrity tag passed':'proof hash/integrity mismatch',need:$('need').value,budget,peer,response,accepted,deliveredHash,verification:{hash_match:hashOk,integrity_tag:tagOk,attestation_verdict:attestation.verdict},now});
     $('receipt').textContent=JSON.stringify(receipt,null,2);
-    setDecision(receipt.decision,released?'Verified delivery released':'Release blocked by verifier',released?'Hash and demo integrity tag passed. The audit receipt is ready.':'Proof did not match the commitment, so trust was not released.');
+    setDecision(released?'RELEASE':'BLOCKED',released?'Verified delivery released':'Release blocked by verifier',released?'Hash and demo integrity tag passed. The audit receipt is ready.':'Proof did not match the commitment, so trust was not released.');
     step(released?'Audit receipt released':'Release blocked by verifier',released,'DECISION',released?'RELEASE with redacted audit receipt.':'BLOCKED; trust was not released.');
-    addHistory(new Date(now).toLocaleTimeString()+' — '+receipt.decision+' — $'+accepted.price_usd.toFixed(2)+' — '+accepted.id);
+    addHistory(new Date(now).toLocaleTimeString()+' — '+(released?'RELEASE':'BLOCKED')+' — $'+accepted.price_usd.toFixed(2)+' — '+accepted.id);
   }catch(e){
     step(e.message,false,'DECISION','Fail closed; no trust released.');
     ['discover','evaluate','verify','trust'].forEach(n=>{const el=document.querySelector(`[data-stage="${n}"]`);if(el?.dataset.state==='running')setStage(n,'blocked');});
     setDecision('BLOCKED','Run failed closed',e.message);
-    $('receipt').textContent='Fail closed: '+e.message;
+    $('receipt').textContent=JSON.stringify(buildReceipt({decision:'PEER_ERROR',reason:redact(String(e.message||e)),need:$('need').value,budget:Number($('budget').value)}),null,2);
   }finally{
     runButtons.forEach(b=>b.disabled=false);
   }
@@ -382,7 +375,7 @@ $('check').onclick=async()=>{
     const result={manifest_errors:validateManifest(m),network_errors:validateNetwork(net),report};
     $('checkOut').textContent=JSON.stringify(result,null,2);
     $('scoreValue').textContent=report.score+'/'+report.total;
-    $('scoreText').textContent=report.score===report.total?'All 6 structural checks passed. This does not prove execution or full conformance.':'Some checks need attention. See the detailed report below.';
+    $('scoreText').textContent=report.score===report.total?'Structural PASS; execution NOT_TESTED, security/integrity/interoperability PARTIAL. Manual verification required.':'Some checks need attention. See the detailed report below.';
     $('scoreBox').classList.add('show');
   }catch(e){
     $('scoreValue').textContent='0';
