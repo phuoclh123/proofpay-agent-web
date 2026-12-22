@@ -13,10 +13,11 @@ Spec: https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_
 | Private context deny-by-default | manifests/networks `sly_data`, receipt `private_context_sent: []` | PASS |
 | Bounded execution | runtime_limits depth/invocations/timeout in networks | PASS |
 | Fail closed invalid/tamper/denied | scenarios reject/tamper, tests | PASS |
-| BYOK config, key never to peer | UI session-only field, not sent in demo; peer manifest cannot override | PARTIAL: deterministic default, no live LLM call claimed |
+| BYOK | `byok.supported:false`, field disabled | NOT IMPLEMENTED: deterministic only, no LLM inference claimed |
 | MCP/site action grounded capability | registered local site action `verify_delivery` schema/effect in UI/runtime | PARTIAL: no third-party MCP server |
-| Cross-origin peer | external peer URL loader + independent seller example; CORS required | PARTIAL: same-team example, no third-party claim |
-| Observable execution | steps, receipt, checker report, history | PASS |
+| Cross-origin peer | external peer only if user types URL + ticks consent (`explicit-user-approved-external-peer`), CORS required; seller front-agent module executed via `executePeer` | PARTIAL: same-team example, no third-party claim |
+| Seller front-agent execution | `seller/seller-agent.js` executed by buyer runtime, returns structured offers/dataset; prices independent of budget; budget tests 1/5/9/10 | PASS |
+| Observable execution | workflow stages follow real events, steps, receipt, validator report, history | PASS |
 | Video <2m entrant narrates | `docs/VIDEO-SCRIPT.md` | PENDING Le recording |
 
 Not claimed: autonomous LLM, real payment, users, revenue, third-party integration.

@@ -1,6 +1,8 @@
-# Standalone conformance/trust checker
+# Manifest & Network Validator
 
-Use in browser: paste manifest URL in ProofPay checker. Use in code:
+Structural checks only (6 checks). Passing does NOT prove full spec conformance, agent execution, or peer interoperability.
+
+Use in browser: paste manifest URL in ProofPay validator. Use in code:
 
 ```js
 import {validateManifest, validateNetwork, checkerReport} from './runtime.js';
