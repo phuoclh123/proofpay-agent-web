@@ -19,3 +19,9 @@ assert.equal(policyCheck({price_usd:4,schema:'dataset-v1',generated_at:now-3*360
 assert.ok(!JSON.stringify(redact({api_key:'sk-123456789'})).includes('sk-123456789'));
 assert.equal(checkerReport(buyerM,buyerN).score,6);
 console.log('ALL TESTS PASS (14 assertions)');
+import {runScenario,siteActions} from '../runtime.js';
+assert.equal(runScenario('success').decision,'RELEASE');
+assert.equal(runScenario('reject').decision,'REJECTED');
+assert.equal(runScenario('tamper').decision,'BLOCKED');
+assert.equal(siteActions[0].effect,'read');
+console.log('SCENARIOS PASS');
