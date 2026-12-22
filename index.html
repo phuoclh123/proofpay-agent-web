@@ -7,26 +7,29 @@
 .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:24px}@media(max-width:820px){.grid{grid-template-columns:1fr}}
 .card{background:#111827;border:1px solid #334155;border-radius:18px;padding:20px;box-shadow:0 20px 50px #0006}
 label{display:block;margin:14px 0 6px;color:#cbd5e1}input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #475569;background:#020617;color:#fff}
-button{margin-top:16px;padding:13px 18px;border:0;border-radius:12px;background:#38bdf8;color:#082f49;font-weight:800;cursor:pointer}
+button{min-height:44px;margin-top:16px;padding:13px 18px;border:0;border-radius:12px;background:#38bdf8;color:#082f49;font-weight:800;cursor:pointer}
 button.secondary{background:#1e293b;color:#e2e8f0;border:1px solid #475569}.step{padding:11px 0;border-bottom:1px solid #1e293b}.ok{color:#86efac}.bad{color:#fca5a5}.muted{color:#94a3b8}
 pre{white-space:pre-wrap;word-break:break-word;background:#020617;border:1px solid #1e293b;border-radius:12px;padding:14px;max-height:360px;overflow:auto}
 a{color:#7dd3fc}.small{font-size:13px;color:#94a3b8}
-</style></head><body><main class="wrap">
+@media(max-width:520px){.wrap{padding:18px 12px}button{width:100%}h1{font-size:34px}}:focus-visible{outline:3px solid #facc15;outline-offset:2px}</style></head><body><main class="wrap">
 <span class="badge">Cognizant Open Agentic Web · MVP Profile 0.3</span>
 <h1>Agents should prove delivery before trust is released.</h1>
-<p class="lead">ProofPay Agent Web is a browser-native trusted commerce network: a buyer agent discovers a peer seller, asks consent, applies policy, verifies proof and signed attestation, then produces a redacted audit receipt. No key required for the deterministic demo.</p>
+<p class="lead">Open commerce infrastructure for browser-native agents. A buyer discovers a seller, evaluates offers against explicit requirements, verifies delivery, and produces a human-readable receipt. Deterministic demo, no key required.</p>
 <div class="grid">
 <section class="card"><h2>Run trusted procurement</h2>
-<label>Need</label><input id="need" value="Fresh dataset-v1 market sample">
-<label>Budget (USD)</label><input id="budget" type="number" value="10" min="1">
+<label for="need">Dataset request</label><input id="need" value="Fresh dataset-v1 market sample">
+<label for="budget">Budget (USD)</label><input id="budget" type="number" value="10" min="1">
 <label><input id="consent" type="checkbox" style="width:auto"> I consent to load the peer seller network in this browser</label>
 <button id="run">Run buyer → peer seller</button>
 <button id="tamper" class="secondary">Test tampered proof (must fail)</button>
-<div id="steps"></div>
+<div role="group" aria-label="Scenarios"><button id="reject" class="secondary">Scenario: no offer in budget</button></div>
+<label for="peerUrl">External peer URL (optional, CORS required)</label><input id="peerUrl" placeholder="https://example.com/seller/independent-seller">
+<label for="byok">BYOK key (optional, session only, never sent to peer)</label><input id="byok" type="password" autocomplete="off" placeholder="Not required for deterministic demo">
+<div id="steps" aria-live="polite"></div><h3>Transaction history</h3><ul id="history"><li class="muted">No transactions yet.</li></ul>
 </section>
 <section class="card"><h2>Audit receipt</h2><pre id="receipt">Not run yet.</pre>
 <h2>Conformance / trust checker</h2>
-<label>Manifest URL</label><input id="manifestUrl" value="agents/agent-manifest.json">
+<label for="manifestUrl">Manifest URL</label><input id="manifestUrl" value="agents/agent-manifest.json">
 <button id="check" class="secondary">Check manifest</button><pre id="checkOut">Checker ready.</pre>
 <p class="small">Honest scope: deterministic policy agents, sample dataset, demo verifier signature in browser. Not autonomous LLM agents, no users/revenue claimed. Optional BYOK fields are not required and keys are never sent to peer sites.</p>
 <p><a href="agents/agent-manifest.json">Buyer manifest</a> · <a href="seller/agent-manifest.json">Seller peer manifest</a> · <a href="agents/links.json">Peer links</a></p>
@@ -40,7 +43,7 @@ async function run(tamper=false){
  try{
   const budget=Number($('budget').value); const consent=$('consent').checked;
   if(!consent){step('Consent required before peer contact',false);$('receipt').textContent='Blocked: consent not given. Peer was not contacted.';return;}
-  const peer=await loadPeer('seller/proofpay-seller',true); step('Peer manifest loaded after consent: '+peer.entry.name);
+  const peer=await loadPeer($('peerUrl').value.trim()||'seller/proofpay-seller',true); step('Peer manifest loaded after consent: '+peer.entry.name);
   step('Peer network validated: front agent '+peer.network.metadata.front_man);
   const now=Date.now(); const {dataset,hash,attestation}=await makeDataset(now);
   const offers=[
@@ -58,8 +61,11 @@ async function run(tamper=false){
   const receipt=redact({type:'proofpay-audit-receipt/v1',need:$('need').value,budget_usd:budget,peer:peer.entry.name,offer:accepted.id,price_usd:accepted.price_usd,dataset_sha256:deliveredHash,proof_sha256:accepted.proof_sha256,attestation_verdict:attestation.verdict,decision:released?'RELEASE':'BLOCKED',private_context_sent:[],api_key:'sk-demo-must-not-leak',timestamp:new Date(now).toISOString()});
   $('receipt').textContent=JSON.stringify(receipt,null,2);
   step(released?'Audit receipt released':'Release blocked by verifier',released);
+  const li=document.createElement('li');li.textContent=new Date(now).toLocaleTimeString()+' — '+receipt.decision+' — $'+accepted.price_usd+' — '+accepted.id;const h=$('history');if(h.firstChild?.className==='muted')h.innerHTML='';h.prepend(li);
  }catch(e){step(e.message,false);$('receipt').textContent='Fail closed: '+e.message;}
 }
 $('run').onclick=()=>run(false); $('tamper').onclick=()=>run(true);
+$('reject').onclick=()=>{$('budget').value=1;run(false);};
+$('byok').onchange=e=>{sessionStorage.setItem('proofpay-byok-present',e.target.value?'1':'');e.target.value='';step('BYOK noted for session only; value cleared and never sent to peer');};
 $('check').onclick=async()=>{try{const m=await(await fetch($('manifestUrl').value)).json();const entry=m.networks[0];const base=new URL($('manifestUrl').value,location.href);const net=await(await fetch(new URL(entry.hocon,base))).json();$('checkOut').textContent=JSON.stringify({manifest_errors:validateManifest(m),network_errors:validateNetwork(net),report:checkerReport(m,net)},null,2);}catch(e){$('checkOut').textContent='Checker fail closed: '+e.message;}};
 </script></body></html>

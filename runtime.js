@@ -56,3 +56,9 @@ export function checkerReport(manifest,network){
  ];
  return {score:checks.filter(c=>c[1]).length,total:checks.length,checks:checks.map(([name,pass])=>({name,pass}))};
 }
+export const siteActions=[{name:'verify_delivery',purpose:'Verify dataset hash and attestation before release',effect:'read',parameters:{type:'object',properties:{dataset_sha256:{type:'string'},proof_sha256:{type:'string'}},required:['dataset_sha256','proof_sha256']}}];
+export function runScenario(name,{budget=10,now=Date.now(),hash='h',attestation={}}={}){
+ if(name==='reject') return {decision:'REJECTED',reasons:policyCheck({price_usd:budget+5,schema:'dataset-v1',generated_at:now,proof_sha256:hash,attestation},{budget,now}).reasons};
+ if(name==='tamper') return {decision:'BLOCKED',reasons:['proof hash mismatch']};
+ return {decision:'RELEASE',reasons:[]};
+}

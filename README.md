@@ -1,20 +1,22 @@
 # ProofPay Agent Web
 
-Trusted agent commerce in the browser for Cognizant Open Agentic Web.
+**Open commerce infrastructure for browser-native agents.**
 
-Buyer agent discovers a peer seller network, asks explicit consent before contact, applies budget/schema/freshness/proof policy, verifies dataset SHA-256 and signed attestation, then emits a redacted audit receipt. Includes a conformance/trust checker for agent manifests.
+As AI agents discover services and transact across the web, they need a shared way to evaluate offers, enforce purchasing requirements, and understand what was delivered. ProofPay demonstrates a browser-native procurement workflow: buyer discovers seller, policy evaluates offers, verifier checks dataset hash/attestation, audit receipt explains outcome.
+
+Live: https://phuoclh123.github.io/proofpay-agent-web/
+Manifest: https://phuoclh123.github.io/proofpay-agent-web/agent-manifest.json
 
 ## Run
-Open `index.html` via any static server, tick consent, run procurement. No API key required for deterministic demo.
+Open live site or any static server. Tick consent, run success / reject / tamper scenarios. No API key required. Optional BYOK is session-only and never sent to peers; deterministic policy runtime is the default.
 
-## Files
-- `agents/agent-manifest.json` buyer manifest
-- `agents/proofpay-buyer.network.json` resolved buyer network
-- `agents/links.json` peer link map
-- `seller/agent-manifest.json` seller peer manifest
-- `seller/proofpay-seller.network.json` resolved seller network
-- `runtime.js` validation, peer loading, policy, proof, attestation, redaction, checker
-- `tests/test_runtime.mjs` tests: `node tests/test_runtime.mjs`
+## Evidence
+- Conformance table: `docs/CONFORMANCE.md`
+- Integrate a seller: `docs/INTEGRATION.md`, example `examples/independent-seller/` (same-team example, not third-party claim)
+- Checker: `docs/CHECKER.md`
+- Impact protocol, no invented results: `docs/IMPACT-EXPERIMENT.md`
+- Video script: `docs/VIDEO-SCRIPT.md`
+- Tests: `node tests/test_runtime.mjs`
 
 ## Honest scope
-Deterministic policy agents, sample dataset, demo verifier signature in browser. Not autonomous LLM agents. No users, revenue or traction claimed. Reuses ProofPay manifest/policy/verifier concepts and Sentry fail-closed/redaction lessons; new browser network/runtime/checker built for this hackathon.
+Deterministic policy agents, sample dataset, demo verifier signature in browser. Not autonomous LLM agents. No real payment, users, revenue, traction, or third-party integration claimed. Reuses ProofPay manifest/policy/verifier concepts and Sentry fail-closed/redaction lessons; new browser network/runtime/checker built for this hackathon. MIT license.

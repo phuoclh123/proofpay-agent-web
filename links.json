@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "proofpay-buyer": {
+      "seller": "seller/proofpay-seller"
+    }
+  }
+}

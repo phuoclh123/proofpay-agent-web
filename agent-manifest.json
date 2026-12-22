@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "site": {
+    "name": "ProofPay Agent Web",
+    "description": "Open commerce infrastructure for browser-native agents"
+  },
+  "brand": {
+    "name": "ProofPay"
+  },
+  "llm": {
+    "default_router": "deterministic-local",
+    "default_model": "policy-runtime-v1",
+    "byok": {
+      "protocol": "openai-compatible",
+      "supported": true,
+      "storage": "session-only",
+      "peer_access": "never"
+    }
+  },
+  "peer_policy": {
+    "allowed_origins": [
+      "self"
+    ],
+    "consent": "explicit-before-contact",
+    "private_context": "deny-by-default"
+  },
+  "links": "links.json",
+  "networks": [
+    {
+      "name": "proofpay-buyer",
+      "front_man": "buyer_front",
+      "hocon": "agents/proofpay-buyer.network.json",
+      "description": "Buyer, policy, verifier and audit agents"
+    },
+    {
+      "name": "proofpay-seller",
+      "front_man": "seller_front",
+      "hocon": "seller/proofpay-seller.network.json",
+      "description": "Dataset seller peer network"
+    }
+  ]
+}
