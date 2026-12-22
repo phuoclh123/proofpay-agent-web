@@ -124,7 +124,9 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;bac
 .seal.release{border-color:#30d6a0;outline-color:rgba(48,214,160,.12);box-shadow:0 0 42px rgba(48,214,160,.28)}.seal.release b{color:#7ef0c6}
 .seal.blocked{border-color:#ff6078;outline-color:rgba(255,96,120,.12);box-shadow:0 0 42px rgba(255,96,120,.25)}.seal.blocked b{color:#fda4af}
 @media(max-width:940px){.workflow{grid-template-columns:1fr 1fr}.cosmos{min-height:500px}}
-@media(max-width:560px){.wrap{width:calc(100% - 24px)}.topbar{border-radius:22px;top:8px}.workflow{grid-template-columns:1fr}.cosmos{min-height:560px}.sphere{width:168px;height:168px}.sphere img{width:58px;height:58px}.ring.r1{width:280px}.ring.r2{width:330px}.node{min-width:104px;padding:9px}.node.buyer{left:12px;top:82px}.node.seller{right:12px;top:82px}.node.verify{right:12px;bottom:26px}.node.receipt{left:12px;bottom:26px}.seal-row{align-items:flex-start}.seal{width:88px;height:88px}}
+.flow-svg{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}.flow-svg path{fill:none;stroke:rgba(125,211,252,.75);stroke-width:2;stroke-dasharray:6 7;marker-end:url(#arrow)}.flow-svg text{fill:#dbeafe;font-size:11px;font-weight:800;letter-spacing:.04em;paint-order:stroke;stroke:#050817;stroke-width:4px}
+.step{align-items:flex-start}.log-kind{flex:none;padding:3px 7px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:.07em}.log-kind.action{background:rgba(56,189,248,.16);color:#7dd3fc}.log-kind.evidence{background:rgba(52,211,153,.16);color:#6ee7b7}.log-kind.decision{background:rgba(167,139,250,.18);color:#c4b5fd}.log-time{color:var(--faint);font-size:11px;white-space:nowrap}.log-evidence{display:block;color:var(--muted);font-size:12px;margin-top:2px;overflow-wrap:anywhere}
+@media(max-width:560px){.flow-svg text{font-size:13px}.wrap{width:calc(100% - 24px)}.topbar{border-radius:22px;top:8px}.workflow{grid-template-columns:1fr}.cosmos{min-height:560px}.sphere{width:168px;height:168px}.sphere img{width:58px;height:58px}.ring.r1{width:280px}.ring.r2{width:330px}.node{min-width:104px;padding:9px}.node.buyer{left:12px;top:82px}.node.seller{right:12px;top:82px}.node.verify{right:12px;bottom:26px}.node.receipt{left:12px;bottom:26px}.seal-row{align-items:flex-start}.seal{width:88px;height:88px}}
 </style>
 </head>
 <body>
@@ -152,6 +154,12 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;bac
     <aside class="cosmos" id="network" aria-label="Cosmic agent network: buyer, seller, verification, and audit receipt around the ProofPay trust layer">
       <div class="cosmos-head"><b>Cosmic agent network</b><span>● POLICY-BOUND</span></div>
       <div class="ring r2"></div><div class="ring r1"></div>
+      <svg class="flow-svg" viewBox="0 0 520 520" preserveAspectRatio="none" aria-hidden="true"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#7dd3fc" stroke="none"/></marker></defs>
+        <path d="M118 118 C190 82 330 82 402 118"/><text x="218" y="76">manifest →</text>
+        <path d="M402 150 C430 250 420 340 386 414"/><text x="414" y="286">offers →</text>
+        <path d="M350 448 C275 478 220 478 160 448"/><text x="226" y="496">dataset hash →</text>
+        <path d="M118 414 C82 330 82 220 112 150"/><text x="28" y="292">receipt →</text>
+      </svg>
       <div class="sphere"><div><img src="assets/brand/logo.svg" alt="" aria-hidden="true"><b>ProofPay</b><small>TRUST LAYER</small></div></div>
       <div class="node buyer"><b>BUYER</b><span>agent</span></div>
       <div class="node seller"><b>SELLER</b><span>peer site</span></div>
@@ -256,12 +264,15 @@ const $=id=>document.getElementById(id);
 const steps=$('steps');
 const runButtons=[$('run'),$('tamper'),$('reject'),$('scenario-success'),$('scenario-reject'),$('scenario-tamper')];
 
-function step(text,ok=true){
+function step(text,ok=true,kind='ACTION',evidence=''){
   const d=document.createElement('div');
   d.className='step '+(ok?'ok':'bad');
   const mark=document.createElement('span');mark.className='mark';mark.textContent=ok?'✓':'×';
+  const badge=document.createElement('span');badge.className='log-kind '+kind.toLowerCase();badge.textContent=kind;
   const body=document.createElement('span');body.textContent=text;
-  d.append(mark,body);steps.appendChild(d);
+  if(evidence){const ev=document.createElement('small');ev.className='log-evidence';ev.textContent='Evidence: '+evidence;body.appendChild(ev);}
+  const time=document.createElement('time');time.className='log-time';time.textContent=new Date().toLocaleTimeString();
+  d.append(mark,badge,body,time);steps.appendChild(d);
 }
 function setStage(name,state){const el=document.querySelector(`[data-stage="${name}"]`);if(!el)return;el.dataset.state=state;el.querySelector('.stage-state').textContent=state.toUpperCase();}
 function resetStages(){['discover','evaluate','verify','trust'].forEach(n=>setStage(n,'pending'));}
@@ -286,7 +297,7 @@ async function run(tamper=false){
     const budget=Number($('budget').value);
     const consent=$('consent').checked;
     if(!consent){
-      step('Consent required before peer contact — tick the consent box yourself',false);
+      step('Consent required before peer contact — tick the consent box yourself',false,'ACTION','No peer request was sent.');
       setStage('discover','blocked');
       document.querySelector('.consent').classList.add('attention');$('consent').focus();
       setDecision('BLOCKED','Peer contact blocked','Consent was not given, so no peer was contacted.');
@@ -296,14 +307,14 @@ async function run(tamper=false){
     setStage('discover','running');
     const peer=await loadPeer($('peerUrl').value.trim()||'seller/proofpay-seller',true);
     $('metricPeer').textContent=peer.entry.name;
-    step('Peer manifest loaded after consent: '+peer.entry.name+(peer.external_origin?' ('+peer.external_origin+')':''));
-    step('Peer network validated: front agent '+peer.network.metadata.front_man);
+    step('Peer manifest loaded after consent',true,'EVIDENCE',peer.entry.name+(peer.external_origin?' · '+peer.external_origin:' · same-origin seller manifest'));
+    step('Peer network validated',true,'EVIDENCE','front agent: '+peer.network.metadata.front_man);
     const now=Date.now();
     const response=await executePeer(peer,{need:$('need').value,required_schema:'dataset-v1',now,test_mode:tamper?'tamper-proof':undefined},true);
-    step('Seller front agent executed ('+response.front_agent+') and returned '+response.offers.length+' structured offers + dataset');
+    step('Seller front agent executed',true,'EVIDENCE',response.front_agent+' returned '+response.offers.length+' structured offers + dataset');
     setStage('discover','passed');setStage('evaluate','running');
     const {evaluated,accepted}=evaluateOffers(response.offers,{budget,now});
-    for(const e of evaluated) step(`Policy ${e.offer.id} ($${e.offer.price_usd}): ${e.accept?'accept':'reject — '+e.reasons.join(', ')}`,e.accept);
+    for(const e of evaluated) step(`Policy evaluated ${e.offer.id} ($${e.offer.price_usd})`,e.accept,'EVIDENCE',e.accept?'accept: budget, schema, freshness passed':'reject: '+e.reasons.join(', '));
     if(!accepted){
       setStage('evaluate','blocked');setStage('trust','blocked');
       setDecision('REJECTED','No offer passed policy','Seller prices are independent of buyer budget; no offer satisfied policy.');
@@ -318,9 +329,9 @@ async function run(tamper=false){
     $('metricAttestation').textContent=attestation.verdict+' (integrity tag)';
     const deliveredHash=await sha256(canonical(response.dataset));
     const hashOk=deliveredHash===accepted.proof_sha256;
-    step('Delivered dataset hash '+(hashOk?'matches seller proof':'mismatch — fail closed'),hashOk);
+    step('Delivered dataset hash '+(hashOk?'matches seller proof':'mismatch — fail closed'),hashOk,'EVIDENCE','sha256 '+deliveredHash.slice(0,16)+'… vs proof '+accepted.proof_sha256.slice(0,16)+'…');
     const tagOk=await verifyIntegrityTag(attestation,deliveredHash);
-    step('Demo attestation integrity check '+(tagOk?'passed':'failed')+' (public-label SHA-256 tag, not a digital signature)',tagOk);
+    step('Demo attestation integrity check '+(tagOk?'passed':'failed'),tagOk,'EVIDENCE','Public-label SHA-256 tag, not a digital signature.');
     const released=hashOk&&tagOk;
     setStage('verify',released?'passed':'blocked');setStage('trust',released?'passed':'blocked');
     const receipt=redact({
@@ -333,10 +344,10 @@ async function run(tamper=false){
     });
     $('receipt').textContent=JSON.stringify(receipt,null,2);
     setDecision(receipt.decision,released?'Verified delivery released':'Release blocked by verifier',released?'Hash and demo integrity tag passed. The audit receipt is ready.':'Proof did not match the commitment, so trust was not released.');
-    step(released?'Audit receipt released':'Release blocked by verifier',released);
+    step(released?'Audit receipt released':'Release blocked by verifier',released,'DECISION',released?'RELEASE with redacted audit receipt.':'BLOCKED; trust was not released.');
     addHistory(new Date(now).toLocaleTimeString()+' — '+receipt.decision+' — $'+accepted.price_usd.toFixed(2)+' — '+accepted.id);
   }catch(e){
-    step(e.message,false);
+    step(e.message,false,'DECISION','Fail closed; no trust released.');
     ['discover','evaluate','verify','trust'].forEach(n=>{const el=document.querySelector(`[data-stage="${n}"]`);if(el?.dataset.state==='running')setStage(n,'blocked');});
     setDecision('BLOCKED','Run failed closed',e.message);
     $('receipt').textContent='Fail closed: '+e.message;
@@ -351,7 +362,7 @@ function scenario(kind){
   run(kind==='tamper');
 }
 $('run').onclick=()=>run(false);
-$('tamper').onclick=()=>run(true);
+$('tamper').onclick=()=>scenario('tamper');
 $('reject').onclick=()=>scenario('reject');
 $('scenario-success').onclick=()=>scenario('success');
 $('scenario-reject').onclick=()=>scenario('reject');
