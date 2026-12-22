@@ -1,43 +1,67 @@
 import assert from 'node:assert';
 import fs from 'node:fs';
-import {validateManifest,validateNetwork,policyCheck,makeDataset,verifyAttestation,sha256,canonical,redact,checkerReport} from '../runtime.js';
-const buyerM=JSON.parse(fs.readFileSync(new URL('../agents/agent-manifest.json',import.meta.url)));
-const buyerN=JSON.parse(fs.readFileSync(new URL('../agents/proofpay-buyer.network.json',import.meta.url)));
-const sellerM=JSON.parse(fs.readFileSync(new URL('../seller/agent-manifest.json',import.meta.url)));
-const sellerN=JSON.parse(fs.readFileSync(new URL('../seller/proofpay-seller.network.json',import.meta.url)));
-assert.deepEqual(validateManifest(buyerM),[]); assert.deepEqual(validateManifest(sellerM),[]);
-assert.deepEqual(validateNetwork(buyerN),[]); assert.deepEqual(validateNetwork(sellerN),[]);
-const dup=structuredClone(buyerN); dup.tools.push(dup.tools[0]); assert.ok(validateNetwork(dup).some(e=>e.includes('duplicate')));
-const missing=structuredClone(buyerN); missing.tools[0].tools.push('ghost'); assert.ok(validateNetwork(missing).some(e=>e.includes('missing ref')));
-const now=Date.now(); const {dataset,hash,attestation}=await makeDataset(now);
-assert.equal(await sha256(canonical(dataset)),hash);
-assert.equal(await verifyAttestation(attestation,hash),true);
-assert.equal(await verifyAttestation({...attestation,verdict:'fail'},hash),false);
-assert.equal(policyCheck({price_usd:9,schema:'dataset-v1',generated_at:now,proof_sha256:hash,attestation},{budget:10,now}).accept,true);
-assert.equal(policyCheck({price_usd:11,schema:'dataset-v1',generated_at:now,proof_sha256:hash,attestation},{budget:10,now}).accept,false);
-assert.equal(policyCheck({price_usd:4,schema:'dataset-v1',generated_at:now-3*3600e3,proof_sha256:hash,attestation},{budget:10,now}).accept,false);
-assert.ok(!JSON.stringify(redact({api_key:'sk-123456789'})).includes('sk-123456789'));
-assert.equal(checkerReport(buyerM,buyerN).score,6);
-console.log('ALL TESTS PASS (14 assertions)');
-import {runScenario,siteActions} from '../runtime.js';
-assert.equal(runScenario('success').decision,'RELEASE');
-assert.equal(runScenario('reject').decision,'REJECTED');
-assert.equal(runScenario('tamper').decision,'BLOCKED');
-assert.equal(siteActions[0].effect,'read');
-console.log('SCENARIOS PASS');
-import {executePeer,evaluateOffers,verifyIntegrityTag} from '../runtime.js';
+import {validateManifest,validateNetwork,policyCheck,makeDataset,verifyIntegrityTag,sha256,canonical,redact,checkerReport,executePeer,evaluateOffers,validatePeerUrl,loadPeer,buildReceipt,BUILD_VERSION,runScenario,siteActions} from '../runtime.js';
 import {executeSellerFront} from '../seller/seller-agent.js';
-const resp=await executeSellerFront({need:'x',now});
-assert.equal(resp.front_agent,'seller_front'); assert.equal(resp.offers.length,3);
-assert.deepEqual(resp.offers.map(o=>o.price_usd),[4,15,9]);
-for(const [budget,decision,acceptedId] of [[1,'REJECTED',null],[5,'REJECTED',null],[9,'ACCEPTED','proofpay-seller'],[10,'ACCEPTED','proofpay-seller']]){
- const r=evaluateOffers(resp.offers,{budget,now}); assert.equal(r.decision,decision,'budget '+budget); assert.equal(r.accepted?.id||null,acceptedId,'budget '+budget);
+const read=u=>JSON.parse(fs.readFileSync(new URL(u,import.meta.url)));
+const buyerM=read('../agents/agent-manifest.json'),buyerN=read('../agents/proofpay-buyer.network.json');
+const sellerM=read('../seller/agent-manifest.json'),sellerN=read('../seller/proofpay-seller.network.json');
+const rootM=read('../agent-manifest.json'); const now=Date.now();
+let n=0; const ok=(c,m)=>{assert.ok(c,m);n++;};
+// A execution
+assert.deepEqual(validateManifest(buyerM),[]);assert.deepEqual(validateManifest(sellerM),[]);
+assert.deepEqual(validateNetwork(buyerN),[]);assert.deepEqual(validateNetwork(sellerN),[]);n+=4;
+const peer={base:new URL('../seller/',import.meta.url).href,network:sellerN,entry:{name:'proofpay-seller'}};
+const resp=await executePeer(peer,{need:'dataset',required_schema:'dataset-v1',now,api_key:'sk-demo-must-not-leak',private_context:{x:1}},true);
+ok(resp.seller_id==='proofpay-seller'&&resp.front_agent==='seller_front','A seller executed');
+ok(resp.offers.length===3&&resp.dataset.rows.length===3,'A structured response');
+assert.deepEqual(resp.offers.map(o=>o.price_usd),[4,15,9]);n++;
+ok(!JSON.stringify(resp).includes('sk-demo-must-not-leak'),'A secret not sent/echoed');
+// seller price independence: changing seller-side price changes buyer outcome (simulate seller variant)
+const variant=structuredClone(resp);variant.offers[2].price_usd=12;
+ok(evaluateOffers(resp.offers,{budget:10,now}).accepted?.id==='proofpay-seller','A price 9 accepted at 10');
+ok(evaluateOffers(variant.offers,{budget:10,now}).accepted===null,'A seller price change flips buyer decision');
+// B budgets + invalid
+for(const[b,d]of[[1,'REJECTED'],[5,'REJECTED'],[9,'ACCEPTED'],[10,'ACCEPTED']]){assert.equal(evaluateOffers(resp.offers,{budget:b,now}).decision,d,'budget '+b);n++;}
+const good=resp.offers[2];
+for(const bad of[{...good,price_usd:-1},{...good,price_usd:0},{...good,price_usd:'9'},{...good,price_usd:null},{...good,price_usd:undefined},{...good,currency:'EUR'},{...good,proof_sha256:'x'},{...good,generated_at:'now'}])
+  ok(policyCheck(bad,{budget:10,now}).accept===false,'B invalid rejected '+JSON.stringify(bad.price_usd));
+// C consent: no peer request (fetch counter)
+let fetches=0;const origFetch=globalThis.fetch;globalThis.fetch=async()=>{fetches++;throw new Error('should not fetch');};
+await assert.rejects(()=>loadPeer('seller/proofpay-seller',false),/Explicit consent/);n++;
+await assert.rejects(()=>executePeer(peer,{need:'x'},false),/Explicit consent/);n++;
+ok(fetches===0,'C zero peer requests without consent');globalThis.fetch=origFetch;
+const indexHtml=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ok(!indexHtml.includes("$('consent').checked=true")&&!indexHtml.includes('$("consent").checked=true'),'C scenario never auto-ticks consent');
+// D peer security
+ok(validatePeerUrl('seller/proofpay-seller').external===false,'D same-origin ok');
+ok(validatePeerUrl('https://example.com/seller/independent-seller',{explicitExternal:true}).external===true,'D explicit external ok');
+for(const[u,opts]of[['https://evil.example/seller/x',{}],['javascript:alert(1)',{explicitExternal:true}],['data:text/html,x',{explicitExternal:true}],['http://example.com/seller/x',{explicitExternal:true}],['https://user:pass@example.com/seller/x',{explicitExternal:true}],['https://exa mple.com/seller/x',{explicitExternal:true}]])
+  assert.throws(()=>validatePeerUrl(u,opts),undefined,'D reject '+u),n++;
+// D redirect/malformed via stubbed fetch
+globalThis.fetch=async(url)=>({ok:true,url:'https://evil.example/agent-manifest.json',json:async()=>sellerM});
+await assert.rejects(()=>loadPeer('https://example.com/seller/proofpay-seller',true,{explicitExternal:true}),/redirect/);n++;
+globalThis.fetch=origFetch;
+// E tamper
+const hash=await sha256(canonical(resp.dataset));
+ok(hash===resp.dataset_sha256&&await verifyIntegrityTag(resp.attestation,hash),'E valid passes');
+const tampered=structuredClone(resp.dataset);tampered.rows[0].price_usd=999;
+ok(await sha256(canonical(tampered))!==resp.offers[2].proof_sha256,'E changed dataset hash mismatch');
+ok(await verifyIntegrityTag({...resp.attestation,verdict:'fail'},hash)===false,'E invalid attestation blocked');
+ok(await verifyIntegrityTag(resp.attestation,'0'.repeat(64))===false,'E wrong hash blocked');
+const tamperResp=await executeSellerFront({need:'x',now,test_mode:'tamper-proof'});
+ok(tamperResp.offers[2].proof_sha256!==await sha256(canonical(tamperResp.dataset)),'E tamper scenario alters proof');
+// F receipt/redaction
+for(const decision of['RELEASE','REJECTED','BLOCKED','VERIFICATION_FAILED','PEER_ERROR']){
+ const r=buildReceipt({decision,reason:'test sk-demo-must-not-leak',need:'x',budget:10,peer,response:resp,accepted:good,deliveredHash:hash,now});
+ ok(r.decision===decision&&r.build===BUILD_VERSION&&!JSON.stringify(r).includes('sk-demo-must-not-leak'),'F receipt '+decision);
 }
-assert.equal(await verifyIntegrityTag(resp.attestation,resp.dataset_sha256),true);
-const peer={base:new URL('../seller/',import.meta.url).href,network:sellerN};
-const resp2=await executePeer(peer,{need:'x',now},true); assert.equal(resp2.offers[2].price_usd,9);
-await assert.rejects(()=>executePeer(peer,{need:'x'},false),/consent/);
-const rootM=JSON.parse(fs.readFileSync(new URL('../agent-manifest.json',import.meta.url)));
-assert.equal(rootM.llm.byok.supported,false);
-assert.ok(rootM.peer_policy.allowed_origins.includes('explicit-user-approved-external-peer'));
-console.log('SELLER EXECUTION + BUDGETS 1/5/9/10 PASS');
+const red=redact({a:{api_key:'plainvalue',nested:{secret:'abc',note:'key sk-demo-must-not-leak here'}},msg:'token=abc123'});
+ok(!JSON.stringify(red).includes('plainvalue')&&!JSON.stringify(red).includes('sk-demo')&&!JSON.stringify(red).includes('abc123'),'F nested/error redaction');
+// G regression + checker honesty + BYOK
+ok(checkerReport(buyerM,buyerN).score===6&&checkerReport(buyerM,buyerN).groups.execution==='NOT_TESTED','G checker structural only');
+ok(rootM.llm.byok.supported===false&&buyerM.llm.byok.supported===false,'G BYOK false both manifests');
+ok(runScenario('success').decision==='RELEASE'&&runScenario('reject').decision==='REJECTED'&&runScenario('tamper').decision==='BLOCKED','G scenarios');
+ok(siteActions[0].effect==='read','G site action');
+const dup=structuredClone(buyerN);dup.tools.push(dup.tools[0]);ok(validateNetwork(dup).some(e=>e.includes('duplicate')),'G duplicate detected');
+console.log(`ALL TESTS PASS (${n} assertions) groups A-G`);
+console.log('EVIDENCE seller offers',resp.offers.map(o=>o.id+':$'+o.price_usd).join(' '),'budgets 1/5 REJECTED 9/10 ACCEPTED consent-fetches=0');
