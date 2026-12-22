@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="ProofPay Agent Web — open commerce infrastructure for browser-native agents. Discover a seller, enforce policy, verify delivery, and release trust only with proof.">
 <title>ProofPay Agent Web — Trusted Agent Commerce</title>
+<link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<meta property="og:title" content="ProofPay Agent Web — Trusted Agent Commerce">
+<meta property="og:description" content="An open universe of agents. One verifiable layer of trust.">
+<meta property="og:image" content="https://phuoclh123.github.io/proofpay-agent-web/assets/brand/logo-512.png">
 <style>
 :root{
   --bg:#070b16;--bg2:#0b1224;--panel:#101a30;--panel2:#0d1628;--line:#22345c;--line2:#2d4474;
@@ -88,12 +95,41 @@ footer{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin
 @media(max-width:940px){.hero,.workspace{grid-template-columns:1fr}.scenarios,.scope{grid-template-columns:1fr}.nav{display:none}.hero{padding-top:12px}}
 @media(max-width:560px){.wrap{width:min(100% - 24px,1180px);padding-top:12px}.topbar{padding-bottom:14px}.brand span{display:none}h1{font-size:42px}.lead{font-size:17px}.hero-actions .btn,.actions .btn{width:100%;flex-basis:100%}.two,.receipt-grid{grid-template-columns:1fr}.card,.hero-card{padding:18px}.flow-step{grid-template-columns:36px 1fr}.flow-step .state{display:none}.section-head{display:block}.scenario{min-height:0}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Hybrid 70/30: professional trust infrastructure + restrained cosmic identity */
+body{background:radial-gradient(900px 520px at 82% -8%,rgba(128,101,245,.28),transparent 60%),radial-gradient(760px 480px at 8% 12%,rgba(18,201,232,.18),transparent 58%),linear-gradient(180deg,#081026,#050817 58%,#03050f)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(circle,#dff8ff 1px,transparent 1.4px),radial-gradient(circle,#8fdcff 1px,transparent 1.3px);background-size:120px 120px,190px 190px;background-position:12px 20px,70px 90px}
+.wrap{position:relative;width:min(1220px,100% - 40px)}
+.topbar{padding:8px 14px;border:1px solid rgba(183,244,255,.18);border-radius:999px;background:rgba(5,8,23,.72);backdrop-filter:blur(14px);position:sticky;top:14px;z-index:20}
+.logo-img{width:46px;height:46px;flex:none}
+.nav a{border:0;background:transparent}.nav a:hover{background:rgba(18,201,232,.12);text-decoration:none}
+.cosmos{position:relative;min-height:520px;border:1px solid rgba(183,244,255,.18);border-radius:30px;overflow:hidden;background:radial-gradient(circle at 50% 48%,rgba(57,121,255,.28),transparent 34%),radial-gradient(circle at 78% 18%,rgba(128,101,245,.3),transparent 36%),linear-gradient(160deg,rgba(16,28,54,.92),rgba(5,8,23,.96));box-shadow:0 30px 90px rgba(0,0,0,.45)}
+.cosmos-head{position:absolute;left:20px;right:20px;top:18px;display:flex;justify-content:space-between;gap:12px;z-index:3}.cosmos-head b{font-size:15px}.cosmos-head span{color:#30d6a0;font-size:12px;font-weight:850;letter-spacing:.08em}
+.sphere{position:absolute;left:50%;top:52%;width:210px;height:210px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 32% 26%,#e8fbff 0,#7ee7ff 18%,#12c9e8 38%,#3979ff 66%,#24165f 100%);box-shadow:0 0 70px rgba(18,201,232,.5),inset -28px -24px 55px rgba(0,0,0,.42);display:grid;place-items:center;text-align:center;color:#03101f}
+.sphere img{width:74px;height:74px}.sphere b{display:block;font-size:27px;letter-spacing:-.04em}.sphere small{display:block;font-weight:800;letter-spacing:.12em}
+.ring{position:absolute;left:50%;top:52%;border:1px solid rgba(183,244,255,.35);border-radius:50%;transform:translate(-50%,-50%) rotate(-14deg)}
+.ring.r1{width:340px;height:150px}.ring.r2{width:470px;height:215px;transform:translate(-50%,-50%) rotate(18deg);border-color:rgba(128,101,245,.4)}
+.node{position:absolute;z-index:2;min-width:118px;text-align:center;padding:11px 12px;border-radius:16px;border:1px solid rgba(183,244,255,.18);background:rgba(5,8,23,.82);backdrop-filter:blur(10px);box-shadow:0 16px 42px rgba(0,0,0,.35)}
+.node b{display:block;font-size:13px;letter-spacing:.07em}.node span{color:var(--muted);font-size:12px}.node:before{content:"";display:block;width:11px;height:11px;border-radius:50%;margin:0 auto 7px;background:#12c9e8;box-shadow:0 0 16px #12c9e8}
+.node.buyer{left:28px;top:92px}.node.seller{right:28px;top:92px}.node.seller:before{background:#8065f5;box-shadow:0 0 16px #8065f5}
+.node.verify{right:42px;bottom:42px}.node.verify:before{background:#30d6a0;box-shadow:0 0 16px #30d6a0}
+.node.receipt{left:42px;bottom:42px}.node.receipt:before{background:#f4b84f;box-shadow:0 0 16px #f4b84f}
+.workflow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:8px 0 6px}
+.stage{position:relative;padding:20px;border:1px solid rgba(183,244,255,.18);border-radius:20px;background:rgba(16,28,54,.82);overflow:hidden}.stage:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#12c9e8,#8065f5)}
+.stage .no{color:#12c9e8;font-weight:900;font-size:13px;letter-spacing:.1em}.stage h3{margin:8px 0 6px;font-size:17px;letter-spacing:.04em}.stage p{margin:0;color:var(--muted);font-size:14px}
+.seal-row{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.seal{width:104px;height:104px;flex:none;border-radius:50%;display:grid;place-items:center;text-align:center;border:2px solid #64748b;outline:7px solid rgba(100,116,139,.12);background:radial-gradient(circle,rgba(100,116,139,.18),rgba(5,8,23,.92) 68%)}
+.seal b{font-size:14px;letter-spacing:.08em}.seal small{display:block;color:var(--muted);font-size:10px;letter-spacing:.12em}
+.seal.release{border-color:#30d6a0;outline-color:rgba(48,214,160,.12);box-shadow:0 0 42px rgba(48,214,160,.28)}.seal.release b{color:#7ef0c6}
+.seal.blocked{border-color:#ff6078;outline-color:rgba(255,96,120,.12);box-shadow:0 0 42px rgba(255,96,120,.25)}.seal.blocked b{color:#fda4af}
+@media(max-width:940px){.workflow{grid-template-columns:1fr 1fr}.cosmos{min-height:500px}}
+@media(max-width:560px){.wrap{width:calc(100% - 24px)}.topbar{border-radius:22px;top:8px}.workflow{grid-template-columns:1fr}.cosmos{min-height:560px}.sphere{width:168px;height:168px}.sphere img{width:58px;height:58px}.ring.r1{width:280px}.ring.r2{width:330px}.node{min-width:104px;padding:9px}.node.buyer{left:12px;top:82px}.node.seller{right:12px;top:82px}.node.verify{right:12px;bottom:26px}.node.receipt{left:12px;bottom:26px}.seal-row{align-items:flex-start}.seal{width:88px;height:88px}}
 </style>
 </head>
 <body>
 <main class="wrap">
   <header class="topbar">
-    <div class="brand"><div class="logo" aria-hidden="true">PP</div><div><strong>ProofPay Agent Web</strong><span>Trusted commerce for browser-native agents</span></div></div>
+    <div class="brand"><img class="logo-img" src="assets/brand/logo.svg" alt="ProofPay logo" width="46" height="46"><div><strong>ProofPay Agent Web</strong><span>Trusted commerce for browser-native agents</span></div></div>
     <nav class="nav" aria-label="Primary">
       <a href="#demo">Live demo</a><a href="#checker">Trust checker</a><a href="docs/CONFORMANCE.md">Conformance</a><a href="https://github.com/phuoclh123/proofpay-agent-web">GitHub</a>
     </nav>
@@ -103,7 +139,7 @@ footer{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin
     <div>
       <span class="eyebrow"><i></i>Cognizant Open Agentic Web · MVP Profile 0.3</span>
       <h1>Agents should prove delivery <span class="grad">before trust is released.</span></h1>
-      <p class="lead">Open commerce infrastructure for browser-native agents. A buyer discovers a seller, evaluates offers against explicit requirements, verifies delivery, and produces a human-readable receipt.</p>
+      <p class="lead">Open commerce infrastructure for browser-native agents. A buyer discovers a seller, evaluates offers against explicit requirements, verifies delivery, and produces a human-readable receipt.</p><p style="color:#b7f4ff;font-weight:750;margin:16px 0 0">An open universe of agents. One verifiable layer of trust.</p>
       <div class="hero-actions">
         <a class="btn" href="#demo">Run the live demo ↓</a>
         <a class="btn secondary" href="agent-manifest.json">View agent manifest</a>
@@ -112,16 +148,22 @@ footer{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin
         <span>No API key required</span><span>Consent before peer contact</span><span>Private context deny-by-default</span><span>Fail-closed verification</span>
       </div>
     </div>
-    <aside class="hero-card" aria-label="How ProofPay works">
-      <h2>How the trust flow works</h2>
-      <p>Every step is visible, policy-bound, and reproducible in the browser.</p>
-      <div class="flow">
-        <div class="flow-step"><div class="num">1</div><div><b>Discover</b><small>Load the peer manifest after consent</small></div><span class="state">OPEN</span></div>
-        <div class="flow-step"><div class="num">2</div><div><b>Evaluate</b><small>Reject stale, over-budget, or wrong-schema offers</small></div><span class="state">POLICY</span></div>
-        <div class="flow-step"><div class="num">3</div><div><b>Verify</b><small>Check dataset hash and signed attestation</small></div><span class="state wait">PROOF</span></div>
-        <div class="flow-step"><div class="num">4</div><div><b>Release or block</b><small>Issue a redacted audit receipt</small></div><span class="state">RECEIPT</span></div>
-      </div>
+    <aside class="cosmos" id="network" aria-label="Cosmic agent network: buyer, seller, verification, and audit receipt around the ProofPay trust layer">
+      <div class="cosmos-head"><b>Cosmic agent network</b><span>● POLICY-BOUND</span></div>
+      <div class="ring r2"></div><div class="ring r1"></div>
+      <div class="sphere"><div><img src="assets/brand/logo.svg" alt="" aria-hidden="true"><b>ProofPay</b><small>TRUST LAYER</small></div></div>
+      <div class="node buyer"><b>BUYER</b><span>agent</span></div>
+      <div class="node seller"><b>SELLER</b><span>peer site</span></div>
+      <div class="node verify"><b>VERIFY</b><span>proof</span></div>
+      <div class="node receipt"><b>RECEIPT</b><span>audit seal</span></div>
     </aside>
+  </section>
+
+  <section class="workflow" aria-label="ProofPay trust workflow">
+    <article class="stage"><span class="no">01 · DISCOVER</span><h3>Discover the network</h3><p>Find independent seller agents through published manifests, after consent.</p></article>
+    <article class="stage"><span class="no">02 · EVALUATE</span><h3>Evaluate the offer</h3><p>Decide against budget, schema, freshness, and explicit policy.</p></article>
+    <article class="stage"><span class="no">03 · VERIFY</span><h3>Verify delivery</h3><p>Check dataset hash and signed attestation before trust moves.</p></article>
+    <article class="stage"><span class="no">04 · TRUST</span><h3>Establish trust</h3><p>Release or block with a redacted, auditable receipt seal.</p></article>
   </section>
 
   <section class="section" aria-labelledby="scenarios-title">
@@ -160,7 +202,7 @@ footer{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin
     <div>
       <div class="card">
         <h3>Audit receipt</h3>
-        <p class="sub">A judge-readable summary first, with the redacted machine receipt below.</p>
+        <div class="seal-row"><div class="seal" id="trustSeal" aria-hidden="true"><div><b id="sealDecision">NOT RUN</b><small>TRUST SEAL</small></div></div><p class="sub" style="margin:0">A judge-readable summary first, with the redacted machine receipt below. The seal mirrors the actual runtime decision.</p></div>
         <div class="receipt-visual">
           <div class="receipt-head"><div><strong id="receiptTitle">Waiting for a run</strong><small id="receiptSubtitle">Choose a scenario or run procurement.</small></div><span class="decision" id="decision">NOT RUN</span></div>
           <div class="receipt-grid">
@@ -223,7 +265,7 @@ function step(text,ok=true){
 function setDecision(decision,title,subtitle){
   const badge=$('decision');badge.textContent=decision;
   badge.className='decision '+(decision==='RELEASE'?'release':decision==='BLOCKED'||decision==='REJECTED'?'blocked':'');
-  $('receiptTitle').textContent=title;$('receiptSubtitle').textContent=subtitle;
+  $('receiptTitle').textContent=title;$('receiptSubtitle').textContent=subtitle;const seal=$('trustSeal');if(seal){seal.className='seal '+(decision==='RELEASE'?'release':decision==='BLOCKED'||decision==='REJECTED'?'blocked':'');$('sealDecision').textContent=decision==='RELEASE'?'RELEASED':decision;}
 }
 function resetReceipt(){
   setDecision('RUNNING','Evaluating peer offers','Policy, proof, and attestation checks are in progress.');

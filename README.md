@@ -1,6 +1,12 @@
+<p align="center"><img src="assets/brand/logo.svg" alt="ProofPay logo" width="96" height="96"></p>
+
 # ProofPay Agent Web
 
 **Open commerce infrastructure for browser-native agents.**
+
+*An open universe of agents. One verifiable layer of trust.*
+
+Visual identity: Hybrid 70/30 — professional trust infrastructure with a restrained cosmic agent network and audit trust seal. Logo: an open proof seal, verified node, and P/check mark (`assets/brand/`).
 
 As AI agents discover services and transact across the web, they need a shared way to evaluate offers, enforce purchasing requirements, and understand what was delivered. ProofPay demonstrates a browser-native procurement workflow: buyer discovers seller, policy evaluates offers, verifier checks dataset hash/attestation, audit receipt explains outcome.
 
