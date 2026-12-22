@@ -11,12 +11,12 @@ export async function executeSellerFront(request={}){
   const attestation={...body,integrity_tag};
   const tamper=request.test_mode==='tamper-proof';
   return {
-    type:'proofpay-seller-response/v1',front_agent:'seller_front',executed_at:now,
+    type:'proofpay-seller-response/v1',seller_id:'proofpay-seller',status:'ok',front_agent:'seller_front',executed_at:now,
     request_echo:{need:request.need||null,required_schema:request.required_schema||'dataset-v1'},
     offers:[
-      {id:'cheap-stale',price_usd:4,schema:'dataset-v1',generated_at:now-3*3600e3,proof_sha256:hash,attestation},
-      {id:'premium-fresh',price_usd:15,schema:'dataset-v1',generated_at:now,proof_sha256:hash,attestation},
-      {id:'proofpay-seller',price_usd:9,schema:'dataset-v1',generated_at:now,proof_sha256:tamper?'0'.repeat(64):hash,attestation}
+      {id:'cheap-stale',offer_id:'cheap-stale',status:'quoted',currency:'USD',price_usd:4,schema:'dataset-v1',generated_at:now-3*3600e3,proof_sha256:hash,attestation},
+      {id:'premium-fresh',offer_id:'premium-fresh',status:'quoted',currency:'USD',price_usd:15,schema:'dataset-v1',generated_at:now,proof_sha256:hash,attestation},
+      {id:'proofpay-seller',offer_id:'proofpay-seller',status:'quoted',currency:'USD',price_usd:9,schema:'dataset-v1',generated_at:now,proof_sha256:tamper?'0'.repeat(64):hash,attestation}
     ],
     dataset,dataset_sha256:hash,attestation
   };
