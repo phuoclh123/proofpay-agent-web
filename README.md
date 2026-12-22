@@ -8,21 +8,21 @@
 
 Visual identity: Hybrid 70/30 — professional trust infrastructure with a restrained cosmic agent network and audit trust seal. Logo: an open proof seal, verified node, and P/check mark (`assets/brand/`).
 
-As AI agents discover services and transact across the web, they need a shared way to evaluate offers, enforce purchasing requirements, and understand what was delivered. ProofPay demonstrates a browser-native procurement workflow: buyer discovers seller, policy evaluates offers, verifier checks dataset hash/attestation, audit receipt explains outcome.
+As AI agents discover services and transact across the web, they need a shared way to evaluate offers, enforce purchasing requirements, and understand what was delivered. ProofPay demonstrates a browser-native procurement workflow: buyer discovers seller, policy evaluates offers, seller front agent executes and returns structured offers/dataset; verifier checks dataset hash and demo attestation integrity tag, audit receipt explains outcome.
 
 Live: https://phuoclh123.github.io/proofpay-agent-web/
 Manifest: https://phuoclh123.github.io/proofpay-agent-web/agent-manifest.json
 
 ## Run
-Open live site or any static server. Tick consent, run success / reject / tamper scenarios. No API key required. Optional BYOK is session-only and never sent to peers; deterministic policy runtime is the default.
+Open live site or any static server. Tick consent, run success / reject / tamper scenarios. No API key required. BYOK/LLM inference is NOT implemented (`byok.supported:false`); deterministic policy runtime only. Consent is never auto-ticked.
 
 ## Evidence
 - Conformance table: `docs/CONFORMANCE.md`
 - Integrate a seller: `docs/INTEGRATION.md`, example `examples/independent-seller/` (same-team example, not third-party claim)
-- Checker: `docs/CHECKER.md`
+- Manifest & Network Validator (structural checks only): `docs/CHECKER.md`
 - Impact protocol, no invented results: `docs/IMPACT-EXPERIMENT.md`
 - Video script: `docs/VIDEO-SCRIPT.md`
 - Tests: `node tests/test_runtime.mjs`
 
 ## Honest scope
-Deterministic policy agents, sample dataset, demo verifier signature in browser. Not autonomous LLM agents. No real payment, users, revenue, traction, or third-party integration claimed. Reuses ProofPay manifest/policy/verifier concepts and Sentry fail-closed/redaction lessons; new browser network/runtime/checker built for this hackathon. MIT license.
+Deterministic policy agents, sample dataset, public-label SHA-256 demo integrity tag in browser — not a production digital signature or independent verifier identity. Not autonomous LLM agents. No real payment, users, revenue, traction, or third-party integration claimed. Reuses ProofPay manifest/policy/verifier concepts and Sentry fail-closed/redaction lessons; new browser network/runtime/validator built for this hackathon. MIT license.

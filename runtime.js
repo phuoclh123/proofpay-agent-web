@@ -24,26 +24,45 @@ export function policyCheck(offer,{budget,schema='dataset-v1',maxAgeMin=60,now=D
 }
 export async function loadPeer(peerUrl,consent){
  if(!consent) throw new Error('consent required before peer contact');
- const u=new URL(peerUrl,location.href); const parts=u.pathname.split('/').filter(Boolean); const name=parts.pop(); const base=u.origin+'/'+parts.join('/')+(parts.length?'/':'');
+ const u=new URL(peerUrl,typeof location!=='undefined'?location.href:'https://phuoclh123.github.io/proofpay-agent-web/');
+ // Allowed origins: self, or an external origin the user explicitly typed + consented to (CORS still required).
+ const external=typeof location!=='undefined'&&u.origin!==location.origin; const parts=u.pathname.split('/').filter(Boolean); const name=parts.pop(); const base=u.origin+'/'+parts.join('/')+(parts.length?'/':'');
  const manifest=await (await fetch(base+'agent-manifest.json')).json();
  const errs=validateManifest(manifest); if(errs.length) throw new Error('manifest invalid: '+errs.join('; '));
  const entry=manifest.networks.find(n=>n.name===name); if(!entry) throw new Error('peer network not found: '+name);
  const net=await (await fetch(new URL(entry.hocon,base))).json();
  const nerrs=validateNetwork(net); if(nerrs.length) throw new Error('network invalid: '+nerrs.join('; '));
- return {manifest,entry,network:net,base};
+ return {manifest,entry,network:net,base,external_origin:external?u.origin:null};
 }
 export async function makeDataset(now=Date.now()){
  const dataset={schema:'dataset-v1',generated_at:now,rows:[{symbol:'SUI',price_usd:0.56,volume_24h:1200000,source:'sample'},{symbol:'BTC',price_usd:97000,volume_24h:25000000000,source:'sample'},{symbol:'ETH',price_usd:3400,volume_24h:12000000000,source:'sample'}]};
  const hash=await sha256(canonical(dataset));
- // Demo verifier signature: HMAC-like SHA256 over canonical body with public demo label.
- // Production would use Ed25519 verifier key; UI labels this honestly.
- const body={type:'proofpay-verifier-attestation/v1',dataset_sha256:hash,checks:{schema:true,fresh:true,min_rows:true,prices_positive:true},verdict:'pass',attested_at:now};
- const signature=await sha256('proofpay-demo-verifier:'+canonical(body));
- return {dataset,hash,attestation:{...body,signature}};
+ // Public-label SHA-256 integrity tag — NOT a production digital signature.
+ const body={type:'proofpay-demo-attestation/v1',dataset_sha256:hash,checks:{schema:true,fresh:true,min_rows:true,prices_positive:true},verdict:'pass',attested_at:now,note:'Public-label SHA-256 integrity tag, not a production digital signature or independent verifier identity.'};
+ const integrity_tag=await sha256('proofpay-demo-verifier:'+canonical(body));
+ return {dataset,hash,attestation:{...body,integrity_tag}};
 }
-export async function verifyAttestation(att,hash){
+export async function verifyIntegrityTag(att,hash){
  if(!att||att.verdict!=='pass'||att.dataset_sha256!==hash) return false;
- const {signature,...body}=att; return signature===await sha256('proofpay-demo-verifier:'+canonical(body));
+ const {integrity_tag,...body}=att; return integrity_tag===await sha256('proofpay-demo-verifier:'+canonical(body));
+}
+export const verifyAttestation=verifyIntegrityTag;
+export function evaluateOffers(offers,{budget,now=Date.now()}={}){
+ const evaluated=offers.map(offer=>({offer,...policyCheck(offer,{budget,now})}));
+ const accepted=evaluated.find(e=>e.accept)?.offer||null;
+ return {evaluated,accepted,decision:accepted?'ACCEPTED':'REJECTED'};
+}
+export async function executePeer(peer,request,consent){
+ if(!consent) throw new Error('consent required before peer execution');
+ const exec=peer.network?.metadata?.execution;
+ if(!exec?.module) throw new Error('peer network declares no executable front-agent module');
+ const mod=await import(new URL(exec.module,peer.base).href);
+ const fn=mod[exec.entry||'executeSellerFront']||mod.default;
+ if(typeof fn!=='function') throw new Error('peer front agent entry not found');
+ const response=await fn(request);
+ if(response?.front_agent!==peer.network.metadata.front_man) throw new Error('peer response front_agent mismatch');
+ if(!Array.isArray(response.offers)||!response.dataset) throw new Error('peer response missing offers/dataset');
+ return response;
 }
 export function checkerReport(manifest,network){
  const checks=[

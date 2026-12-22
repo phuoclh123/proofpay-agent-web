@@ -11,18 +11,19 @@
     "default_router": "deterministic-local",
     "default_model": "policy-runtime-v1",
     "byok": {
-      "protocol": "openai-compatible",
-      "supported": true,
-      "storage": "session-only",
-      "peer_access": "never"
+      "supported": false,
+      "status": "not-implemented",
+      "note": "Deterministic policy runtime only; no LLM inference or BYOK call in this demo."
     }
   },
   "peer_policy": {
     "allowed_origins": [
-      "self"
+      "self",
+      "explicit-user-approved-external-peer"
     ],
     "consent": "explicit-before-contact",
-    "private_context": "deny-by-default"
+    "private_context": "deny-by-default",
+    "external_peer_note": "External peer only when user types its URL and ticks consent; CORS required."
   },
   "links": "links.json",
   "networks": [
