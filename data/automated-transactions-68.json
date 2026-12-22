@@ -1,0 +1,4413 @@
+{
+  "generated_at": "2026-12-22T16:45:49.411Z",
+  "kind": "automated-demo-transactions",
+  "disclaimer": "68 automated demo transactions executed by script in headless Chromium. NOT real users, NOT revenue, no real money moved. Sample data, deterministic policy agents.",
+  "buyer_origin": "http://127.0.0.1:18081",
+  "northwind_seller_origin": "http://127.0.0.1:18082 (cross-origin, CORS)",
+  "live_peer_url": "https://cdn.jsdelivr.net/gh/phuoclh123/proofpay-independent-seller@main/northwind-seller",
+  "stats": {
+    "total": 68,
+    "by_decision": {
+      "RELEASE": 28,
+      "REJECTED": 16,
+      "BLOCKED": 24
+    },
+    "by_seller": {
+      "proofpay-seller-builtin": 34,
+      "northwind-seller-cross-origin": 34
+    },
+    "cross_origin_txs": 30,
+    "no_consent_peer_contacts": 0,
+    "released_value_usd_demo": 242
+  },
+  "transactions": [
+    {
+      "tx": 1,
+      "target": "proofpay-seller-builtin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 10,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "RELEASE",
+      "accepted_offer": "proofpay-seller",
+      "price_usd": 9,
+      "dataset_sha256": "67ad1299928c2582…",
+      "duration_ms": 40,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "RELEASE",
+        "reason": "Verified delivery released",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": "proofpay-seller",
+        "price_usd": 9,
+        "dataset_sha256": "67ad1299928c2582713e9092ce379280d6536e8e05419b3f674eebdc9b5722aa",
+        "proof_sha256": "67ad1299928c2582713e9092ce379280d6536e8e05419b3f674eebdc9b5722aa",
+        "verification": {
+          "dataset_hash_match": true,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.106Z"
+      }
+    },
+    {
+      "tx": 2,
+      "target": "proofpay-seller-builtin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 10,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "RELEASE",
+      "accepted_offer": "proofpay-seller",
+      "price_usd": 9,
+      "dataset_sha256": "aa218981cff6bfd1…",
+      "duration_ms": 7,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "RELEASE",
+        "reason": "Verified delivery released",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": "proofpay-seller",
+        "price_usd": 9,
+        "dataset_sha256": "aa218981cff6bfd18a2548cece0116919cfa68a13ebcef1e67487854f65c5dfd",
+        "proof_sha256": "aa218981cff6bfd18a2548cece0116919cfa68a13ebcef1e67487854f65c5dfd",
+        "verification": {
+          "dataset_hash_match": true,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.145Z"
+      }
+    },
+    {
+      "tx": 3,
+      "target": "proofpay-seller-builtin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 9,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "RELEASE",
+      "accepted_offer": "proofpay-seller",
+      "price_usd": 9,
+      "dataset_sha256": "0cd8bcb2f903d205…",
+      "duration_ms": 8,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "RELEASE",
+        "reason": "Verified delivery released",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 9,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": "proofpay-seller",
+        "price_usd": 9,
+        "dataset_sha256": "0cd8bcb2f903d205a142f02ca34fcc355a523e7d742582b25e132315a79df8a2",
+        "proof_sha256": "0cd8bcb2f903d205a142f02ca34fcc355a523e7d742582b25e132315a79df8a2",
+        "verification": {
+          "dataset_hash_match": true,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.155Z"
+      }
+    },
+    {
+      "tx": 4,
+      "target": "proofpay-seller-builtin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 7,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "REJECTED",
+      "accepted_offer": null,
+      "price_usd": null,
+      "dataset_sha256": null,
+      "duration_ms": 6,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "REJECTED",
+        "reason": "No offer in budget / policy",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 7,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": null,
+        "price_usd": null,
+        "dataset_sha256": null,
+        "proof_sha256": null,
+        "verification": null,
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.160Z"
+      }
+    },
+    {
+      "tx": 5,
+      "target": "proofpay-seller-builtin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 5,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "REJECTED",
+      "accepted_offer": null,
+      "price_usd": null,
+      "dataset_sha256": null,
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "REJECTED",
+        "reason": "No offer in budget / policy",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 5,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": null,
+        "price_usd": null,
+        "dataset_sha256": null,
+        "proof_sha256": null,
+        "verification": null,
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.167Z"
+      }
+    },
+    {
+      "tx": 6,
+      "target": "proofpay-seller-builtin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 1,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "REJECTED",
+      "accepted_offer": null,
+      "price_usd": null,
+      "dataset_sha256": null,
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "REJECTED",
+        "reason": "No offer in budget / policy",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 1,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": null,
+        "price_usd": null,
+        "dataset_sha256": null,
+        "proof_sha256": null,
+        "verification": null,
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.171Z"
+      }
+    },
+    {
+      "tx": 7,
+      "target": "proofpay-seller-builtin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 15,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "RELEASE",
+      "accepted_offer": "premium-fresh",
+      "price_usd": 15,
+      "dataset_sha256": "84e82f7fa197bcc4…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "RELEASE",
+        "reason": "Verified delivery released",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 15,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": "premium-fresh",
+        "price_usd": 15,
+        "dataset_sha256": "84e82f7fa197bcc485a995b568546bcd9a6fe8814e54f02f3a213c7fe22cfbb5",
+        "proof_sha256": "84e82f7fa197bcc485a995b568546bcd9a6fe8814e54f02f3a213c7fe22cfbb5",
+        "verification": {
+          "dataset_hash_match": true,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.175Z"
+      }
+    },
+    {
+      "tx": 8,
+      "target": "proofpay-seller-builtin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 10,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "RELEASE",
+      "accepted_offer": "proofpay-seller",
+      "price_usd": 9,
+      "dataset_sha256": "b8b10cc134c4d889…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "RELEASE",
+        "reason": "Verified delivery released",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": "proofpay-seller",
+        "price_usd": 9,
+        "dataset_sha256": "b8b10cc134c4d889b563afae1d2f2f1eebf7aac58f6ed0a6aefb76b84e1b0924",
+        "proof_sha256": "b8b10cc134c4d889b563afae1d2f2f1eebf7aac58f6ed0a6aefb76b84e1b0924",
+        "verification": {
+          "dataset_hash_match": true,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.178Z"
+      }
+    },
+    {
+      "tx": 9,
+      "target": "proofpay-seller-builtin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 9,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "RELEASE",
+      "accepted_offer": "proofpay-seller",
+      "price_usd": 9,
+      "dataset_sha256": "8cc2a8eed519697d…",
+      "duration_ms": 8,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "RELEASE",
+        "reason": "Verified delivery released",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 9,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": "proofpay-seller",
+        "price_usd": 9,
+        "dataset_sha256": "8cc2a8eed519697d8e99932d5c83156e2eb97eb45287357d24b218b4250be8e7",
+        "proof_sha256": "8cc2a8eed519697d8e99932d5c83156e2eb97eb45287357d24b218b4250be8e7",
+        "verification": {
+          "dataset_hash_match": true,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.182Z"
+      }
+    },
+    {
+      "tx": 10,
+      "target": "proofpay-seller-builtin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 7,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "REJECTED",
+      "accepted_offer": null,
+      "price_usd": null,
+      "dataset_sha256": null,
+      "duration_ms": 5,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "REJECTED",
+        "reason": "No offer in budget / policy",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 7,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": null,
+        "price_usd": null,
+        "dataset_sha256": null,
+        "proof_sha256": null,
+        "verification": null,
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.190Z"
+      }
+    },
+    {
+      "tx": 11,
+      "target": "proofpay-seller-builtin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 10,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "RELEASE",
+      "accepted_offer": "proofpay-seller",
+      "price_usd": 9,
+      "dataset_sha256": "6b9bca126e61f217…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "RELEASE",
+        "reason": "Verified delivery released",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": "proofpay-seller",
+        "price_usd": 9,
+        "dataset_sha256": "6b9bca126e61f217f33ae601e89414ed2bae913a9aa53480b9f559bcb357c588",
+        "proof_sha256": "6b9bca126e61f217f33ae601e89414ed2bae913a9aa53480b9f559bcb357c588",
+        "verification": {
+          "dataset_hash_match": true,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.195Z"
+      }
+    },
+    {
+      "tx": 12,
+      "target": "proofpay-seller-builtin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 10,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "RELEASE",
+      "accepted_offer": "proofpay-seller",
+      "price_usd": 9,
+      "dataset_sha256": "6b49331a051ed13d…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "RELEASE",
+        "reason": "Verified delivery released",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": "proofpay-seller",
+        "price_usd": 9,
+        "dataset_sha256": "6b49331a051ed13ddf2e8a57a2917ef891c78ffce3514154ffd7612754c8e356",
+        "proof_sha256": "6b49331a051ed13ddf2e8a57a2917ef891c78ffce3514154ffd7612754c8e356",
+        "verification": {
+          "dataset_hash_match": true,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.199Z"
+      }
+    },
+    {
+      "tx": 13,
+      "target": "proofpay-seller-builtin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 9,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "RELEASE",
+      "accepted_offer": "proofpay-seller",
+      "price_usd": 9,
+      "dataset_sha256": "fcda0d4c25c1c109…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "RELEASE",
+        "reason": "Verified delivery released",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 9,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": "proofpay-seller",
+        "price_usd": 9,
+        "dataset_sha256": "fcda0d4c25c1c109bde3f817c361b836e4c04d469b0f27f23e3d91b7e1593f30",
+        "proof_sha256": "fcda0d4c25c1c109bde3f817c361b836e4c04d469b0f27f23e3d91b7e1593f30",
+        "verification": {
+          "dataset_hash_match": true,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.203Z"
+      }
+    },
+    {
+      "tx": 14,
+      "target": "proofpay-seller-builtin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 7,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "REJECTED",
+      "accepted_offer": null,
+      "price_usd": null,
+      "dataset_sha256": null,
+      "duration_ms": 7,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "REJECTED",
+        "reason": "No offer in budget / policy",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 7,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": null,
+        "price_usd": null,
+        "dataset_sha256": null,
+        "proof_sha256": null,
+        "verification": null,
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.207Z"
+      }
+    },
+    {
+      "tx": 15,
+      "target": "proofpay-seller-builtin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 5,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "REJECTED",
+      "accepted_offer": null,
+      "price_usd": null,
+      "dataset_sha256": null,
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "REJECTED",
+        "reason": "No offer in budget / policy",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 5,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": null,
+        "price_usd": null,
+        "dataset_sha256": null,
+        "proof_sha256": null,
+        "verification": null,
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.214Z"
+      }
+    },
+    {
+      "tx": 16,
+      "target": "proofpay-seller-builtin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 1,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "REJECTED",
+      "accepted_offer": null,
+      "price_usd": null,
+      "dataset_sha256": null,
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "REJECTED",
+        "reason": "No offer in budget / policy",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 1,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": null,
+        "price_usd": null,
+        "dataset_sha256": null,
+        "proof_sha256": null,
+        "verification": null,
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.218Z"
+      }
+    },
+    {
+      "tx": 17,
+      "target": "proofpay-seller-builtin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 15,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "RELEASE",
+      "accepted_offer": "premium-fresh",
+      "price_usd": 15,
+      "dataset_sha256": "909e74e919ada2f5…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "RELEASE",
+        "reason": "Verified delivery released",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 15,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": "premium-fresh",
+        "price_usd": 15,
+        "dataset_sha256": "909e74e919ada2f54d8d0024ae4ce58654860fa50f3e421734c11bb8c16e3d1d",
+        "proof_sha256": "909e74e919ada2f54d8d0024ae4ce58654860fa50f3e421734c11bb8c16e3d1d",
+        "verification": {
+          "dataset_hash_match": true,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.222Z"
+      }
+    },
+    {
+      "tx": 18,
+      "target": "proofpay-seller-builtin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 10,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "RELEASE",
+      "accepted_offer": "proofpay-seller",
+      "price_usd": 9,
+      "dataset_sha256": "db0b21e6a0d868d0…",
+      "duration_ms": 5,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "RELEASE",
+        "reason": "Verified delivery released",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": "proofpay-seller",
+        "price_usd": 9,
+        "dataset_sha256": "db0b21e6a0d868d055467287a8062c5ac0a1fd4ab1ddb557929ff822e19b7d3f",
+        "proof_sha256": "db0b21e6a0d868d055467287a8062c5ac0a1fd4ab1ddb557929ff822e19b7d3f",
+        "verification": {
+          "dataset_hash_match": true,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.227Z"
+      }
+    },
+    {
+      "tx": 19,
+      "target": "proofpay-seller-builtin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 9,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "RELEASE",
+      "accepted_offer": "proofpay-seller",
+      "price_usd": 9,
+      "dataset_sha256": "b2552e42a5b70e86…",
+      "duration_ms": 5,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "RELEASE",
+        "reason": "Verified delivery released",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 9,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": "proofpay-seller",
+        "price_usd": 9,
+        "dataset_sha256": "b2552e42a5b70e865cf6d7683f36c258e48f855ae17a323afc9353c6131430cc",
+        "proof_sha256": "b2552e42a5b70e865cf6d7683f36c258e48f855ae17a323afc9353c6131430cc",
+        "verification": {
+          "dataset_hash_match": true,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.232Z"
+      }
+    },
+    {
+      "tx": 20,
+      "target": "proofpay-seller-builtin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 7,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "REJECTED",
+      "accepted_offer": null,
+      "price_usd": null,
+      "dataset_sha256": null,
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "REJECTED",
+        "reason": "No offer in budget / policy",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 7,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": null,
+        "price_usd": null,
+        "dataset_sha256": null,
+        "proof_sha256": null,
+        "verification": null,
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.237Z"
+      }
+    },
+    {
+      "tx": 21,
+      "target": "proofpay-seller-builtin",
+      "scenario": "tamper-proof",
+      "consent": true,
+      "budget_usd": 10,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "BLOCKED",
+      "accepted_offer": "proofpay-seller",
+      "price_usd": 9,
+      "dataset_sha256": "ce04eb05e6a9642f…",
+      "duration_ms": 9,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "BLOCKED",
+        "reason": "Verification failed — fail closed",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": "proofpay-seller",
+        "price_usd": 9,
+        "dataset_sha256": "ce04eb05e6a9642f0c164647934117f488707c4638ce5ab3d79c59ed33968c34",
+        "proof_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "verification": {
+          "dataset_hash_match": false,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.241Z"
+      }
+    },
+    {
+      "tx": 22,
+      "target": "proofpay-seller-builtin",
+      "scenario": "tamper-proof",
+      "consent": true,
+      "budget_usd": 10,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "BLOCKED",
+      "accepted_offer": "proofpay-seller",
+      "price_usd": 9,
+      "dataset_sha256": "fa8b76ed676f3b57…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "BLOCKED",
+        "reason": "Verification failed — fail closed",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": "proofpay-seller",
+        "price_usd": 9,
+        "dataset_sha256": "fa8b76ed676f3b577428dfb5efe711875f7c9f0c06624e82152d26324d1e800e",
+        "proof_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "verification": {
+          "dataset_hash_match": false,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.250Z"
+      }
+    },
+    {
+      "tx": 23,
+      "target": "proofpay-seller-builtin",
+      "scenario": "tamper-proof",
+      "consent": true,
+      "budget_usd": 10,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "BLOCKED",
+      "accepted_offer": "proofpay-seller",
+      "price_usd": 9,
+      "dataset_sha256": "646f99ed3d301449…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "BLOCKED",
+        "reason": "Verification failed — fail closed",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": "proofpay-seller",
+        "price_usd": 9,
+        "dataset_sha256": "646f99ed3d3014498133a9f05408e1670faa61361f90e80d7cc9d157d8adc669",
+        "proof_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "verification": {
+          "dataset_hash_match": false,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.253Z"
+      }
+    },
+    {
+      "tx": 24,
+      "target": "proofpay-seller-builtin",
+      "scenario": "tamper-proof",
+      "consent": true,
+      "budget_usd": 10,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "BLOCKED",
+      "accepted_offer": "proofpay-seller",
+      "price_usd": 9,
+      "dataset_sha256": "6f772538ab698dbd…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "BLOCKED",
+        "reason": "Verification failed — fail closed",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": "proofpay-seller",
+        "price_usd": 9,
+        "dataset_sha256": "6f772538ab698dbdecd25f07cec06be35e1136048ebf26aefdb758ee101c401e",
+        "proof_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "verification": {
+          "dataset_hash_match": false,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.257Z"
+      }
+    },
+    {
+      "tx": 25,
+      "target": "proofpay-seller-builtin",
+      "scenario": "tamper-proof",
+      "consent": true,
+      "budget_usd": 10,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "BLOCKED",
+      "accepted_offer": "proofpay-seller",
+      "price_usd": 9,
+      "dataset_sha256": "1784ba8f46f08403…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "BLOCKED",
+        "reason": "Verification failed — fail closed",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": "proofpay-seller",
+        "price_usd": 9,
+        "dataset_sha256": "1784ba8f46f084036dd9d8b09ac35db43eb930a101fd625b86aaa96b577e9f7d",
+        "proof_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "verification": {
+          "dataset_hash_match": false,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.261Z"
+      }
+    },
+    {
+      "tx": 26,
+      "target": "proofpay-seller-builtin",
+      "scenario": "tamper-proof",
+      "consent": true,
+      "budget_usd": 10,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "BLOCKED",
+      "accepted_offer": "proofpay-seller",
+      "price_usd": 9,
+      "dataset_sha256": "f40ff0c1173624ef…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "BLOCKED",
+        "reason": "Verification failed — fail closed",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": "proofpay-seller",
+        "price_usd": 9,
+        "dataset_sha256": "f40ff0c1173624ef9af27293bb5213e16e78d4da4a024ebe46fd7867bf01d194",
+        "proof_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "verification": {
+          "dataset_hash_match": false,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.265Z"
+      }
+    },
+    {
+      "tx": 27,
+      "target": "proofpay-seller-builtin",
+      "scenario": "tamper-proof",
+      "consent": true,
+      "budget_usd": 10,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "BLOCKED",
+      "accepted_offer": "proofpay-seller",
+      "price_usd": 9,
+      "dataset_sha256": "f69dccc67d65a702…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "BLOCKED",
+        "reason": "Verification failed — fail closed",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": "proofpay-seller",
+        "price_usd": 9,
+        "dataset_sha256": "f69dccc67d65a70260db7dc890c4e6e361000ce42bd7f5138a63b1d74ffb7580",
+        "proof_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "verification": {
+          "dataset_hash_match": false,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.269Z"
+      }
+    },
+    {
+      "tx": 28,
+      "target": "proofpay-seller-builtin",
+      "scenario": "tamper-proof",
+      "consent": true,
+      "budget_usd": 10,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "BLOCKED",
+      "accepted_offer": "proofpay-seller",
+      "price_usd": 9,
+      "dataset_sha256": "04b983d7f2fc15db…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "BLOCKED",
+        "reason": "Verification failed — fail closed",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": "proofpay-seller",
+        "price_usd": 9,
+        "dataset_sha256": "04b983d7f2fc15db3f132b4ae617d9f679be75ad80b9dbe9040f02a2ce7ca7fd",
+        "proof_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "verification": {
+          "dataset_hash_match": false,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.273Z"
+      }
+    },
+    {
+      "tx": 29,
+      "target": "proofpay-seller-builtin",
+      "scenario": "no-consent",
+      "consent": false,
+      "budget_usd": 10,
+      "peer_origin": null,
+      "peer_contacted": false,
+      "seller_id": null,
+      "offers": [],
+      "decision": "BLOCKED",
+      "accepted_offer": null,
+      "price_usd": null,
+      "dataset_sha256": null,
+      "duration_ms": 1,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "BLOCKED",
+        "reason": "Explicit consent is required before contacting the peer agent.",
+        "buyer": "buyer_front",
+        "seller": null,
+        "peer_origin": "same-origin",
+        "seller_front_agent": null,
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [],
+        "offer": null,
+        "price_usd": null,
+        "dataset_sha256": null,
+        "proof_sha256": null,
+        "verification": null,
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.276Z"
+      }
+    },
+    {
+      "tx": 30,
+      "target": "proofpay-seller-builtin",
+      "scenario": "no-consent",
+      "consent": false,
+      "budget_usd": 10,
+      "peer_origin": null,
+      "peer_contacted": false,
+      "seller_id": null,
+      "offers": [],
+      "decision": "BLOCKED",
+      "accepted_offer": null,
+      "price_usd": null,
+      "dataset_sha256": null,
+      "duration_ms": 0,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "BLOCKED",
+        "reason": "Explicit consent is required before contacting the peer agent.",
+        "buyer": "buyer_front",
+        "seller": null,
+        "peer_origin": "same-origin",
+        "seller_front_agent": null,
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [],
+        "offer": null,
+        "price_usd": null,
+        "dataset_sha256": null,
+        "proof_sha256": null,
+        "verification": null,
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.277Z"
+      }
+    },
+    {
+      "tx": 31,
+      "target": "proofpay-seller-builtin",
+      "scenario": "no-consent",
+      "consent": false,
+      "budget_usd": 10,
+      "peer_origin": null,
+      "peer_contacted": false,
+      "seller_id": null,
+      "offers": [],
+      "decision": "BLOCKED",
+      "accepted_offer": null,
+      "price_usd": null,
+      "dataset_sha256": null,
+      "duration_ms": 0,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "BLOCKED",
+        "reason": "Explicit consent is required before contacting the peer agent.",
+        "buyer": "buyer_front",
+        "seller": null,
+        "peer_origin": "same-origin",
+        "seller_front_agent": null,
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [],
+        "offer": null,
+        "price_usd": null,
+        "dataset_sha256": null,
+        "proof_sha256": null,
+        "verification": null,
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.277Z"
+      }
+    },
+    {
+      "tx": 32,
+      "target": "proofpay-seller-builtin",
+      "scenario": "no-consent",
+      "consent": false,
+      "budget_usd": 10,
+      "peer_origin": null,
+      "peer_contacted": false,
+      "seller_id": null,
+      "offers": [],
+      "decision": "BLOCKED",
+      "accepted_offer": null,
+      "price_usd": null,
+      "dataset_sha256": null,
+      "duration_ms": 0,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "BLOCKED",
+        "reason": "Explicit consent is required before contacting the peer agent.",
+        "buyer": "buyer_front",
+        "seller": null,
+        "peer_origin": "same-origin",
+        "seller_front_agent": null,
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [],
+        "offer": null,
+        "price_usd": null,
+        "dataset_sha256": null,
+        "proof_sha256": null,
+        "verification": null,
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.277Z"
+      }
+    },
+    {
+      "tx": 33,
+      "target": "proofpay-seller-builtin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 1,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "REJECTED",
+      "accepted_offer": null,
+      "price_usd": null,
+      "dataset_sha256": null,
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "REJECTED",
+        "reason": "No offer in budget / policy",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 1,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": null,
+        "price_usd": null,
+        "dataset_sha256": null,
+        "proof_sha256": null,
+        "verification": null,
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.277Z"
+      }
+    },
+    {
+      "tx": 34,
+      "target": "proofpay-seller-builtin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 1,
+      "peer_origin": "http://127.0.0.1:18081",
+      "peer_contacted": true,
+      "seller_id": "proofpay-seller",
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9
+        }
+      ],
+      "decision": "REJECTED",
+      "accepted_offer": null,
+      "price_usd": null,
+      "dataset_sha256": null,
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "REJECTED",
+        "reason": "No offer in budget / policy",
+        "buyer": "buyer_front",
+        "seller": "proofpay-seller",
+        "peer_origin": "http://127.0.0.1:18081",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 1,
+        "offers": [
+          {
+            "id": "cheap-stale",
+            "price_usd": 4,
+            "currency": "USD"
+          },
+          {
+            "id": "premium-fresh",
+            "price_usd": 15,
+            "currency": "USD"
+          },
+          {
+            "id": "proofpay-seller",
+            "price_usd": 9,
+            "currency": "USD"
+          }
+        ],
+        "offer": null,
+        "price_usd": null,
+        "dataset_sha256": null,
+        "proof_sha256": null,
+        "verification": null,
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.281Z"
+      }
+    },
+    {
+      "tx": 35,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 10,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "RELEASE",
+      "accepted_offer": "northwind-seller",
+      "price_usd": 7,
+      "dataset_sha256": "85724a6b125814f2…",
+      "duration_ms": 8,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "RELEASE",
+        "reason": "Verified delivery released",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": "northwind-seller",
+        "price_usd": 7,
+        "dataset_sha256": "85724a6b125814f27761b07321795efb1dd2c7492f840b57b0170fb28005be11",
+        "proof_sha256": "85724a6b125814f27761b07321795efb1dd2c7492f840b57b0170fb28005be11",
+        "verification": {
+          "dataset_hash_match": true,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.285Z"
+      }
+    },
+    {
+      "tx": 36,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 10,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "RELEASE",
+      "accepted_offer": "northwind-seller",
+      "price_usd": 7,
+      "dataset_sha256": "ad6e20084b8d84b0…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "RELEASE",
+        "reason": "Verified delivery released",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": "northwind-seller",
+        "price_usd": 7,
+        "dataset_sha256": "ad6e20084b8d84b0909e360b74fcbee5972d28b93f67caf60272a1548a9b0594",
+        "proof_sha256": "ad6e20084b8d84b0909e360b74fcbee5972d28b93f67caf60272a1548a9b0594",
+        "verification": {
+          "dataset_hash_match": true,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.292Z"
+      }
+    },
+    {
+      "tx": 37,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 9,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "RELEASE",
+      "accepted_offer": "northwind-seller",
+      "price_usd": 7,
+      "dataset_sha256": "1edfa5336518e903…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "RELEASE",
+        "reason": "Verified delivery released",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 9,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": "northwind-seller",
+        "price_usd": 7,
+        "dataset_sha256": "1edfa5336518e903268100a73b3a256a14a7e13666d91228d3633373f46f5364",
+        "proof_sha256": "1edfa5336518e903268100a73b3a256a14a7e13666d91228d3633373f46f5364",
+        "verification": {
+          "dataset_hash_match": true,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.297Z"
+      }
+    },
+    {
+      "tx": 38,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 7,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "RELEASE",
+      "accepted_offer": "northwind-seller",
+      "price_usd": 7,
+      "dataset_sha256": "fe96459d5d6dc250…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "RELEASE",
+        "reason": "Verified delivery released",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 7,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": "northwind-seller",
+        "price_usd": 7,
+        "dataset_sha256": "fe96459d5d6dc2508d06c0dad74ef852f53b248501fda9e271d772059521b720",
+        "proof_sha256": "fe96459d5d6dc2508d06c0dad74ef852f53b248501fda9e271d772059521b720",
+        "verification": {
+          "dataset_hash_match": true,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.301Z"
+      }
+    },
+    {
+      "tx": 39,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 5,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "REJECTED",
+      "accepted_offer": null,
+      "price_usd": null,
+      "dataset_sha256": null,
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "REJECTED",
+        "reason": "No offer in budget / policy",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 5,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": null,
+        "price_usd": null,
+        "dataset_sha256": null,
+        "proof_sha256": null,
+        "verification": null,
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.305Z"
+      }
+    },
+    {
+      "tx": 40,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 1,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "REJECTED",
+      "accepted_offer": null,
+      "price_usd": null,
+      "dataset_sha256": null,
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "REJECTED",
+        "reason": "No offer in budget / policy",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 1,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": null,
+        "price_usd": null,
+        "dataset_sha256": null,
+        "proof_sha256": null,
+        "verification": null,
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.309Z"
+      }
+    },
+    {
+      "tx": 41,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 15,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "RELEASE",
+      "accepted_offer": "northwind-premium",
+      "price_usd": 12,
+      "dataset_sha256": "6af8f47b9702de57…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "RELEASE",
+        "reason": "Verified delivery released",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 15,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": "northwind-premium",
+        "price_usd": 12,
+        "dataset_sha256": "6af8f47b9702de573d7a7c6d308da06149a6fc1cc398b466ba4f35e0eaebdb90",
+        "proof_sha256": "6af8f47b9702de573d7a7c6d308da06149a6fc1cc398b466ba4f35e0eaebdb90",
+        "verification": {
+          "dataset_hash_match": true,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.312Z"
+      }
+    },
+    {
+      "tx": 42,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 10,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "RELEASE",
+      "accepted_offer": "northwind-seller",
+      "price_usd": 7,
+      "dataset_sha256": "ef760557046c45c9…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "RELEASE",
+        "reason": "Verified delivery released",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": "northwind-seller",
+        "price_usd": 7,
+        "dataset_sha256": "ef760557046c45c91b8dfa73c7210d1d1258e38d8713fea6727c3361075e8046",
+        "proof_sha256": "ef760557046c45c91b8dfa73c7210d1d1258e38d8713fea6727c3361075e8046",
+        "verification": {
+          "dataset_hash_match": true,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.317Z"
+      }
+    },
+    {
+      "tx": 43,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 9,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "RELEASE",
+      "accepted_offer": "northwind-seller",
+      "price_usd": 7,
+      "dataset_sha256": "a5bbfc4512a21602…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "RELEASE",
+        "reason": "Verified delivery released",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 9,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": "northwind-seller",
+        "price_usd": 7,
+        "dataset_sha256": "a5bbfc4512a216029ad9d9bd38aae7191b56594f04196a472069a8274efb1d1b",
+        "proof_sha256": "a5bbfc4512a216029ad9d9bd38aae7191b56594f04196a472069a8274efb1d1b",
+        "verification": {
+          "dataset_hash_match": true,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.320Z"
+      }
+    },
+    {
+      "tx": 44,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 7,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "RELEASE",
+      "accepted_offer": "northwind-seller",
+      "price_usd": 7,
+      "dataset_sha256": "4c507420e4c64528…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "RELEASE",
+        "reason": "Verified delivery released",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 7,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": "northwind-seller",
+        "price_usd": 7,
+        "dataset_sha256": "4c507420e4c645281ccb3c75dc641b28d2b7c5bbd1581ac68e4456f11b2c3f5e",
+        "proof_sha256": "4c507420e4c645281ccb3c75dc641b28d2b7c5bbd1581ac68e4456f11b2c3f5e",
+        "verification": {
+          "dataset_hash_match": true,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.324Z"
+      }
+    },
+    {
+      "tx": 45,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 10,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "RELEASE",
+      "accepted_offer": "northwind-seller",
+      "price_usd": 7,
+      "dataset_sha256": "56affe712ce7ff3e…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "RELEASE",
+        "reason": "Verified delivery released",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": "northwind-seller",
+        "price_usd": 7,
+        "dataset_sha256": "56affe712ce7ff3e71a217539999c4568a1b96403d6e3f6930b039354cc78330",
+        "proof_sha256": "56affe712ce7ff3e71a217539999c4568a1b96403d6e3f6930b039354cc78330",
+        "verification": {
+          "dataset_hash_match": true,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.329Z"
+      }
+    },
+    {
+      "tx": 46,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 10,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "RELEASE",
+      "accepted_offer": "northwind-seller",
+      "price_usd": 7,
+      "dataset_sha256": "099fec2d620e0b6a…",
+      "duration_ms": 3,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "RELEASE",
+        "reason": "Verified delivery released",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": "northwind-seller",
+        "price_usd": 7,
+        "dataset_sha256": "099fec2d620e0b6ab88d53abd26f9eebe5e4a02b05949e5febb1ec4bf61b521e",
+        "proof_sha256": "099fec2d620e0b6ab88d53abd26f9eebe5e4a02b05949e5febb1ec4bf61b521e",
+        "verification": {
+          "dataset_hash_match": true,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.333Z"
+      }
+    },
+    {
+      "tx": 47,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 9,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "RELEASE",
+      "accepted_offer": "northwind-seller",
+      "price_usd": 7,
+      "dataset_sha256": "527b62a2781d9efd…",
+      "duration_ms": 3,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "RELEASE",
+        "reason": "Verified delivery released",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 9,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": "northwind-seller",
+        "price_usd": 7,
+        "dataset_sha256": "527b62a2781d9efd8a0bb6daaaaff9f6bb9a9297a7d9f9fd1a488cd01a4d61da",
+        "proof_sha256": "527b62a2781d9efd8a0bb6daaaaff9f6bb9a9297a7d9f9fd1a488cd01a4d61da",
+        "verification": {
+          "dataset_hash_match": true,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.336Z"
+      }
+    },
+    {
+      "tx": 48,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 7,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "RELEASE",
+      "accepted_offer": "northwind-seller",
+      "price_usd": 7,
+      "dataset_sha256": "c98cc914b0684de1…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "RELEASE",
+        "reason": "Verified delivery released",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 7,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": "northwind-seller",
+        "price_usd": 7,
+        "dataset_sha256": "c98cc914b0684de14b9a9c953bbb7865519c3987cfb26bf581aa7792c50b011f",
+        "proof_sha256": "c98cc914b0684de14b9a9c953bbb7865519c3987cfb26bf581aa7792c50b011f",
+        "verification": {
+          "dataset_hash_match": true,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.339Z"
+      }
+    },
+    {
+      "tx": 49,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 5,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "REJECTED",
+      "accepted_offer": null,
+      "price_usd": null,
+      "dataset_sha256": null,
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "REJECTED",
+        "reason": "No offer in budget / policy",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 5,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": null,
+        "price_usd": null,
+        "dataset_sha256": null,
+        "proof_sha256": null,
+        "verification": null,
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.343Z"
+      }
+    },
+    {
+      "tx": 50,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 1,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "REJECTED",
+      "accepted_offer": null,
+      "price_usd": null,
+      "dataset_sha256": null,
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "REJECTED",
+        "reason": "No offer in budget / policy",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 1,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": null,
+        "price_usd": null,
+        "dataset_sha256": null,
+        "proof_sha256": null,
+        "verification": null,
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.347Z"
+      }
+    },
+    {
+      "tx": 51,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 15,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "RELEASE",
+      "accepted_offer": "northwind-premium",
+      "price_usd": 12,
+      "dataset_sha256": "3f485a06f158d74f…",
+      "duration_ms": 3,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "RELEASE",
+        "reason": "Verified delivery released",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 15,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": "northwind-premium",
+        "price_usd": 12,
+        "dataset_sha256": "3f485a06f158d74f86f69557bb87307e5399e957301a3d0d5940eb5f155617a5",
+        "proof_sha256": "3f485a06f158d74f86f69557bb87307e5399e957301a3d0d5940eb5f155617a5",
+        "verification": {
+          "dataset_hash_match": true,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.351Z"
+      }
+    },
+    {
+      "tx": 52,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 10,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "RELEASE",
+      "accepted_offer": "northwind-seller",
+      "price_usd": 7,
+      "dataset_sha256": "0d61768f2c9bbb94…",
+      "duration_ms": 3,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "RELEASE",
+        "reason": "Verified delivery released",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": "northwind-seller",
+        "price_usd": 7,
+        "dataset_sha256": "0d61768f2c9bbb94af45ba70c4059ebd09836bde6f5c339a76ff0042a3619b5a",
+        "proof_sha256": "0d61768f2c9bbb94af45ba70c4059ebd09836bde6f5c339a76ff0042a3619b5a",
+        "verification": {
+          "dataset_hash_match": true,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.354Z"
+      }
+    },
+    {
+      "tx": 53,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 9,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "RELEASE",
+      "accepted_offer": "northwind-seller",
+      "price_usd": 7,
+      "dataset_sha256": "198673fbdcc1bb90…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "RELEASE",
+        "reason": "Verified delivery released",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 9,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": "northwind-seller",
+        "price_usd": 7,
+        "dataset_sha256": "198673fbdcc1bb9001555378f5abe8408139dabcaba56c9fbf85e93f184c2683",
+        "proof_sha256": "198673fbdcc1bb9001555378f5abe8408139dabcaba56c9fbf85e93f184c2683",
+        "verification": {
+          "dataset_hash_match": true,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.357Z"
+      }
+    },
+    {
+      "tx": 54,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 7,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "RELEASE",
+      "accepted_offer": "northwind-seller",
+      "price_usd": 7,
+      "dataset_sha256": "e86c9a4c4940b1e7…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "RELEASE",
+        "reason": "Verified delivery released",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 7,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": "northwind-seller",
+        "price_usd": 7,
+        "dataset_sha256": "e86c9a4c4940b1e707ce90186fa948416e62a0f0ea9dc2bee248c511aeb3db00",
+        "proof_sha256": "e86c9a4c4940b1e707ce90186fa948416e62a0f0ea9dc2bee248c511aeb3db00",
+        "verification": {
+          "dataset_hash_match": true,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.361Z"
+      }
+    },
+    {
+      "tx": 55,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "tamper-proof",
+      "consent": true,
+      "budget_usd": 10,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "BLOCKED",
+      "accepted_offer": "northwind-seller",
+      "price_usd": 7,
+      "dataset_sha256": "159f135c3bfa1ac8…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "BLOCKED",
+        "reason": "Verification failed — fail closed",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": "northwind-seller",
+        "price_usd": 7,
+        "dataset_sha256": "159f135c3bfa1ac81499b750273a0d7d0a8f1e06158e6888d3f9f55001f6e797",
+        "proof_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "verification": {
+          "dataset_hash_match": false,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.365Z"
+      }
+    },
+    {
+      "tx": 56,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "tamper-proof",
+      "consent": true,
+      "budget_usd": 10,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "BLOCKED",
+      "accepted_offer": "northwind-seller",
+      "price_usd": 7,
+      "dataset_sha256": "efbfa82a10638857…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "BLOCKED",
+        "reason": "Verification failed — fail closed",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": "northwind-seller",
+        "price_usd": 7,
+        "dataset_sha256": "efbfa82a10638857697ce6fe3906fc19890d9efca4f9fb757e8dbec2d62d4608",
+        "proof_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "verification": {
+          "dataset_hash_match": false,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.369Z"
+      }
+    },
+    {
+      "tx": 57,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "tamper-proof",
+      "consent": true,
+      "budget_usd": 10,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "BLOCKED",
+      "accepted_offer": "northwind-seller",
+      "price_usd": 7,
+      "dataset_sha256": "52579815c6fb0464…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "BLOCKED",
+        "reason": "Verification failed — fail closed",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": "northwind-seller",
+        "price_usd": 7,
+        "dataset_sha256": "52579815c6fb0464207c33ec1c07304ecacbd5824119a49b4c122d66735daa4f",
+        "proof_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "verification": {
+          "dataset_hash_match": false,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.373Z"
+      }
+    },
+    {
+      "tx": 58,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "tamper-proof",
+      "consent": true,
+      "budget_usd": 10,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "BLOCKED",
+      "accepted_offer": "northwind-seller",
+      "price_usd": 7,
+      "dataset_sha256": "e7be8958ed48be2b…",
+      "duration_ms": 3,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "BLOCKED",
+        "reason": "Verification failed — fail closed",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": "northwind-seller",
+        "price_usd": 7,
+        "dataset_sha256": "e7be8958ed48be2b46bbc0af18b98131464073c958ba44877e51f7ca16dfa825",
+        "proof_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "verification": {
+          "dataset_hash_match": false,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.377Z"
+      }
+    },
+    {
+      "tx": 59,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "tamper-proof",
+      "consent": true,
+      "budget_usd": 10,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "BLOCKED",
+      "accepted_offer": "northwind-seller",
+      "price_usd": 7,
+      "dataset_sha256": "c2b6f5722dee2ad3…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "BLOCKED",
+        "reason": "Verification failed — fail closed",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": "northwind-seller",
+        "price_usd": 7,
+        "dataset_sha256": "c2b6f5722dee2ad32cb6d4de3d8a017097746da1f261814821817662c6a647c3",
+        "proof_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "verification": {
+          "dataset_hash_match": false,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.380Z"
+      }
+    },
+    {
+      "tx": 60,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "tamper-proof",
+      "consent": true,
+      "budget_usd": 10,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "BLOCKED",
+      "accepted_offer": "northwind-seller",
+      "price_usd": 7,
+      "dataset_sha256": "9365882f1b0c9cf4…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "BLOCKED",
+        "reason": "Verification failed — fail closed",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": "northwind-seller",
+        "price_usd": 7,
+        "dataset_sha256": "9365882f1b0c9cf40ea583c1fc510afaca25bf56d158ff19f494a23b5420b26c",
+        "proof_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "verification": {
+          "dataset_hash_match": false,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.384Z"
+      }
+    },
+    {
+      "tx": 61,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "tamper-proof",
+      "consent": true,
+      "budget_usd": 10,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "BLOCKED",
+      "accepted_offer": "northwind-seller",
+      "price_usd": 7,
+      "dataset_sha256": "8a23b04227255d7d…",
+      "duration_ms": 3,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "BLOCKED",
+        "reason": "Verification failed — fail closed",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": "northwind-seller",
+        "price_usd": 7,
+        "dataset_sha256": "8a23b04227255d7d758c63b22e4f4d44ad620367acdbe6bb45c40bbb7d17355a",
+        "proof_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "verification": {
+          "dataset_hash_match": false,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.388Z"
+      }
+    },
+    {
+      "tx": 62,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "tamper-proof",
+      "consent": true,
+      "budget_usd": 10,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "BLOCKED",
+      "accepted_offer": "northwind-seller",
+      "price_usd": 7,
+      "dataset_sha256": "b20855870658130d…",
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "BLOCKED",
+        "reason": "Verification failed — fail closed",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": "northwind-seller",
+        "price_usd": 7,
+        "dataset_sha256": "b20855870658130d76770edb075d76ab17797d3df82e63314922e26f31dc9b7b",
+        "proof_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "verification": {
+          "dataset_hash_match": false,
+          "integrity_tag": "pass"
+        },
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.392Z"
+      }
+    },
+    {
+      "tx": 63,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "no-consent",
+      "consent": false,
+      "budget_usd": 10,
+      "peer_origin": null,
+      "peer_contacted": false,
+      "seller_id": null,
+      "offers": [],
+      "decision": "BLOCKED",
+      "accepted_offer": null,
+      "price_usd": null,
+      "dataset_sha256": null,
+      "duration_ms": 0,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "BLOCKED",
+        "reason": "Explicit consent is required before contacting the peer agent.",
+        "buyer": "buyer_front",
+        "seller": null,
+        "peer_origin": "same-origin",
+        "seller_front_agent": null,
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [],
+        "offer": null,
+        "price_usd": null,
+        "dataset_sha256": null,
+        "proof_sha256": null,
+        "verification": null,
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.396Z"
+      }
+    },
+    {
+      "tx": 64,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "no-consent",
+      "consent": false,
+      "budget_usd": 10,
+      "peer_origin": null,
+      "peer_contacted": false,
+      "seller_id": null,
+      "offers": [],
+      "decision": "BLOCKED",
+      "accepted_offer": null,
+      "price_usd": null,
+      "dataset_sha256": null,
+      "duration_ms": 0,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "BLOCKED",
+        "reason": "Explicit consent is required before contacting the peer agent.",
+        "buyer": "buyer_front",
+        "seller": null,
+        "peer_origin": "same-origin",
+        "seller_front_agent": null,
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [],
+        "offer": null,
+        "price_usd": null,
+        "dataset_sha256": null,
+        "proof_sha256": null,
+        "verification": null,
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.396Z"
+      }
+    },
+    {
+      "tx": 65,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "no-consent",
+      "consent": false,
+      "budget_usd": 10,
+      "peer_origin": null,
+      "peer_contacted": false,
+      "seller_id": null,
+      "offers": [],
+      "decision": "BLOCKED",
+      "accepted_offer": null,
+      "price_usd": null,
+      "dataset_sha256": null,
+      "duration_ms": 0,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "BLOCKED",
+        "reason": "Explicit consent is required before contacting the peer agent.",
+        "buyer": "buyer_front",
+        "seller": null,
+        "peer_origin": "same-origin",
+        "seller_front_agent": null,
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [],
+        "offer": null,
+        "price_usd": null,
+        "dataset_sha256": null,
+        "proof_sha256": null,
+        "verification": null,
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.396Z"
+      }
+    },
+    {
+      "tx": 66,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "no-consent",
+      "consent": false,
+      "budget_usd": 10,
+      "peer_origin": null,
+      "peer_contacted": false,
+      "seller_id": null,
+      "offers": [],
+      "decision": "BLOCKED",
+      "accepted_offer": null,
+      "price_usd": null,
+      "dataset_sha256": null,
+      "duration_ms": 0,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "BLOCKED",
+        "reason": "Explicit consent is required before contacting the peer agent.",
+        "buyer": "buyer_front",
+        "seller": null,
+        "peer_origin": "same-origin",
+        "seller_front_agent": null,
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 10,
+        "offers": [],
+        "offer": null,
+        "price_usd": null,
+        "dataset_sha256": null,
+        "proof_sha256": null,
+        "verification": null,
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.396Z"
+      }
+    },
+    {
+      "tx": 67,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 1,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "REJECTED",
+      "accepted_offer": null,
+      "price_usd": null,
+      "dataset_sha256": null,
+      "duration_ms": 3,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "REJECTED",
+        "reason": "No offer in budget / policy",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 1,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": null,
+        "price_usd": null,
+        "dataset_sha256": null,
+        "proof_sha256": null,
+        "verification": null,
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.396Z"
+      }
+    },
+    {
+      "tx": 68,
+      "target": "northwind-seller-cross-origin",
+      "scenario": "normal",
+      "consent": true,
+      "budget_usd": 1,
+      "peer_origin": "http://127.0.0.1:18082",
+      "peer_contacted": true,
+      "seller_id": "northwind-seller",
+      "offers": [
+        {
+          "id": "northwind-stale",
+          "price_usd": 3
+        },
+        {
+          "id": "northwind-premium",
+          "price_usd": 12
+        },
+        {
+          "id": "northwind-seller",
+          "price_usd": 7
+        }
+      ],
+      "decision": "REJECTED",
+      "accepted_offer": null,
+      "price_usd": null,
+      "dataset_sha256": null,
+      "duration_ms": 4,
+      "receipt": {
+        "type": "proofpay-audit-receipt/v1",
+        "build": "proofpay-agent-web/2026-12-22-p0p1-v2",
+        "decision": "REJECTED",
+        "reason": "No offer in budget / policy",
+        "buyer": "buyer_front",
+        "seller": "northwind-seller",
+        "peer_origin": "http://127.0.0.1:18082",
+        "seller_front_agent": "seller_front",
+        "need": "Fresh dataset-v1 market sample",
+        "budget_usd": 1,
+        "offers": [
+          {
+            "id": "northwind-stale",
+            "price_usd": 3,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-premium",
+            "price_usd": 12,
+            "currency": "USD"
+          },
+          {
+            "id": "northwind-seller",
+            "price_usd": 7,
+            "currency": "USD"
+          }
+        ],
+        "offer": null,
+        "price_usd": null,
+        "dataset_sha256": null,
+        "proof_sha256": null,
+        "verification": null,
+        "attestation_note": "Demo integrity tag only; not a production digital signature.",
+        "private_context_sent": "[REDACTED]",
+        "timestamp": "2026-12-22T16:45:49.400Z"
+      }
+    }
+  ]
+}
