@@ -2,7 +2,12 @@
   "metadata": {
     "name": "independent-seller",
     "description": "Independent seller",
-    "front_man": "seller_front"
+    "front_man": "seller_front",
+    "execution": {
+      "type": "browser-module",
+      "module": "seller-agent.js",
+      "entry": "executeSellerFront"
+    }
   },
   "runtime_limits": {
     "max_depth": 2,
