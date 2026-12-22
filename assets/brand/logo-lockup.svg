@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" role="img" aria-label="ProofPay Agent Web">
+  <title>ProofPay Agent Web — logo lockup</title>
+  <defs>
+    <linearGradient id="pp-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#35C8F2"/>
+      <stop offset="0.55" stop-color="#3979FF"/>
+      <stop offset="1" stop-color="#8065F5"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(6 6) scale(1.125)">
+    <circle cx="48" cy="48" r="39" fill="none" stroke="url(#pp-grad)" stroke-width="7"
+            stroke-linecap="round" stroke-dasharray="206 39" transform="rotate(-40 48 48)"/>
+    <circle cx="80" cy="25" r="6.5" fill="#2DD4A0"/>
+    <path fill="#F1F5F9" fill-rule="evenodd"
+          d="M33 69 V27 h18 a13.5 13.5 0 0 1 0 27 h-9 v15 Z
+             M42 36 h8 a4.5 4.5 0 0 1 0 9 h-8 Z"/>
+    <path d="M45 58 l8 8 15 -17" fill="none" stroke="#080E18" stroke-width="11"
+          stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M45 58 l8 8 15 -17" fill="none" stroke="#2DD4A0" stroke-width="6.5"
+          stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="140" y="66" font-family="Inter, Manrope, Arial, sans-serif" font-size="52"
+        font-weight="900" letter-spacing="-1.5" fill="#F1F5F9">Proof<tspan fill="#35C8F2">Pay</tspan></text>
+  <text x="142" y="96" font-family="Inter, Manrope, Arial, sans-serif" font-size="16"
+        font-weight="700" letter-spacing="4" fill="#91A1B5">AGENT WEB · TRUST LAYER</text>
+</svg>
