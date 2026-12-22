@@ -1,0 +1,58 @@
+<!doctype html><meta charset="utf-8"><title>ProofPay automated transaction harness</title>
+<pre id="out">RUNNING</pre>
+<script type="module">
+import {loadPeer,executePeer,evaluateOffers,sha256,canonical,verifyIntegrityTag,buildReceipt} from '../runtime.js';
+const params=new URLSearchParams(location.search);
+const northwindOrigin=params.get('northwind'); // e.g. http://127.0.0.1:18082 (different origin)
+const sellers=[
+ {target:'proofpay-seller-builtin',peerUrl:'../seller/proofpay-seller',explicitExternal:false},
+ {target:'northwind-seller-cross-origin',peerUrl:northwindOrigin+'/northwind-seller',explicitExternal:true},
+];
+const budgets=[10,10,9,7,5,1,15,10,9,7];
+const plan=[];
+for(const s of sellers){
+  for(let r=0;r<2;r++) for(const b of budgets) plan.push({...s,budget:b,scenario:'normal',consent:true});
+  for(let i=0;i<8;i++) plan.push({...s,budget:10,scenario:'tamper-proof',consent:true});
+  for(let i=0;i<4;i++) plan.push({...s,budget:10,scenario:'no-consent',consent:false});
+  for(let i=0;i<2;i++) plan.push({...s,budget:1,scenario:'normal',consent:true});
+}
+const results=[];
+let id=0;
+for(const step of plan){
+  id++; const t0=performance.now(); const now=Date.now();
+  let decision,reason,peer=null,response=null,accepted=null,deliveredHash=null,verification=null;
+  try{
+    peer=await loadPeer(step.peerUrl,step.consent,{explicitExternal:step.explicitExternal});
+    response=await executePeer(peer,{need:'Fresh dataset-v1 market sample',required_schema:'dataset-v1',now,test_mode:step.scenario==='tamper-proof'?'tamper-proof':undefined},step.consent);
+    const ev=evaluateOffers(response.offers,{budget:step.budget,now});
+    accepted=ev.accepted;
+    if(!accepted){decision='REJECTED';reason='No offer in budget / policy';}
+    else{
+      deliveredHash=await sha256(canonical(response.dataset));
+      const hashOk=deliveredHash===accepted.proof_sha256;
+      const tagOk=await verifyIntegrityTag(response.attestation,deliveredHash);
+      verification={dataset_hash_match:hashOk,integrity_tag:tagOk?'pass':'fail'};
+      if(hashOk&&tagOk){decision='RELEASE';reason='Verified delivery released';}
+      else{decision='BLOCKED';reason='Verification failed — fail closed';}
+    }
+  }catch(e){
+    decision=step.consent?'PEER_ERROR':'BLOCKED'; reason=String(e.message||e);
+  }
+  const receipt=buildReceipt({decision,reason,need:'Fresh dataset-v1 market sample',budget:step.budget,peer,response,accepted,deliveredHash,verification,now});
+  results.push({tx:id,target:step.target,scenario:step.scenario,consent:step.consent,budget_usd:step.budget,
+    peer_origin:peer?peer.origin:null,peer_contacted:!!peer,seller_id:response?.seller_id||null,
+    offers:(response?.offers||[]).map(o=>({id:o.id,price_usd:o.price_usd})),
+    decision,accepted_offer:accepted?.id||null,price_usd:accepted?.price_usd??null,
+    dataset_sha256:deliveredHash?deliveredHash.slice(0,16)+'…':null,
+    duration_ms:Math.round(performance.now()-t0),receipt});
+}
+const stats={total:results.length,
+  by_decision:Object.fromEntries([...new Set(results.map(r=>r.decision))].map(d=>[d,results.filter(r=>r.decision===d).length])),
+  by_seller:Object.fromEntries([...new Set(results.map(r=>r.target))].map(d=>[d,results.filter(r=>r.target===d).length])),
+  cross_origin_txs:results.filter(r=>r.peer_origin&&r.peer_origin!==location.origin).length,
+  no_consent_peer_contacts:results.filter(r=>!r.consent&&r.peer_contacted).length,
+  released_value_usd_demo:results.filter(r=>r.decision==='RELEASE').reduce((a,r)=>a+(r.price_usd||0),0)};
+document.getElementById('out').textContent=JSON.stringify({stats,results});
+document.title='DONE '+results.length;
+try{await fetch('/__result',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({stats,results})});}catch(e){}
+</script>
