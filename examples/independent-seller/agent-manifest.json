@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "site": {
+    "name": "Independent Seller Example"
+  },
+  "llm": {
+    "default_router": "deterministic-local",
+    "default_model": "seller-policy-v1"
+  },
+  "peer_policy": {
+    "consent": "explicit-before-contact",
+    "private_context": "deny-by-default"
+  },
+  "networks": [
+    {
+      "name": "independent-seller",
+      "front_man": "seller_front",
+      "hocon": "independent-seller.network.json",
+      "description": "Independent dataset seller example"
+    }
+  ]
+}

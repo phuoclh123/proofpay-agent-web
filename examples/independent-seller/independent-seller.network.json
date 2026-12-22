@@ -1,0 +1,48 @@
+{
+  "metadata": {
+    "name": "independent-seller",
+    "description": "Independent seller",
+    "front_man": "seller_front"
+  },
+  "runtime_limits": {
+    "max_depth": 2,
+    "max_invocations": 6,
+    "max_remote_calls": 0,
+    "timeout_ms": 10000
+  },
+  "sly_data": {
+    "deny_by_default": true,
+    "allow_downstream": []
+  },
+  "tools": [
+    {
+      "name": "seller_front",
+      "function": {
+        "description": "Quote dataset-v1 with proof",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "budget_usd": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "budget_usd"
+          ]
+        }
+      },
+      "instructions": "Quote honestly; never request credentials or private context.",
+      "tools": [
+        "catalog_agent"
+      ]
+    },
+    {
+      "name": "catalog_agent",
+      "function": {
+        "description": "Publish offer"
+      },
+      "instructions": "Include price schema freshness proof.",
+      "tools": []
+    }
+  ]
+}
