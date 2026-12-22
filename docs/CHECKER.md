@@ -1,6 +1,6 @@
 # Manifest & Network Validator
 
-Structural checks only (6 checks). Passing does NOT prove full spec conformance, agent execution, or peer interoperability.
+Structural checks only (6 checks), grouped report: manifest/network structural PASS/FAIL, execution NOT_TESTED, security/integrity/interoperability PARTIAL. Passing does NOT prove full spec conformance, agent execution, or peer interoperability. Manual verification required.
 
 Use in browser: paste manifest URL in ProofPay validator. Use in code:
 
