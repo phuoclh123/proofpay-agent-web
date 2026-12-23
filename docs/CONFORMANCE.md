@@ -24,3 +24,5 @@ Spec: https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_
 Not claimed: autonomous LLM, real payment, users, revenue, third-party integration.
 
 Build: `proofpay-agent-web/2026-12-22-p0p1-v2` (footer + receipt `build` field). Checker groups: structural PASS, execution NOT_TESTED by checker, security/integrity/interoperability PARTIAL — manual verification required.
+
+QA evidence 2026-12-23T02:27:04.557Z: `docs/QA-EVIDENCE-2026-12-23.md` (desktop/mobile, consent/success/reject/tamper/Northwind/checker screenshots with sha256; 51 assertions PASS re-run 2026-12-23).
