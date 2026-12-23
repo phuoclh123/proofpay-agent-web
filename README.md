@@ -23,7 +23,8 @@ Open live site or any static server. Tick consent, run success / reject / tamper
 - Independent seller deployment (separate repo/origin, same team — not third-party): Northwind Data Seller, cross-origin peer `https://cdn.jsdelivr.net/gh/phuoclh123/proofpay-independent-seller@main/northwind-seller`
 - 68 automated demo transactions log (not users/revenue): `docs/AUTOMATED-TRANSACTIONS.md`, `data/automated-transactions-68.json`
 - User experiment protocol + internal pilot, no invented results: `docs/USER-EXPERIMENT.md`, `docs/IMPACT-EXPERIMENT.md`
-- Video script: `docs/VIDEO-SCRIPT.md`
+- QA evidence + Devpost screenshots (2026-12-23, timestamped, sha256): `docs/QA-EVIDENCE-2026-12-23.md`, `qa/devpost-2026-12-23/`
+- Video script: `docs/VIDEO-SCRIPT.md` (video pending Le recording)
 - Tests: `node tests/test_runtime.mjs`
 
 ## Honest scope
