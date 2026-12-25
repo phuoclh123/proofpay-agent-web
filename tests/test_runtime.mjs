@@ -75,5 +75,6 @@ ok(inf.mode==='byok-openai-compatible'&&inferenceAuth==='Bearer test-key','H BYO
 ok((await dispatchSiteAction('verify_delivery',{dataset_sha256:'a'.repeat(64),proof_sha256:'a'.repeat(64)})).ok,'H site action dispatch');
 ok((await dispatchSiteAction('release_trust',{offer_id:'x',price_usd:9})).ok===false,'H irreversible needs confirm');
 ok((await dispatchSiteAction('release_trust',{offer_id:'x',price_usd:9},{confirm:async()=>true})).ok,'H irreversible confirmed');
+ok(resp.trace.every(t=>t.handler===t.agent&&t.output),'H2 every agent handler executed with output');
 console.log('STAGE1 EVIDENCE graph-trace='+resp.trace.map(t=>t.agent).join('>')+' byok='+inf.mode);
 console.log(`ALL TESTS PASS (${n} assertions) groups A-H`);
