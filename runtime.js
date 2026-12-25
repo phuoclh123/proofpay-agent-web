@@ -1,4 +1,4 @@
-export const BUILD_VERSION='proofpay-agent-web/2026-12-25-v5';
+export const BUILD_VERSION='proofpay-agent-web/2026-12-25-v5.1';
 export function validateNetwork(net){
  const errors=[]; if(!net||typeof net!=='object') return ['network not object'];
  const tools=net.tools||[]; const names=new Set();
@@ -131,7 +131,7 @@ export const agentHandlers={
 };
 export async function executeAgentGraph(network,request,{remoteCalls=0}={}){
  const lim={max_depth:3,max_invocations:12,max_remote_calls:4,max_concurrency:2,timeout_ms:10000,...network.runtime_limits};
- if(remoteCalls>lim.max_remote_calls)throw new Error('runtime limit: max_remote_calls exceeded');
+ if(remoteCalls>lim.max_remote_calls)throw new Error('runtime limit: max_remote_calls exceeded (graph '+remoteCalls+' > seller limit '+lim.max_remote_calls+')');
  const trace=[];let invocations=0;const deadline=Date.now()+lim.timeout_ms;const agents=new Map(network.tools.map(t=>[t.name,t]));
  const state={seller_id:network.metadata.data?.seller_id,offers:request.offers,hash:request.hash,attestation:request.attestation};
  async function invoke(name,depth,parent=null){const started=Date.now();
