@@ -13,3 +13,5 @@ Spec: Open Agentic Web MVP Profile 0.3 (cognizant-ai-labs/agentic-web) + Devpost
 | Default inference | none on static hosting | manifest NOT_IMPLEMENTED | FAIL/NOT_IMPLEMENTED if MUST — verify vs spec |
 | Peer interoperability | Northwind separate repo/origin, data-only | browser RELEASE $7 v5.2; re-verify v5.3 | PARTIAL (same team) |
 | Receipt/audit | receipt v3 + validator + export | tests F/I/L/M | PASS |
+
+| MCP baseline | JSON-RPC client+handler, consent-gated (docs/MCP.md, test N) | PARTIAL — live third-party MCP server NOT_VERIFIED |

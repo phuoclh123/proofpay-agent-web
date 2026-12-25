@@ -1,0 +1,3 @@
+# MCP baseline — build proofpay-agent-web/2026-12-25-v5.3
+Implemented in runtime.js: JSON-RPC 2.0 MCP client (`mcpRequest/mcpListTools/mcpCallTool`, initialize/tools/list/tools/call, protocolVersion 2024-11-05) with explicit consent required before contacting any third-party MCP server, HTTPS/credential URL validation, credentials omitted, 8s abort timeout. In-browser tool handler (`handleMcpRequest`) exposes verify_delivery + checker_report with input schemas; unknown tool/method returns JSON-RPC errors.
+Evidence: test group N (protocol test through stub transport + direct handler). NOT VERIFIED: no live third-party MCP server has been tested; do not claim third-party MCP interoperability until one is run with consent and recorded.

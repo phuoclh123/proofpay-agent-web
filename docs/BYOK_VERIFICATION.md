@@ -1,3 +1,4 @@
 # BYOK verification — build proofpay-agent-web/2026-12-25-v5.3
 Implemented: configurable OpenAI-compatible router base URL + model, session-only key, clear-key, Test BYOK connection button, structured plan validation, key never sent to peer/receipt/log (tests H/L/M with stubbed router incl. 401 + key-marker absence).
 NOT VERIFIED: no real router/credential test has been run (no credential provided). LLM_DEFAULT NOT_IMPLEMENTED; no key = DETERMINISTIC_FALLBACK, explicitly not LLM.
+E2E protocol evidence (stub router, labeled): tests H/L/M — request to user-chosen router URL, structured plan parsed+validated, plan executes policy>verifier>audit, key marker absent from result/receipt/peer request, 401 handled, no-key = DETERMINISTIC_FALLBACK. Real-router E2E remains NOT VERIFIED until Le supplies/tests with own credential in browser (Test BYOK button); never commit a real key.
