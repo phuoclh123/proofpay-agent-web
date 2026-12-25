@@ -1,6 +1,6 @@
 import assert from 'node:assert';
 import fs from 'node:fs';
-import {validateManifest,validateNetwork,policyCheck,makeDataset,verifyIntegrityTag,sha256,canonical,redact,checkerReport,executePeer,evaluateOffers,validatePeerUrl,loadPeer,buildReceipt,BUILD_VERSION,runScenario,siteActions} from '../runtime.js';
+import {validateManifest,validateNetwork,policyCheck,makeDataset,verifyIntegrityTag,sha256,canonical,redact,checkerReport,executePeer,evaluateOffers,validatePeerUrl,loadPeer,buildReceipt,BUILD_VERSION,runScenario,siteActions,executeAgentGraph,runInference,dispatchSiteAction} from '../runtime.js';
 import {executeSellerFront} from '../seller/seller-agent.js';
 const read=u=>JSON.parse(fs.readFileSync(new URL(u,import.meta.url)));
 const buyerM=read('../agents/agent-manifest.json'),buyerN=read('../agents/proofpay-buyer.network.json');
@@ -48,7 +48,7 @@ const tampered=structuredClone(resp.dataset);tampered.rows[0].price_usd=999;
 ok(await sha256(canonical(tampered))!==resp.offers[2].proof_sha256,'E changed dataset hash mismatch');
 ok(await verifyIntegrityTag({...resp.attestation,verdict:'fail'},hash)===false,'E invalid attestation blocked');
 ok(await verifyIntegrityTag(resp.attestation,'0'.repeat(64))===false,'E wrong hash blocked');
-const tamperResp=await executeSellerFront({need:'x',now,test_mode:'tamper-proof'});
+const tamperResp=await executePeer(peer,{need:'x',now,test_mode:'tamper-proof'},true);
 ok(tamperResp.offers[2].proof_sha256!==await sha256(canonical(tamperResp.dataset)),'E tamper scenario alters proof');
 // F receipt/redaction
 for(const decision of['RELEASE','REJECTED','BLOCKED','VERIFICATION_FAILED','PEER_ERROR']){
@@ -59,9 +59,21 @@ const red=redact({a:{api_key:'plainvalue',nested:{secret:'abc',note:'key sk-demo
 ok(!JSON.stringify(red).includes('plainvalue')&&!JSON.stringify(red).includes('sk-demo')&&!JSON.stringify(red).includes('abc123'),'F nested/error redaction');
 // G regression + checker honesty + BYOK
 ok(checkerReport(buyerM,buyerN).score===6&&checkerReport(buyerM,buyerN).groups.execution==='NOT_TESTED','G checker structural only');
-ok(rootM.llm.byok.supported===false&&buyerM.llm.byok.supported===false,'G BYOK false both manifests');
+ok(rootM.llm.byok.supported===true&&buyerM.llm.byok.supported===true,'G BYOK supported both manifests');
 ok(runScenario('success').decision==='RELEASE'&&runScenario('reject').decision==='REJECTED'&&runScenario('tamper').decision==='BLOCKED','G scenarios');
 ok(siteActions[0].effect==='read','G site action');
 const dup=structuredClone(buyerN);dup.tools.push(dup.tools[0]);ok(validateNetwork(dup).some(e=>e.includes('duplicate')),'G duplicate detected');
-console.log(`ALL TESTS PASS (${n} assertions) groups A-G`);
 console.log('EVIDENCE seller offers',resp.offers.map(o=>o.id+':$'+o.price_usd).join(' '),'budgets 1/5 REJECTED 9/10 ACCEPTED consent-fetches=0');
+
+// H Stage1 remediation
+ok(resp.trace?.length>=2,'H agent graph delegation trace');
+ok(!fs.readFileSync(new URL('../runtime.js',import.meta.url),'utf8').includes('import(modUrl'),'H no peer JS import');
+const limited=structuredClone(sellerN);limited.runtime_limits.max_invocations=1;
+await assert.rejects(()=>executeAgentGraph(limited,{now}),/max_invocations/);n++;
+let inferenceAuth='';const inf=await runInference({apiKey:'test-key',need:'x',budget:10,fetchImpl:async(u,o)=>{inferenceAuth=o.headers.Authorization;return{ok:true,json:async()=>({choices:[{message:{content:'plan'}}]})};}});
+ok(inf.mode==='byok-openai-compatible'&&inferenceAuth==='Bearer test-key','H BYOK inference call');
+ok((await dispatchSiteAction('verify_delivery',{dataset_sha256:'a'.repeat(64),proof_sha256:'a'.repeat(64)})).ok,'H site action dispatch');
+ok((await dispatchSiteAction('release_trust',{offer_id:'x',price_usd:9})).ok===false,'H irreversible needs confirm');
+ok((await dispatchSiteAction('release_trust',{offer_id:'x',price_usd:9},{confirm:async()=>true})).ok,'H irreversible confirmed');
+console.log('STAGE1 EVIDENCE graph-trace='+resp.trace.map(t=>t.agent).join('>')+' byok='+inf.mode);
+console.log(`ALL TESTS PASS (${n} assertions) groups A-H`);
