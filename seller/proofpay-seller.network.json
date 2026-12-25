@@ -3,17 +3,57 @@
     "description": "Dataset seller peer",
     "front_man": "seller_front",
     "name": "proofpay-seller",
-    "execution": {
-      "type": "browser-module",
-      "module": "seller-agent.js",
-      "entry": "executeSellerFront"
+    "data": {
+      "seller_id": "proofpay-seller",
+      "schema": "dataset-v1",
+      "rows": [
+        {
+          "symbol": "SUI",
+          "price_usd": 0.56,
+          "volume_24h": 1200000,
+          "source": "sample"
+        },
+        {
+          "symbol": "BTC",
+          "price_usd": 97000,
+          "volume_24h": 25000000000,
+          "source": "sample"
+        },
+        {
+          "symbol": "ETH",
+          "price_usd": 3400,
+          "volume_24h": 12000000000,
+          "source": "sample"
+        }
+      ],
+      "offers": [
+        {
+          "id": "cheap-stale",
+          "price_usd": 4,
+          "currency": "USD",
+          "age_minutes": 120
+        },
+        {
+          "id": "premium-fresh",
+          "price_usd": 15,
+          "currency": "USD",
+          "age_minutes": 0
+        },
+        {
+          "id": "proofpay-seller",
+          "price_usd": 9,
+          "currency": "USD",
+          "age_minutes": 0
+        }
+      ]
     }
   },
   "runtime_limits": {
     "max_depth": 2,
     "max_invocations": 6,
     "max_remote_calls": 0,
-    "timeout_ms": 10000
+    "timeout_ms": 10000,
+    "max_concurrency": 2
   },
   "sly_data": {
     "allow_downstream": [],

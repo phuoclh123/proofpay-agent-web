@@ -1,1 +1,30 @@
-{"llm":{"default_model":"seller-policy-v1","default_router":"deterministic-local"},"networks":[{"description":"Sells a fresh dataset-v1 sample with proof hash and demo attestation integrity tag","front_man":"seller_front","hocon":"proofpay-seller.network.json","name":"proofpay-seller"}],"peer_policy":{"consent":"explicit-before-contact","private_context":"deny-by-default"},"site":{"description":"Dataset seller agent site","name":"ProofPay Seller Peer"},"version":1}
+{
+  "llm": {
+    "default_model": "visitor-selected",
+    "default_router": "byok-openai-compatible",
+    "byok": {
+      "supported": true,
+      "protocol": "openai-compatible",
+      "storage": "session-only",
+      "peer_access": "never",
+      "note": "Visitor key stays in browser session; inference optional, deterministic policy fallback when no key."
+    }
+  },
+  "networks": [
+    {
+      "description": "Sells a fresh dataset-v1 sample with proof hash and demo attestation integrity tag",
+      "front_man": "seller_front",
+      "hocon": "proofpay-seller.network.json",
+      "name": "proofpay-seller"
+    }
+  ],
+  "peer_policy": {
+    "consent": "explicit-before-contact",
+    "private_context": "deny-by-default"
+  },
+  "site": {
+    "description": "Dataset seller agent site",
+    "name": "ProofPay Seller Peer"
+  },
+  "version": 1
+}
