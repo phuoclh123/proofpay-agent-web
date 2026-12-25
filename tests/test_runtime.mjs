@@ -1,6 +1,6 @@
 import assert from 'node:assert';
 import fs from 'node:fs';
-import {validateManifest,validateNetwork,policyCheck,makeDataset,verifyIntegrityTag,sha256,canonical,redact,checkerReport,executePeer,evaluateOffers,validatePeerUrl,loadPeer,buildReceipt,BUILD_VERSION,runScenario,siteActions,executeAgentGraph,runInference,dispatchSiteAction,validatePlan,executePlan,defaultPlan,validateRouterUrl,routerEndpoint,executeAgentLoop,validateReceipt,INFERENCE_MODES,createStateMachine,createConsentBinding,verifyConsentBinding,testByokConnection} from '../runtime.js';
+import {validateManifest,validateNetwork,policyCheck,makeDataset,verifyIntegrityTag,sha256,canonical,redact,checkerReport,executePeer,evaluateOffers,validatePeerUrl,loadPeer,buildReceipt,BUILD_VERSION,runScenario,siteActions,executeAgentGraph,runInference,dispatchSiteAction,validatePlan,executePlan,defaultPlan,validateRouterUrl,routerEndpoint,executeAgentLoop,validateReceipt,INFERENCE_MODES,createStateMachine,createConsentBinding,verifyConsentBinding,testByokConnection,handleMcpRequest,mcpListTools,mcpCallTool,MCP_TOOLS} from '../runtime.js';
 import {executeSellerFront} from '../seller/seller-agent.js';
 const read=u=>JSON.parse(fs.readFileSync(new URL(u,import.meta.url)));
 const buyerM=read('../agents/agent-manifest.json'),buyerN=read('../agents/proofpay-buyer.network.json');
@@ -177,4 +177,18 @@ const readme=fs.readFileSync(new URL('../README.md',import.meta.url),'utf8');
 ok(readme.includes(BUILD_VERSION)&&rootM.build===BUILD_VERSION&&buyerM.build===BUILD_VERSION&&sellerM.build===BUILD_VERSION,'M version sync README+manifests');
 ok(indexHtml.includes('id="confirmPanel"')&&indexHtml.includes('id="testKey"')&&indexHtml.includes('NOT a payment settlement'),'M UI confirmation panel + BYOK test wired');
 console.log('V5.3 EVIDENCE states='+loop.state_trace.join('>')+' consent-binding='+binding.binding_hash.slice(0,12)+' idempotent-duplicate='+second.duplicate);
-console.log(`ALL TESTS PASS (${n} assertions) groups A-M`);
+
+// N MCP JSON-RPC handler + consent-gated client (protocol test via stub transport; live server NOT_VERIFIED)
+const init=await handleMcpRequest({jsonrpc:'2.0',id:1,method:'initialize',params:{}});
+ok(init.result.serverInfo.version===BUILD_VERSION&&init.result.capabilities.tools,'N MCP initialize');
+const tl=await handleMcpRequest({jsonrpc:'2.0',id:2,method:'tools/list'});
+ok(tl.result.tools.map(t=>t.name).join()===MCP_TOOLS.map(t=>t.name).join(),'N MCP tools/list');
+const tc=await handleMcpRequest({jsonrpc:'2.0',id:3,method:'tools/call',params:{name:'verify_delivery',arguments:{dataset_sha256:hash,proof_sha256:hash}}});
+ok(JSON.parse(tc.result.content[0].text).ok===true,'N MCP tools/call verify_delivery');
+ok((await handleMcpRequest({jsonrpc:'2.0',id:4,method:'tools/call',params:{name:'nope',arguments:{}}})).error.code===-32602,'N MCP unknown tool rejected');
+await assert.rejects(()=>mcpListTools('https://mcp.example/rpc',{}),/consent required/);n++;
+const stub=async(u,o)=>{const req=JSON.parse(o.body);return{ok:true,json:async()=>handleMcpRequest(req)};};
+ok((await mcpListTools('https://mcp.example/rpc',{consent:true,fetchImpl:stub})).tools.length===2,'N MCP client tools/list via JSON-RPC transport');
+ok(JSON.parse((await mcpCallTool('https://mcp.example/rpc','verify_delivery',{dataset_sha256:hash,proof_sha256:hash},{consent:true,fetchImpl:stub})).content[0].text).ok,'N MCP client tools/call');
+console.log('MCP EVIDENCE initialize/tools-list/tools-call consent-gated; live third-party server NOT_VERIFIED');
+console.log(`ALL TESTS PASS (${n} assertions) groups A-N`);
