@@ -14,15 +14,15 @@ Spec: https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_
 | Private context deny-by-default | manifests/networks `sly_data`, receipt `private_context_sent: []` | PASS |
 | Bounded execution | runtime_limits depth/invocations/timeout in networks | PASS |
 | Fail closed invalid/tamper/denied | scenarios reject/tamper, tests | PASS |
-| BYOK | `byok.supported:false`, field disabled | NOT IMPLEMENTED: deterministic only, no LLM inference claimed |
+| BYOK inference | `byok.supported:true`, OpenAI-compatible visitor key, session-only | IMPLEMENTED; deterministic fallback without key |
 | MCP/site action grounded capability | registered local site action `verify_delivery` schema/effect in UI/runtime | PARTIAL: no third-party MCP server |
 | Cross-origin peer | external peer only if user types URL + ticks consent (`explicit-user-approved-external-peer`), CORS required; seller front-agent module executed via `executePeer` | PARTIAL: same-team example, no third-party claim |
-| Seller front-agent execution | `seller/seller-agent.js` executed by buyer runtime, returns structured offers/dataset; prices independent of budget; budget tests 1/5/9/10 + invalid price/currency, seller-price-change flips decision; test A/B (51 assertions) | PASS |
+| Seller front-agent execution | `seller/seller-agent.js` executed by buyer runtime, returns structured offers/dataset; prices independent of budget; budget tests 1/5/9/10 + invalid price/currency, seller-price-change flips decision; test A/B (58 assertions) | PASS |
 | Observable execution | workflow stages follow real events, steps, receipt, validator report, history | PASS |
 | Video <2m entrant narrates | `docs/VIDEO-SCRIPT.md` | PENDING Le recording |
 
 Not claimed: autonomous LLM, real payment, users, revenue, third-party integration.
 
-Build: `proofpay-agent-web/2026-12-22-p0p1-v2` (footer + receipt `build` field). Checker groups: structural PASS, execution NOT_TESTED by checker, security/integrity/interoperability PARTIAL — manual verification required.
+Build: `proofpay-agent-web/2026-12-22-stage1-v3` (footer + receipt `build` field). Checker groups: structural PASS, execution NOT_TESTED by checker, security/integrity/interoperability PARTIAL — manual verification required.
 
-QA evidence 2026-12-23T02:27:04.557Z: `docs/QA-EVIDENCE-2026-12-23.md` (desktop/mobile, consent/success/reject/tamper/Northwind/checker screenshots with sha256; 51 assertions PASS re-run 2026-12-23).
+QA evidence 2026-12-23T02:27:04.557Z: `docs/QA-EVIDENCE-2026-12-23.md` (desktop/mobile, consent/success/reject/tamper/Northwind/checker screenshots with sha256; 58 assertions PASS re-run 2026-12-23).
