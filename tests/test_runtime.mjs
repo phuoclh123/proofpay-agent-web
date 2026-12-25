@@ -92,4 +92,10 @@ globalThis.fetch=async()=>({ok:true,url:'https://example.com/agent-manifest.json
 await assert.rejects(()=>loadPeer('https://example.com/seller/proofpay-seller',true,{explicitExternal:true}),/content-type/);n++;
 globalThis.fetch=origFetch;
 console.log('V5 EVIDENCE plan='+planRun.trace.map(t=>t.agent).join('>')+' decision='+planRun.decision);
-console.log(`ALL TESTS PASS (${n} assertions) groups A-I`);
+// J V5 live regressions
+const loadedPeer={...peer,origin:'https://phuoclh123.github.io',remote_calls:2};
+ok((await executePeer(loadedPeer,{need:'dataset',now},true)).offers.length===3,'J loader remote_calls within seller limit');
+ok(buildReceipt({decision:'RELEASE',budget:10,peer:loadedPeer,response:resp,now}).peer_origin==='https://phuoclh123.github.io','J receipt peer_origin actual');
+ok(buildReceipt({decision:'BLOCKED',budget:10,now}).peer_origin===null,'J no-contact receipt peer_origin null');
+ok(BUILD_VERSION==='proofpay-agent-web/2026-12-25-v5','J build version no duplicated date');
+console.log(`ALL TESTS PASS (${n} assertions) groups A-J`);
