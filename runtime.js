@@ -311,3 +311,37 @@ export async function testByokConnection({apiKey,routerUrl,model='gpt-4o-mini',f
  }catch(e){return {ok:false,mode:INFERENCE_MODES.LLM_BYOK,router:new URL(url).origin,model,reason:'router unreachable or timed out: '+redact(String(e.message||e))};}
  finally{clearTimeout(timer);}
 }
+
+// ---- MCP baseline (JSON-RPC 2.0): client discovery/call with consent + local tool handler ----
+export const MCP_TOOLS=[
+ {name:'verify_delivery',description:'Verify dataset hash equals proof hash',inputSchema:{type:'object',properties:{dataset_sha256:{type:'string'},proof_sha256:{type:'string'}},required:['dataset_sha256','proof_sha256']}},
+ {name:'checker_report',description:'Structural manifest/network checker (not full conformance)',inputSchema:{type:'object',properties:{manifest:{type:'object'},network:{type:'object'}},required:['manifest','network']}}];
+export async function handleMcpRequest(req){
+ if(req?.jsonrpc!=='2.0'||req.id===undefined)return{jsonrpc:'2.0',id:req?.id??null,error:{code:-32600,message:'invalid JSON-RPC request'}};
+ try{
+  if(req.method==='initialize')return{jsonrpc:'2.0',id:req.id,result:{protocolVersion:'2024-11-05',capabilities:{tools:{}},serverInfo:{name:'proofpay-agent-web',version:BUILD_VERSION}}};
+  if(req.method==='tools/list')return{jsonrpc:'2.0',id:req.id,result:{tools:MCP_TOOLS}};
+  if(req.method==='tools/call'){
+   const{name,arguments:args={}}=req.params||{};
+   if(name==='verify_delivery'){const r=await dispatchSiteAction('verify_delivery',args);return{jsonrpc:'2.0',id:req.id,result:{content:[{type:'text',text:JSON.stringify(r)}],isError:!r.ok}};}
+   if(name==='checker_report')return{jsonrpc:'2.0',id:req.id,result:{content:[{type:'text',text:JSON.stringify(checkerReport(args.manifest,args.network))}],isError:false}};
+   return{jsonrpc:'2.0',id:req.id,error:{code:-32602,message:'unknown tool '+name}};
+  }
+  return{jsonrpc:'2.0',id:req.id,error:{code:-32601,message:'method not found '+req.method}};
+ }catch(e){return{jsonrpc:'2.0',id:req.id,error:{code:-32603,message:redact(String(e.message||e))}};}
+}
+let _mcpId=0;
+export async function mcpRequest(url,method,params,{consent=false,fetchImpl=globalThis.fetch,timeoutMs=8000}={}){
+ if(!consent)throw new Error('MCP consent required before contacting third-party MCP server');
+ const u=validatePeerUrl(url,{explicitExternal:true});
+ const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),timeoutMs);
+ try{
+  const r=await fetchImpl(u.url,{method:'POST',signal:ctl.signal,credentials:'omit',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:++_mcpId,method,params})});
+  if(!r.ok)throw new Error('MCP HTTP '+r.status);
+  const j=await r.json();
+  if(j.error)throw new Error('MCP error '+j.error.code+': '+j.error.message);
+  return j.result;
+ }finally{clearTimeout(timer);}
+}
+export const mcpListTools=(url,opts)=>mcpRequest(url,'tools/list',{},opts);
+export const mcpCallTool=(url,name,args,opts)=>mcpRequest(url,'tools/call',{name,arguments:args},opts);

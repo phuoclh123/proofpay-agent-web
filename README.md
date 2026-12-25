@@ -30,4 +30,6 @@ Open live site or any static server. Tick consent, run success / reject / tamper
 ## Honest scope
 Deterministic policy agents, sample dataset, public-label SHA-256 demo integrity tag in browser — not a production digital signature or independent verifier identity. Not autonomous LLM agents. No real payment, users, revenue, traction, or third-party integration claimed. Reuses ProofPay manifest/policy/verifier concepts and Sentry fail-closed/redaction lessons; new browser network/runtime/validator built for this hackathon. MIT license.
 
-V5.2 docs: `docs/CONFORMANCE_MATRIX_V5_2.md`, `docs/QA_REPORT_V5_2.md` (96 assertions), `docs/INFERENCE_V5_2.md`, `docs/NORTHWIND_INTEROPERABILITY_V5_2.md`. Stage One NOT VERIFIED.
+Historical V5.2 docs (superseded): `docs/CONFORMANCE_MATRIX_V5_2.md`, `docs/QA_REPORT_V5_2.md` (96 assertions), `docs/INFERENCE_V5_2.md`, `docs/NORTHWIND_INTEROPERABILITY_V5_2.md`. Stage One NOT VERIFIED.
+
+MCP: JSON-RPC client (initialize/tools/list/tools/call, consent required before third-party contact) + in-browser verify_delivery/checker_report tool handler. Live third-party MCP server NOT_VERIFIED.
