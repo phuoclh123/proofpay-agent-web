@@ -103,12 +103,23 @@ export function validateSellerResponse(response,peer){
  for(const o of response.offers||[]){ if(!o.id)errors.push('offer missing id'); }
  return errors;
 }
+// Buyer-side cap for peer-discovery fetches (manifest + network = 2 today).
+// Matches buyer network runtime_limits.max_remote_calls.
+export const MAX_PEER_DISCOVERY_CALLS=4;
 export async function executePeer(peer,request,consent){
  if(consent!==true) throw new Error('Explicit consent is required before contacting the peer agent.');
+ // Discovery fetches are made by the BUYER loader, so they count against the
+ // buyer cap above — not the seller network's max_remote_calls, which bounds
+ // remote calls made by the seller graph itself. A data-only seller graph
+ // makes none, so a seller declaring max_remote_calls:0 (pinned Northwind)
+ // is valid and must not be blocked by the buyer's 2 discovery fetches.
+ const discoveryCalls=peer.remote_calls||0;
+ if(!Number.isFinite(discoveryCalls)||discoveryCalls<0||discoveryCalls>MAX_PEER_DISCOVERY_CALLS)
+  throw new Error('runtime limit: max_remote_calls exceeded (peer discovery '+discoveryCalls+' > '+MAX_PEER_DISCOVERY_CALLS+')');
  // Data-only peer composition: never import/execute peer JavaScript. Caller runtime interprets network graph + catalog data.
  const safe={need:String(request?.need||'').slice(0,500),required_schema:request?.required_schema||'dataset-v1',now:request?.now||Date.now(),test_mode:request?.test_mode};
- const graph=await executeAgentGraph(peer.network,safe,{remoteCalls:peer.remote_calls||0});
- return graph.result;
+ const graph=await executeAgentGraph(peer.network,safe,{remoteCalls:0});
+ return {...graph.result,discovery_remote_calls:discoveryCalls,graph_remote_calls:0};
 }
 export const agentHandlers={
  async catalog_agent({network,request,state}){const data=network.metadata.data;if(!data?.offers||!data?.rows)throw new Error('peer network has no data-only catalog; executable peer code is refused');const now=request.now||Date.now();state.dataset={schema:data.schema||'dataset-v1',generated_at:now,rows:data.rows};state.hash=await sha256(canonical(state.dataset));const body={type:'proofpay-demo-attestation/v1',dataset_sha256:state.hash,checks:{schema:true,fresh:true,min_rows:true,prices_positive:true},verdict:'pass',attested_at:now,note:'Public-label SHA-256 integrity tag, not a production digital signature.'};state.attestation={...body,integrity_tag:await sha256('proofpay-demo-verifier:'+canonical(body))};state.offers=data.offers.map(o=>({id:o.id,price_usd:o.price_usd,currency:o.currency||'USD',schema:state.dataset.schema,generated_at:now-(o.age_minutes||0)*60000,proof_sha256:request.test_mode==='tamper-proof'&&o.age_minutes===0?'0'.repeat(64):state.hash,attestation:state.attestation}));return{offers:state.offers.length,dataset_sha256:state.hash};},
