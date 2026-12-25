@@ -1,0 +1,2 @@
+# Release report V5.2
+Build proofpay-agent-web/2026-12-25-v5.2. Local implementation + 96 assertions PASS. Live deployment pending parent upload; verify footer/receipt build v5.2, default RELEASE $9, Northwind RELEASE $7, reject/tamper BLOCKED before claiming live. Known limits: Stage One NOT VERIFIED, LLM_DEFAULT/streaming/settlement NOT_IMPLEMENTED, integrity checksum not signature, Northwind same team, real users 0.

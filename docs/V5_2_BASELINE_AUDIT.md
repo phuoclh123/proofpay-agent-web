@@ -1,0 +1,2 @@
+# V5.2 baseline audit (2026-12-25)
+Baseline v5.1 verified in source: 80 assertions PASS re-run; Northwind RELEASE $7 / default $9 verified live in browser by parent (v5.1). Stage One NOT VERIFIED (official checker not run). Default LLM absent. BYOK had no router URL config. Buyer plan sequential, no tool registry/loop limits. Timeout partial (fetch/inference only). release_trust not called in main flow. Receipt no validator/inference mode. Docs had stale claims (seller JS execution, QA 51 in historical file). V5.2 fixes each item; see QA_REPORT_V5_2.md.

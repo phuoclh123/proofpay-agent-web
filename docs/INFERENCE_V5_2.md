@@ -1,0 +1,2 @@
+# Inference V5.2
+Modes: LLM_BYOK (visitor key + configurable OpenAI-compatible router base URL + model; key session-only, sent only to chosen router, clear-key button, timeout/abort, structured plan validated), DETERMINISTIC_FALLBACK (no key; deterministic plan, NOT LLM), LLM_DEFAULT NOT_IMPLEMENTED (static GitHub Pages has no server-side secret/router; adding one needs a backend with provider key in env + rate limit — not faked). No streaming claimed. LLM cannot release, exceed budget, or skip policy/verifier (validatePlan + deterministic handlers).
