@@ -253,7 +253,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;bac
   </section>
 
   <footer>
-    <span>ProofPay Agent Web · Cognizant Open Agentic Web · Build: proofpay-agent-web/2026-12-25-2026-12-25-v5</span>
+    <span>ProofPay Agent Web · Cognizant Open Agentic Web · Build: proofpay-agent-web/2026-12-25-v5</span>
     <span><a href="docs/CONFORMANCE.md">Conformance evidence</a> · <a href="docs/CHECKER.md">Validator docs</a> · <a href="LICENSE">MIT License</a></span>
   </footer>
 </main>
@@ -292,7 +292,7 @@ function addHistory(text){
 async function run(tamper=false){
   steps.innerHTML='';resetReceipt();resetStages();$('receipt').textContent='Running…';
   document.querySelector('.consent').classList.remove('attention');
-  runButtons.forEach(b=>b.disabled=true);
+  runButtons.forEach(b=>b.disabled=true);let peer=null;
   try{
     const budget=Number($('budget').value);
     const consent=$('consent').checked;
@@ -305,7 +305,7 @@ async function run(tamper=false){
       return;
     }
     setStage('discover','running');
-    const typedPeer=$('peerUrl').value.trim();const peer=await loadPeer(typedPeer||'seller/proofpay-seller',true,{explicitExternal:!!typedPeer});
+    const typedPeer=$('peerUrl').value.trim();peer=await loadPeer(typedPeer||'seller/proofpay-seller',true,{explicitExternal:!!typedPeer});
     $('metricPeer').textContent=peer.entry.name;
     step('Peer manifest loaded after consent',true,'EVIDENCE',peer.entry.name+(peer.external_origin?' · '+peer.external_origin:' · same-origin seller manifest'));
     step('Peer network validated',true,'EVIDENCE','front agent: '+peer.network.metadata.front_man);
@@ -346,7 +346,7 @@ async function run(tamper=false){
     step(e.message,false,'DECISION','Fail closed; no trust released.');
     ['discover','evaluate','verify','trust'].forEach(n=>{const el=document.querySelector(`[data-stage="${n}"]`);if(el?.dataset.state==='running')setStage(n,'blocked');});
     setDecision('BLOCKED','Run failed closed',e.message);
-    $('receipt').textContent=JSON.stringify(buildReceipt({decision:'PEER_ERROR',reason:redact(String(e.message||e)),need:$('need').value,budget:Number($('budget').value)}),null,2);
+    $('receipt').textContent=JSON.stringify(buildReceipt({decision:'PEER_ERROR',reason:redact(String(e.message||e)),need:$('need').value,budget:Number($('budget').value),peer}),null,2);
   }finally{
     runButtons.forEach(b=>b.disabled=false);
   }

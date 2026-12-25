@@ -1,4 +1,4 @@
-export const BUILD_VERSION='proofpay-agent-web/2026-12-25-2026-12-25-v5';
+export const BUILD_VERSION='proofpay-agent-web/2026-12-25-v5';
 export function validateNetwork(net){
  const errors=[]; if(!net||typeof net!=='object') return ['network not object'];
  const tools=net.tools||[]; const names=new Set();
@@ -171,7 +171,7 @@ export async function runInference({apiKey,endpoint='https://api.openai.com/v1/c
 }
 export function buildReceipt({decision,reason,need,budget,peer,response,accepted,deliveredHash,verification,now=Date.now()}){
  return redact({type:'proofpay-audit-receipt/v2',execution_id:'exec-'+now.toString(36),build:BUILD_VERSION,decision,settlement:'NOT_IMPLEMENTED',reason:reason||null,consent:'explicit',trace_summary:(response?.trace||[]).map(t=>t.agent),
-  buyer:'buyer_front',seller:response?.seller_id||peer?.entry?.name||null,peer_origin:peer?.origin||peer?.external_origin||'same-origin',
+  buyer:'buyer_front',seller:response?.seller_id||peer?.entry?.name||null,peer_origin:peer?.origin||peer?.external_origin||null,peer_contacted:!!peer,
   seller_front_agent:response?.front_agent||null,need:need||null,budget_usd:budget,
   offers:(response?.offers||[]).map(o=>({id:o.id,price_usd:o.price_usd,currency:o.currency||'USD'})),
   offer:accepted?.id||null,price_usd:accepted?.price_usd??null,dataset_sha256:deliveredHash||null,
