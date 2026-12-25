@@ -109,5 +109,22 @@ await assert.rejects(()=>executePeer({...nwPeer,remote_calls:5},{need:'dataset',
 await assert.rejects(()=>executeAgentGraph(nwN,{need:'dataset',now},{remoteCalls:1}),/max_remote_calls exceeded/);n++;
 ok(buildReceipt({decision:'RELEASE',budget:10,peer:loadedPeer,response:resp,now}).peer_origin==='https://phuoclh123.github.io','J receipt peer_origin actual');
 ok(buildReceipt({decision:'BLOCKED',budget:10,now}).peer_origin===null,'J no-contact receipt peer_origin null');
-ok(BUILD_VERSION==='proofpay-agent-web/2026-12-25-v5','J build version no duplicated date');
-console.log(`ALL TESTS PASS (${n} assertions) groups A-J`);
+ok(BUILD_VERSION==='proofpay-agent-web/2026-12-25-v5.1','J build version v5.1');
+
+// K live-flow simulation: exact pinned Northwind path index.html runs —
+// loadPeer (2 discovery fetches, seller limit 0) -> executePeer -> policy.
+const nwManifest={networks:[{name:'northwind-seller',front_man:'seller_front',hocon:'northwind-seller.network.json'}],peer_policy:{private_context:'deny-by-default'}};
+let liveFetches=0;
+globalThis.fetch=async(url)=>{liveFetches++;const body=String(url).endsWith('agent-manifest.json')?nwManifest:nwN;
+ return {ok:true,url:String(url),headers:{get:()=>'application/json'},text:async()=>JSON.stringify(body)};};
+const livePeer=await loadPeer('https://cdn.jsdelivr.net/gh/phuoclh123/proofpay-independent-seller@5cda51742878075ec157b1e5df6c2667133379f4/northwind-seller',true,{explicitExternal:true});
+ok(liveFetches===2&&livePeer.remote_calls===2&&livePeer.origin==='https://cdn.jsdelivr.net','K live loadPeer discovery=2 cross-origin');
+const liveResp=await executePeer(livePeer,{need:'dataset',required_schema:'dataset-v1',now},true);
+ok(evaluateOffers(liveResp.offers,{budget:10,now}).accepted?.price_usd===7,'K live flow RELEASE $7 despite seller limit 0');
+globalThis.fetch=origFetch;
+// Stale-module guard: index must import a versioned runtime matching build,
+// else browsers keep the pre-fix cached module and live replays old errors.
+ok(indexHtml.includes("from './runtime.js?v=2026-12-25-v5.1'"),'K index imports versioned runtime (no stale cache)');
+ok(indexHtml.includes('Build: '+BUILD_VERSION),'K footer build matches runtime BUILD_VERSION');
+await assert.rejects(()=>executeAgentGraph(nwN,{need:'dataset',now},{remoteCalls:1}),/graph 1 > seller limit 0/);n++;
+console.log(`ALL TESTS PASS (${n} assertions) groups A-K`);
