@@ -51,7 +51,7 @@
   "runtime_limits": {
     "max_depth": 2,
     "max_invocations": 6,
-    "max_remote_calls": 0,
+    "max_remote_calls": 4,
     "timeout_ms": 10000,
     "max_concurrency": 2
   },
