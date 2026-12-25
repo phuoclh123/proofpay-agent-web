@@ -1,0 +1,2 @@
+# Demo script (<2 min, Le narrates) — build v5.3
+0-15s problem: agents must prove delivery before trust is released. 15-30s tick consent, run Northwind peer. 30-50s offers $3 stale/$12 over-budget rejected, $7 accepted; hash+integrity verified. 50-70s confirmation panel shows seller/origin/offer/price/hash — click Confirm release (demo decision, not payment). 70-90s RELEASE $7 receipt: inference mode, consent binding, idempotency, settlement NOT_IMPLEMENTED. 90-110s tamper scenario BLOCKED. Close: evidence, not claims.

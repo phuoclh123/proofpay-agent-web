@@ -1,0 +1,2 @@
+# Stage One verdict — NOT VERIFIED
+Build proofpay-agent-web/2026-12-25-v5.3. Official conformance checker has not been run; default inference is NOT_IMPLEMENTED on static hosting; BYOK not yet tested against a real router with a real credential. Do NOT claim Stage One PASS. Next: run official checker, confirm whether default router is MUST, re-verify Northwind on live v5.3 (confirm panel click required).

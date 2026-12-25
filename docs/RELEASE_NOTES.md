@@ -1,0 +1,2 @@
+# Release notes — proofpay-agent-web/2026-12-25-v5.3 (25/12/2026)
+State machine with invalid-transition rejection + loop state_trace; release confirmation panel bound to exact terms via consent-binding hash; idempotent release_trust; BYOK test-connection; receipt carries consent binding/idempotency/state trace; version synced across runtime/index/manifests/README/docs. Tests 112 PASS A-M. Limits unchanged: Stage One NOT VERIFIED, LLM_DEFAULT/streaming/settlement NOT_IMPLEMENTED, checksum not signature, Northwind same team, real users 0, video pending Le.
