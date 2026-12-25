@@ -1,6 +1,6 @@
 import assert from 'node:assert';
 import fs from 'node:fs';
-import {validateManifest,validateNetwork,policyCheck,makeDataset,verifyIntegrityTag,sha256,canonical,redact,checkerReport,executePeer,evaluateOffers,validatePeerUrl,loadPeer,buildReceipt,BUILD_VERSION,runScenario,siteActions,executeAgentGraph,runInference,dispatchSiteAction,validatePlan,executePlan,defaultPlan} from '../runtime.js';
+import {validateManifest,validateNetwork,policyCheck,makeDataset,verifyIntegrityTag,sha256,canonical,redact,checkerReport,executePeer,evaluateOffers,validatePeerUrl,loadPeer,buildReceipt,BUILD_VERSION,runScenario,siteActions,executeAgentGraph,runInference,dispatchSiteAction,validatePlan,executePlan,defaultPlan,validateRouterUrl,routerEndpoint,executeAgentLoop,validateReceipt,INFERENCE_MODES} from '../runtime.js';
 import {executeSellerFront} from '../seller/seller-agent.js';
 const read=u=>JSON.parse(fs.readFileSync(new URL(u,import.meta.url)));
 const buyerM=read('../agents/agent-manifest.json'),buyerN=read('../agents/proofpay-buyer.network.json');
@@ -71,7 +71,7 @@ ok(!fs.readFileSync(new URL('../runtime.js',import.meta.url),'utf8').includes('i
 const limited=structuredClone(sellerN);limited.runtime_limits.max_invocations=1;
 await assert.rejects(()=>executeAgentGraph(limited,{now}),/max_invocations/);n++;
 let inferenceAuth='';const inf=await runInference({apiKey:'test-key',need:'x',budget:10,fetchImpl:async(u,o)=>{inferenceAuth=o.headers.Authorization;return{ok:true,json:async()=>({choices:[{message:{content:JSON.stringify(defaultPlan())}}]})};}});
-ok(inf.mode==='byok-openai-compatible'&&inferenceAuth==='Bearer test-key','H BYOK inference call');
+ok(inf.mode==='LLM_BYOK'&&inferenceAuth==='Bearer test-key','H BYOK inference call');
 ok((await dispatchSiteAction('verify_delivery',{dataset_sha256:'a'.repeat(64),proof_sha256:'a'.repeat(64)})).ok,'H site action dispatch');
 ok((await dispatchSiteAction('release_trust',{offer_id:'x',price_usd:9})).ok===false,'H irreversible needs confirm');
 ok((await dispatchSiteAction('release_trust',{offer_id:'x',price_usd:9},{confirm:async()=>true})).ok,'H irreversible confirmed');
@@ -109,7 +109,7 @@ await assert.rejects(()=>executePeer({...nwPeer,remote_calls:5},{need:'dataset',
 await assert.rejects(()=>executeAgentGraph(nwN,{need:'dataset',now},{remoteCalls:1}),/max_remote_calls exceeded/);n++;
 ok(buildReceipt({decision:'RELEASE',budget:10,peer:loadedPeer,response:resp,now}).peer_origin==='https://phuoclh123.github.io','J receipt peer_origin actual');
 ok(buildReceipt({decision:'BLOCKED',budget:10,now}).peer_origin===null,'J no-contact receipt peer_origin null');
-ok(BUILD_VERSION==='proofpay-agent-web/2026-12-25-v5.1','J build version v5.1');
+ok(BUILD_VERSION==='proofpay-agent-web/2026-12-25-v5.2','J build version v5.2');
 
 // K live-flow simulation: exact pinned Northwind path index.html runs —
 // loadPeer (2 discovery fetches, seller limit 0) -> executePeer -> policy.
@@ -124,7 +124,29 @@ ok(evaluateOffers(liveResp.offers,{budget:10,now}).accepted?.price_usd===7,'K li
 globalThis.fetch=origFetch;
 // Stale-module guard: index must import a versioned runtime matching build,
 // else browsers keep the pre-fix cached module and live replays old errors.
-ok(indexHtml.includes("from './runtime.js?v=2026-12-25-v5.1'"),'K index imports versioned runtime (no stale cache)');
+ok(indexHtml.includes("from './runtime.js?v=2026-12-25-v5.2'"),'K index imports versioned runtime (no stale cache)');
 ok(indexHtml.includes('Build: '+BUILD_VERSION),'K footer build matches runtime BUILD_VERSION');
 await assert.rejects(()=>executeAgentGraph(nwN,{need:'dataset',now},{remoteCalls:1}),/graph 1 > seller limit 0/);n++;
-console.log(`ALL TESTS PASS (${n} assertions) groups A-K`);
+// L V5.2 inference modes/router/loop/timeout/receipt
+const fb=await runInference({need:'x',budget:10});
+ok(fb.mode===INFERENCE_MODES.DETERMINISTIC_FALLBACK&&fb.model===null,'L no-key is deterministic fallback, not LLM');
+ok(routerEndpoint('https://api.openai.com/v1')==='https://api.openai.com/v1/chat/completions','L router base joins chat completions');
+ok(routerEndpoint('https://x.example/v1/chat/completions')==='https://x.example/v1/chat/completions','L full endpoint preserved');
+for(const bad of ['http://evil.example/v1','https://user:pass@x.example/v1','javascript:alert(1)'])assert.throws(()=>validateRouterUrl(bad),undefined,'L router reject '+bad),n++;
+let seenUrl='';const byok=await runInference({apiKey:'sk-marker-must-not-leak',routerUrl:'https://router.example/v1',model:'m1',need:'x',budget:10,fetchImpl:async(u)=>{seenUrl=u;return{ok:true,json:async()=>({choices:[{message:{content:JSON.stringify(defaultPlan())}}]})};}});
+ok(byok.mode==='LLM_BYOK'&&seenUrl==='https://router.example/v1/chat/completions'&&!JSON.stringify(byok).includes('sk-marker'),'L BYOK router used, key not in result');
+const loop=await executeAgentLoop(defaultPlan(),buyerN,{budget:10,now,offers:resp.offers,hash:resp.dataset_sha256,attestation:resp.attestation});
+ok(loop.decision==='RELEASE'&&loop.tool_calls===3&&loop.trace.every(t=>t.tool_call_id&&t.loop_index!==undefined),'L agent loop tool calls traced');
+await assert.rejects(()=>executeAgentLoop(defaultPlan(),buyerN,{budget:10,now,offers:resp.offers,hash:resp.dataset_sha256,attestation:resp.attestation},{maxToolCalls:2}),/max_tool_calls/);n++;
+const ac=new AbortController();ac.abort();
+await assert.rejects(()=>executeAgentLoop(defaultPlan(),buyerN,{budget:10,now,offers:resp.offers},{signal:ac.signal}),/aborted/);n++;
+await assert.rejects(()=>executeAgentGraph(sellerN,{now},{signal:ac.signal}),/aborted/);n++;
+const relAction=await dispatchSiteAction('release_trust',{offer_id:good.id,price_usd:good.price_usd},{confirm:async()=>true});
+const rec3=buildReceipt({decision:'RELEASE',budget:10,peer:loadedPeer,response:resp,accepted:good,deliveredHash:hash,verification:{hash_match:true},inference:byok,siteAction:relAction,now});
+ok(rec3.receipt_version===3&&rec3.inference_mode==='LLM_BYOK'&&rec3.site_action.action==='release_trust'&&validateReceipt(rec3).length===0,'L receipt v3 validates');
+ok(validateReceipt({...rec3,price_usd:999}).length>0,'L tampered receipt price rejected');
+ok(validateReceipt({...rec3,site_action:null}).length>0,'L RELEASE without release_trust rejected');
+ok(rootM.build===BUILD_VERSION&&rootM.llm.default_inference.supported===false&&rootM.llm.byok.router_configurable===true,'L manifest version/inference honest');
+ok(indexHtml.includes('id="routerUrl"')&&indexHtml.includes('id="clearKey"')&&indexHtml.includes("dispatchSiteAction('release_trust'"),'L UI router/clear-key/release_trust wired');
+console.log('V5.2 EVIDENCE modes=LLM_BYOK/DETERMINISTIC_FALLBACK loop-tools='+loop.tool_calls+' receipt=v3');
+console.log(`ALL TESTS PASS (${n} assertions) groups A-L`);
