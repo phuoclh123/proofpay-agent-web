@@ -1,6 +1,6 @@
 import assert from 'node:assert';
 import fs from 'node:fs';
-import {validateManifest,validateNetwork,policyCheck,makeDataset,verifyIntegrityTag,sha256,canonical,redact,checkerReport,executePeer,evaluateOffers,validatePeerUrl,loadPeer,buildReceipt,BUILD_VERSION,runScenario,siteActions,executeAgentGraph,runInference,dispatchSiteAction,validatePlan,executePlan,defaultPlan,validateRouterUrl,routerEndpoint,executeAgentLoop,validateReceipt,INFERENCE_MODES} from '../runtime.js';
+import {validateManifest,validateNetwork,policyCheck,makeDataset,verifyIntegrityTag,sha256,canonical,redact,checkerReport,executePeer,evaluateOffers,validatePeerUrl,loadPeer,buildReceipt,BUILD_VERSION,runScenario,siteActions,executeAgentGraph,runInference,dispatchSiteAction,validatePlan,executePlan,defaultPlan,validateRouterUrl,routerEndpoint,executeAgentLoop,validateReceipt,INFERENCE_MODES,createStateMachine,createConsentBinding,verifyConsentBinding,testByokConnection} from '../runtime.js';
 import {executeSellerFront} from '../seller/seller-agent.js';
 const read=u=>JSON.parse(fs.readFileSync(new URL(u,import.meta.url)));
 const buyerM=read('../agents/agent-manifest.json'),buyerN=read('../agents/proofpay-buyer.network.json');
@@ -109,7 +109,7 @@ await assert.rejects(()=>executePeer({...nwPeer,remote_calls:5},{need:'dataset',
 await assert.rejects(()=>executeAgentGraph(nwN,{need:'dataset',now},{remoteCalls:1}),/max_remote_calls exceeded/);n++;
 ok(buildReceipt({decision:'RELEASE',budget:10,peer:loadedPeer,response:resp,now}).peer_origin==='https://phuoclh123.github.io','J receipt peer_origin actual');
 ok(buildReceipt({decision:'BLOCKED',budget:10,now}).peer_origin===null,'J no-contact receipt peer_origin null');
-ok(BUILD_VERSION==='proofpay-agent-web/2026-12-25-v5.2','J build version v5.2');
+ok(BUILD_VERSION==='proofpay-agent-web/2026-12-25-v5.3','J build version v5.3');
 
 // K live-flow simulation: exact pinned Northwind path index.html runs —
 // loadPeer (2 discovery fetches, seller limit 0) -> executePeer -> policy.
@@ -124,7 +124,7 @@ ok(evaluateOffers(liveResp.offers,{budget:10,now}).accepted?.price_usd===7,'K li
 globalThis.fetch=origFetch;
 // Stale-module guard: index must import a versioned runtime matching build,
 // else browsers keep the pre-fix cached module and live replays old errors.
-ok(indexHtml.includes("from './runtime.js?v=2026-12-25-v5.2'"),'K index imports versioned runtime (no stale cache)');
+ok(indexHtml.includes("from './runtime.js?v=2026-12-25-v5.3'"),'K index imports versioned runtime (no stale cache)');
 ok(indexHtml.includes('Build: '+BUILD_VERSION),'K footer build matches runtime BUILD_VERSION');
 await assert.rejects(()=>executeAgentGraph(nwN,{need:'dataset',now},{remoteCalls:1}),/graph 1 > seller limit 0/);n++;
 // L V5.2 inference modes/router/loop/timeout/receipt
@@ -149,4 +149,32 @@ ok(validateReceipt({...rec3,site_action:null}).length>0,'L RELEASE without relea
 ok(rootM.build===BUILD_VERSION&&rootM.llm.default_inference.supported===false&&rootM.llm.byok.router_configurable===true,'L manifest version/inference honest');
 ok(indexHtml.includes('id="routerUrl"')&&indexHtml.includes('id="clearKey"')&&indexHtml.includes("dispatchSiteAction('release_trust'"),'L UI router/clear-key/release_trust wired');
 console.log('V5.2 EVIDENCE modes=LLM_BYOK/DETERMINISTIC_FALLBACK loop-tools='+loop.tool_calls+' receipt=v3');
-console.log(`ALL TESTS PASS (${n} assertions) groups A-L`);
+
+// M V5.3 state machine / consent binding / idempotency / BYOK test / version sync
+const sm=createStateMachine();sm.transition('PLANNING');sm.transition('VALIDATING');sm.transition('EXECUTING');sm.transition('VERIFYING');sm.transition('RELEASING');sm.transition('COMPLETED');
+ok(sm.state==='COMPLETED'&&sm.history.length===7,'M state machine happy path');
+assert.throws(()=>createStateMachine().transition('RELEASING'),/invalid state transition/);n++;
+const sm2=createStateMachine();sm2.transition('DISCOVERING');sm2.transition('BLOCKED');
+assert.throws(()=>sm2.transition('RELEASING'),/invalid state transition/);n++;
+ok(loop.state_trace.join('>')==='IDLE>PLANNING>VALIDATING>EXECUTING>VERIFYING>RELEASING>COMPLETED','M loop state trace real');
+const terms={peer_origin:'https://cdn.jsdelivr.net',offer_id:'northwind-seller',price_usd:7,currency:'USD',delivery_hash:hash,action:'release_trust',session_id:'sess-test'};
+const binding=await createConsentBinding(terms);
+ok((await verifyConsentBinding(binding,terms)).valid,'M consent binding valid exact terms');
+for(const changed of[{...terms,price_usd:8},{...terms,peer_origin:'https://evil.example'},{...terms,delivery_hash:'0'.repeat(64)},{...terms,offer_id:'other'}])
+  ok(!(await verifyConsentBinding(binding,changed)).valid,'M consent invalidated on change '+JSON.stringify(changed.price_usd));
+const idem='idem-test-'+Date.now();
+const first=await dispatchSiteAction('release_trust',{offer_id:good.id,price_usd:good.price_usd},{confirm:async()=>true,idempotencyKey:idem});
+const second=await dispatchSiteAction('release_trust',{offer_id:good.id,price_usd:good.price_usd},{confirm:async()=>true,idempotencyKey:idem});
+ok(first.ok&&second.ok&&second.duplicate===true,'M idempotent release: duplicate not re-executed');
+const tcOk=await testByokConnection({apiKey:'sk-marker-must-not-leak',routerUrl:'https://router.example/v1',model:'m1',fetchImpl:async()=>({ok:true,status:200,json:async()=>({choices:[{message:{content:'{"ok":true}'}}]})})});
+ok(tcOk.ok&&tcOk.http_status===200&&!JSON.stringify(tcOk).includes('sk-marker'),'M BYOK test connection ok, key not echoed');
+const tc401=await testByokConnection({apiKey:'bad',routerUrl:'https://router.example/v1',fetchImpl:async()=>({ok:false,status:401})});
+ok(!tc401.ok&&tc401.http_status===401,'M BYOK test connection 401 handled');
+ok(!(await testByokConnection({})).ok,'M BYOK test without key = fallback, not fake OK');
+const rec53=buildReceipt({decision:'RELEASE',budget:10,peer:loadedPeer,response:resp,accepted:good,deliveredHash:hash,inference:byok,siteAction:first,consentBinding:binding,idempotencyKey:idem,stateTrace:loop.state_trace,now});
+ok(rec53.consent_binding.binding_hash===binding.binding_hash&&rec53.idempotency_key===idem&&validateReceipt(rec53).length===0,'M receipt carries consent binding + idempotency');
+const readme=fs.readFileSync(new URL('../README.md',import.meta.url),'utf8');
+ok(readme.includes(BUILD_VERSION)&&rootM.build===BUILD_VERSION&&buyerM.build===BUILD_VERSION&&sellerM.build===BUILD_VERSION,'M version sync README+manifests');
+ok(indexHtml.includes('id="confirmPanel"')&&indexHtml.includes('id="testKey"')&&indexHtml.includes('NOT a payment settlement'),'M UI confirmation panel + BYOK test wired');
+console.log('V5.3 EVIDENCE states='+loop.state_trace.join('>')+' consent-binding='+binding.binding_hash.slice(0,12)+' idempotent-duplicate='+second.duplicate);
+console.log(`ALL TESTS PASS (${n} assertions) groups A-M`);
