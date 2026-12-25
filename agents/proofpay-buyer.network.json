@@ -44,6 +44,7 @@
         "policy_agent",
         "verifier_agent",
         "audit_agent",
+        "seller",
         "website_verify_delivery",
         "website_release_trust"
       ]
@@ -79,6 +80,20 @@
       "instructions": "Load only after explicit user consent.",
       "name": "seller",
       "tools": []
+    },
+    {
+      "name": "website_verify_delivery",
+      "toolbox": "website_verify_delivery",
+      "function": {
+        "description": "Site action: verify dataset hash and integrity tag before any trust release"
+      }
+    },
+    {
+      "name": "website_release_trust",
+      "toolbox": "website_release_trust",
+      "function": {
+        "description": "Site action: record demo trust decision after policy, verification and user confirmation; settlement NOT_IMPLEMENTED"
+      }
     }
   ]
 }
