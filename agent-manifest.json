@@ -31,6 +31,19 @@
       "note": "Deterministic policy plan when no BYOK key; not LLM inference."
     }
   },
+  "llm_router": {
+    "byok_router": "https://api.openai.com/v1",
+    "mock": false,
+    "note": "BYOK only: visitor key goes only to the visitor-chosen OpenAI-compatible router. No publisher-funded default router (static hosting, no server secret); without a key the site runs a deterministic fallback, not LLM inference."
+  },
+  "actions": {
+    "version": 1,
+    "agentTools": [
+      "verify_delivery",
+      "release_trust"
+    ],
+    "note": "Site actions executed in-browser by runtime.js dispatchSiteAction; release_trust is a demo trust decision, settlement NOT_IMPLEMENTED."
+  },
   "peer_policy": {
     "allowed_origins": [
       "self",
