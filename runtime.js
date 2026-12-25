@@ -1,4 +1,4 @@
-export const BUILD_VERSION='proofpay-agent-web/2026-12-25-stage1-v4';
+export const BUILD_VERSION='proofpay-agent-web/2026-12-25-2026-12-25-v5';
 export function validateNetwork(net){
  const errors=[]; if(!net||typeof net!=='object') return ['network not object'];
  const tools=net.tools||[]; const names=new Set();
@@ -50,11 +50,16 @@ export function validatePeerUrl(peerUrl,{baseHref,explicitExternal=false}={}){
  if(external&&!explicitExternal) throw new Error('external peer origin not explicitly approved by user');
  return {url:u,external,origin:u.origin};
 }
-async function fetchJsonChecked(url,expectedOrigin){
- const r=await fetch(url,{redirect:'follow',credentials:'omit'});
+async function fetchJsonChecked(url,expectedOrigin,{fetchImpl=globalThis.fetch,timeoutMs=8000,maxBytes=262144}={}){
+ const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),timeoutMs);
+ try{
+ const r=await fetchImpl(url,{redirect:'follow',credentials:'omit',signal:ctl.signal,headers:{Accept:'application/json'}});
  if(r.url&&new URL(r.url).origin!==expectedOrigin) throw new Error('peer redirect to unapproved origin: '+new URL(r.url).origin);
  if(!r.ok) throw new Error('peer HTTP '+r.status+' for '+url);
- return r.json();
+ const ct=r.headers?.get?.('content-type')||''; if(ct&&!/json/i.test(ct)) throw new Error('peer content-type not JSON: '+ct);
+ const text=await r.text(); if(text.length>maxBytes) throw new Error('peer response too large');
+ try{return JSON.parse(text);}catch{throw new Error('peer malformed JSON');}
+ }finally{clearTimeout(timer);}
 }
 export async function loadPeer(peerUrl,consent,opts={}){
  if(consent!==true) throw new Error('Explicit consent is required before contacting the peer agent.');
@@ -62,15 +67,15 @@ export async function loadPeer(peerUrl,consent,opts={}){
  const parts=u.pathname.split('/').filter(Boolean); const name=parts.pop();
  if(!name) throw new Error('peer URL must end with network name');
  const base=u.origin+'/'+parts.join('/')+(parts.length?'/':'');
- const manifest=await fetchJsonChecked(base+'agent-manifest.json',u.origin);
+ let remoteCalls=0;const manifest=await fetchJsonChecked(base+'agent-manifest.json',u.origin,opts);remoteCalls++;
  const errs=validateManifest(manifest); if(errs.length) throw new Error('manifest invalid: '+errs.join('; '));
  const entry=manifest.networks.find(n=>n.name===name); if(!entry) throw new Error('peer network not found: '+name);
  const netUrl=new URL(entry.hocon,base);
  if(netUrl.origin!==u.origin) throw new Error('network definition origin mismatch');
- const net=await fetchJsonChecked(netUrl.href,u.origin);
+ const net=await fetchJsonChecked(netUrl.href,u.origin,opts);remoteCalls++;
  const nerrs=validateNetwork(net); if(nerrs.length) throw new Error('network invalid: '+nerrs.join('; '));
  if(net.metadata?.front_man!==entry.front_man) throw new Error('front_man mismatch manifest vs network');
- return {manifest,entry,network:net,base,origin:u.origin,external_origin:external?u.origin:null};
+ return {manifest,entry,network:net,base,origin:u.origin,external_origin:external?u.origin:null,remote_calls:remoteCalls};
 }
 export async function makeDataset(now=Date.now()){
  const dataset={schema:'dataset-v1',generated_at:now,rows:[{symbol:'SUI',price_usd:0.56,volume_24h:1200000,source:'sample'},{symbol:'BTC',price_usd:97000,volume_24h:25000000000,source:'sample'},{symbol:'ETH',price_usd:3400,volume_24h:12000000000,source:'sample'}]};
@@ -102,7 +107,7 @@ export async function executePeer(peer,request,consent){
  if(consent!==true) throw new Error('Explicit consent is required before contacting the peer agent.');
  // Data-only peer composition: never import/execute peer JavaScript. Caller runtime interprets network graph + catalog data.
  const safe={need:String(request?.need||'').slice(0,500),required_schema:request?.required_schema||'dataset-v1',now:request?.now||Date.now(),test_mode:request?.test_mode};
- const graph=await executeAgentGraph(peer.network,safe,{remoteCalls:0});
+ const graph=await executeAgentGraph(peer.network,safe,{remoteCalls:peer.remote_calls||0});
  return graph.result;
 }
 export const agentHandlers={
@@ -118,16 +123,16 @@ export async function executeAgentGraph(network,request,{remoteCalls=0}={}){
  if(remoteCalls>lim.max_remote_calls)throw new Error('runtime limit: max_remote_calls exceeded');
  const trace=[];let invocations=0;const deadline=Date.now()+lim.timeout_ms;const agents=new Map(network.tools.map(t=>[t.name,t]));
  const state={seller_id:network.metadata.data?.seller_id,offers:request.offers,hash:request.hash,attestation:request.attestation};
- async function invoke(name,depth){
+ async function invoke(name,depth,parent=null){const started=Date.now();
   if(depth>lim.max_depth)throw new Error('runtime limit: max_depth exceeded');
   if(++invocations>lim.max_invocations)throw new Error('runtime limit: max_invocations exceeded');
   if(Date.now()>deadline)throw new Error('runtime limit: timeout exceeded');
   const agent=agents.get(name);if(!agent)throw new Error('unknown agent '+name);
   const children=(agent.tools||[]).filter(t=>agents.has(t));
-  for(let i=0;i<children.length;i+=lim.max_concurrency)await Promise.all(children.slice(i,i+lim.max_concurrency).map(c=>invoke(c,depth+1)));
+  for(let i=0;i<children.length;i+=lim.max_concurrency)await Promise.all(children.slice(i,i+lim.max_concurrency).map(c=>invoke(c,depth+1,name)));
   const handler=agentHandlers[name];if(!handler)throw new Error('no registered handler for agent '+name);
   const output=await handler({network,request,state,agent});
-  trace.push({agent:name,depth,invocation:invocations,handler:name,input_schema:Object.keys(request||{}),output});
+  trace.push({agent:name,parent_agent:parent,depth,invocation:invocations,handler:name,status:'PASSED',started_at:new Date(started).toISOString(),ended_at:new Date().toISOString(),input_hash:await sha256(canonical(redact(request||{}))),output_hash:await sha256(canonical(output||{})),output});
   return output;
  }
  await invoke(network.metadata.front_man,0);
@@ -135,14 +140,37 @@ export async function executeAgentGraph(network,request,{remoteCalls=0}={}){
  if(network.metadata.data){const errs=validateSellerResponse(result,{network});if(errs.length)throw new Error('invalid peer response: '+errs.join('; '));}
  return{result,trace,invocations};
 }
-export async function runInference({apiKey,endpoint='https://api.openai.com/v1/chat/completions',model='gpt-4o-mini',need,budget,fetchImpl=globalThis.fetch}={}){
- if(!apiKey) return {mode:'deterministic-fallback',plan:'policy-first procurement',model:null};
- const r=await fetchImpl(endpoint,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+apiKey},body:JSON.stringify({model,messages:[{role:'system',content:'Plan trusted procurement. Never release before policy+proof verification.'},{role:'user',content:`Need: ${need}. Budget USD: ${budget}. Return one short plan.`}],temperature:0})});
+export const defaultPlan=()=>({task:'procure_dataset',steps:[{agent:'policy_agent',action:'evaluate_offers'},{agent:'verifier_agent',action:'verify_delivery'},{agent:'audit_agent',action:'create_receipt'}]});
+export function validatePlan(plan,{budget}={}){
+ const allowed={policy_agent:['evaluate_offers'],verifier_agent:['verify_delivery'],audit_agent:['create_receipt'],seller_front:['request_offer']};
+ const errors=[]; if(!plan||!Array.isArray(plan.steps)||!plan.steps.length)errors.push('plan steps missing');
+ for(const st of plan?.steps||[]){ if(!allowed[st.agent])errors.push('unknown agent '+st.agent); else if(!allowed[st.agent].includes(st.action))errors.push('action not allowed '+st.agent+'/'+st.action); if(st.budget_usd!==undefined&&st.budget_usd>budget)errors.push('plan exceeds user budget'); if(st.action==='release_trust')errors.push('plan cannot release trust directly'); }
+ const agents=(plan?.steps||[]).map(s=>s.agent);
+ for(const req of['policy_agent','verifier_agent','audit_agent']) if(!agents.includes(req))errors.push('plan missing required '+req);
+ return errors;
+}
+export async function executePlan(plan,buyerNetwork,request){
+ const errors=validatePlan(plan,{budget:request.budget}); if(errors.length)throw new Error('invalid plan: '+errors.join('; '));
+ // Execute buyer graph in plan order via handlers; policy/verifier/audit outputs drive decision.
+ const state={offers:request.offers,hash:request.hash,attestation:request.attestation};const trace=[];
+ for(const step of plan.steps){ if(step.agent==='seller_front')continue; const handler=agentHandlers[step.agent]; if(!handler)throw new Error('no handler '+step.agent);
+  const output=await handler({network:buyerNetwork,request,state}); trace.push({agent:step.agent,action:step.action,handler:step.agent,status:'PASSED',output}); }
+ return {state,trace,decision:state.audit?.decision||'PENDING'};
+}
+export async function runInference({apiKey,endpoint='https://api.openai.com/v1/chat/completions',model='gpt-4o-mini',need,budget,fetchImpl=globalThis.fetch,timeoutMs=10000}={}){
+ if(!apiKey) return {mode:'deterministic-fallback',model:null,plan:defaultPlan(),note:'No default LLM router available on static hosting; deterministic plan, not LLM inference.'};
+ const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),timeoutMs);
+ try{
+ const r=await fetchImpl(endpoint,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+apiKey},body:JSON.stringify({model,messages:[{role:'system',content:'Return ONLY JSON plan {"task":"procure_dataset","steps":[{"agent":"policy_agent","action":"evaluate_offers"},{"agent":"verifier_agent","action":"verify_delivery"},{"agent":"audit_agent","action":"create_receipt"}]}. Never release before policy+proof.'},{role:'user',content:`Need: ${String(need).slice(0,300)}. Budget USD: ${budget}.`}],temperature:0,max_tokens:200})});
  if(!r.ok) throw new Error('inference HTTP '+r.status);
- const j=await r.json(); return {mode:'byok-openai-compatible',model,plan:j.choices?.[0]?.message?.content||''};
+ const j=await r.json();const text=j.choices?.[0]?.message?.content||'';
+ let plan; try{plan=JSON.parse(text.match(/\{[\s\S]*\}/)?.[0]||text);}catch{throw new Error('inference returned non-JSON plan');}
+ const errors=validatePlan(plan,{budget}); if(errors.length)throw new Error('inference plan rejected: '+errors.join('; '));
+ return {mode:'byok-openai-compatible',model,plan};
+ }finally{clearTimeout(timer);}
 }
 export function buildReceipt({decision,reason,need,budget,peer,response,accepted,deliveredHash,verification,now=Date.now()}){
- return redact({type:'proofpay-audit-receipt/v1',build:BUILD_VERSION,decision,reason:reason||null,
+ return redact({type:'proofpay-audit-receipt/v2',execution_id:'exec-'+now.toString(36),build:BUILD_VERSION,decision,settlement:'NOT_IMPLEMENTED',reason:reason||null,consent:'explicit',trace_summary:(response?.trace||[]).map(t=>t.agent),
   buyer:'buyer_front',seller:response?.seller_id||peer?.entry?.name||null,peer_origin:peer?.origin||peer?.external_origin||'same-origin',
   seller_front_agent:response?.front_agent||null,need:need||null,budget_usd:budget,
   offers:(response?.offers||[]).map(o=>({id:o.id,price_usd:o.price_usd,currency:o.currency||'USD'})),

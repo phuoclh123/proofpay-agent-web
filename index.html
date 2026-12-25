@@ -253,13 +253,13 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;bac
   </section>
 
   <footer>
-    <span>ProofPay Agent Web · Cognizant Open Agentic Web · Build: proofpay-agent-web/2026-12-25-stage1-v4</span>
+    <span>ProofPay Agent Web · Cognizant Open Agentic Web · Build: proofpay-agent-web/2026-12-25-2026-12-25-v5</span>
     <span><a href="docs/CONFORMANCE.md">Conformance evidence</a> · <a href="docs/CHECKER.md">Validator docs</a> · <a href="LICENSE">MIT License</a></span>
   </footer>
 </main>
 
 <script type="module">
-import {loadPeer,executePeer,evaluateOffers,policyCheck,verifyIntegrityTag,sha256,canonical,redact,checkerReport,validateManifest,validateNetwork,buildReceipt,BUILD_VERSION,runInference,dispatchSiteAction} from './runtime.js';
+import {loadPeer,executePeer,evaluateOffers,policyCheck,verifyIntegrityTag,sha256,canonical,redact,checkerReport,validateManifest,validateNetwork,buildReceipt,BUILD_VERSION,runInference,dispatchSiteAction,executePlan} from './runtime.js';
 const $=id=>document.getElementById(id);
 const steps=$('steps');
 const runButtons=[$('run'),$('tamper'),$('reject'),$('scenario-success'),$('scenario-reject'),$('scenario-tamper')];
@@ -311,11 +311,11 @@ async function run(tamper=false){
     step('Peer network validated',true,'EVIDENCE','front agent: '+peer.network.metadata.front_man);
     const now=Date.now();
     const inference=await runInference({apiKey:$('byok').value.trim(),model:$('model').value.trim()||'gpt-4o-mini',need:$('need').value,budget});
-    step('Inference path: '+inference.mode,true,'EVIDENCE',inference.plan.slice(0,160));
+    step('Inference path: '+inference.mode,true,'EVIDENCE',JSON.stringify(inference.plan).slice(0,160));
     const response=await executePeer(peer,{need:$('need').value,required_schema:'dataset-v1',now,test_mode:tamper?'tamper-proof':undefined},true);
     step('Seller front agent executed',true,'EVIDENCE',response.front_agent+' returned '+response.offers.length+' structured offers + dataset');
     setStage('discover','passed');setStage('evaluate','running');
-    const {evaluated,accepted}=evaluateOffers(response.offers,{budget,now});
+    const buyerNet=await (await fetch('agents/proofpay-buyer.network.json')).json();const planRun=await executePlan(inference.plan,buyerNet,{budget,now,offers:response.offers,hash:response.dataset_sha256,attestation:response.attestation});step('Plan executed by buyer agents',true,'EVIDENCE',planRun.trace.map(t=>t.agent).join('>')+' decision='+planRun.decision);const {evaluated,accepted}=evaluateOffers(response.offers,{budget,now});
     for(const e of evaluated) step(`Policy evaluated ${e.offer.id} ($${e.offer.price_usd})`,e.accept,'EVIDENCE',e.accept?'accept: budget, schema, freshness passed':'reject: '+e.reasons.join(', '));
     if(!accepted){
       setStage('evaluate','blocked');setStage('trust','blocked');
