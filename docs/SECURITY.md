@@ -1,0 +1,2 @@
+# Security V5
+Consent explicit before peer contact, never auto-ticked. HTTPS-only external peer (http localhost only), no URL credentials, redirect origin check, content-type JSON, 256KB cap, 8s fetch timeout AbortController. BYOK key session-only in page input, sent only to chosen OpenAI-compatible endpoint, never to peer/receipt/trace (redaction tests). Integrity tag is public-label SHA-256, NOT digital signature. Settlement NOT_IMPLEMENTED. Northwind: separate repo/deployment/origin, same team, not third-party adoption.

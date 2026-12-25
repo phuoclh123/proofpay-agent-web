@@ -1,0 +1,3 @@
+# Architecture V5
+Buyer: consent → loadPeer (origin/redirect/content-type/size/timeout checks, remote_calls counted) → inference (BYOK structured JSON plan or labeled deterministic plan) → validatePlan → executePeer (data-only seller graph, handler registry, bounded depth/invocations/concurrency/timeout, parent trace + input/output hashes) → executePlan (policy_agent>verifier_agent>audit_agent handlers) → site action verify_delivery → receipt v2 (execution_id, settlement NOT_IMPLEMENTED, trace_summary, redacted).
+Peer JavaScript is never imported/executed. LLM plan cannot exceed budget, skip verifier, or release directly — enforced in validatePlan + deterministic policy.
