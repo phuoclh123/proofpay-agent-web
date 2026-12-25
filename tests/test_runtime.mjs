@@ -95,6 +95,18 @@ console.log('V5 EVIDENCE plan='+planRun.trace.map(t=>t.agent).join('>')+' decisi
 // J V5 live regressions
 const loadedPeer={...peer,origin:'https://phuoclh123.github.io',remote_calls:2};
 ok((await executePeer(loadedPeer,{need:'dataset',now},true)).offers.length===3,'J loader remote_calls within seller limit');
+// Pinned Northwind regression: seller graph declares max_remote_calls:0 while
+// buyer discovery already made 2 fetches (manifest+network). Discovery counts
+// against the buyer cap, not the seller graph limit — must still RELEASE $7.
+const nwN=structuredClone(sellerN);nwN.runtime_limits.max_remote_calls=0;
+nwN.metadata.data.seller_id='northwind-seller';
+nwN.metadata.data.offers=[{id:'northwind-stale',price_usd:3,currency:'USD',age_minutes:120},{id:'northwind-premium',price_usd:12,currency:'USD',age_minutes:0},{id:'northwind-seller',price_usd:7,currency:'USD',age_minutes:0}];
+const nwPeer={base:'https://cdn.jsdelivr.net/gh/phuoclh123/proofpay-independent-seller@5cda51742878075ec157b1e5df6c2667133379f4/',origin:'https://cdn.jsdelivr.net',network:nwN,entry:{name:'northwind-seller'},remote_calls:2};
+const nwResp=await executePeer(nwPeer,{need:'dataset',now},true);
+ok(nwResp.discovery_remote_calls===2&&nwResp.graph_remote_calls===0,'J discovery counted buyer-side, graph remote calls 0');
+ok(evaluateOffers(nwResp.offers,{budget:10,now}).accepted?.price_usd===7,'J pinned Northwind limit 0 still RELEASE $7 at budget 10');
+await assert.rejects(()=>executePeer({...nwPeer,remote_calls:5},{need:'dataset',now},true),/max_remote_calls exceeded \(peer discovery/);n++;
+await assert.rejects(()=>executeAgentGraph(nwN,{need:'dataset',now},{remoteCalls:1}),/max_remote_calls exceeded/);n++;
 ok(buildReceipt({decision:'RELEASE',budget:10,peer:loadedPeer,response:resp,now}).peer_origin==='https://phuoclh123.github.io','J receipt peer_origin actual');
 ok(buildReceipt({decision:'BLOCKED',budget:10,now}).peer_origin===null,'J no-contact receipt peer_origin null');
 ok(BUILD_VERSION==='proofpay-agent-web/2026-12-25-v5','J build version no duplicated date');
