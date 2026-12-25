@@ -14,7 +14,7 @@ Live: https://phuoclh123.github.io/proofpay-agent-web/
 Manifest: https://phuoclh123.github.io/proofpay-agent-web/agent-manifest.json
 
 ## Run
-Open live site or any static server. Tick consent, run success / reject / tamper scenarios. No API key required. V5.2 build `proofpay-agent-web/2026-12-25-v5.2`. Inference modes: LLM_BYOK (configurable router URL + model, session-only key, never sent to peer), DETERMINISTIC_FALLBACK without key (not LLM), LLM_DEFAULT NOT_IMPLEMENTED on static hosting. Consent is never auto-ticked.
+Open live site or any static server. Tick consent, run success / reject / tamper scenarios. No API key required. V5.3 build `proofpay-agent-web/2026-12-25-v5.3`. Inference modes: LLM_BYOK (configurable router URL + model, session-only key, never sent to peer), DETERMINISTIC_FALLBACK without key (not LLM), LLM_DEFAULT NOT_IMPLEMENTED on static hosting. Consent is never auto-ticked; release requires a confirmation panel bound to exact seller/origin/offer/price/delivery-hash (consent binding), and release_trust is idempotent. BYOK has a test-connection button.
 
 ## Evidence
 - Conformance table: `docs/CONFORMANCE.md`

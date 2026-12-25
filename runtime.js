@@ -1,4 +1,4 @@
-export const BUILD_VERSION='proofpay-agent-web/2026-12-25-v5.2';
+export const BUILD_VERSION='proofpay-agent-web/2026-12-25-v5.3';
 export function validateNetwork(net){
  const errors=[]; if(!net||typeof net!=='object') return ['network not object'];
  const tools=net.tools||[]; const names=new Set();
@@ -200,7 +200,8 @@ export const TOOL_REGISTRY={
  request_offer:{agent:'seller_front',permission:'peer',description:'Request structured offer from consented peer (executed via executePeer, data-only)'}
 };
 export async function executeAgentLoop(plan,buyerNetwork,request,{maxIterations=8,maxToolCalls=8,signal}={}){
- const errors=validatePlan(plan,{budget:request.budget}); if(errors.length)throw new Error('invalid plan: '+errors.join('; '));
+ const sm=createStateMachine();sm.transition('PLANNING');
+ const errors=validatePlan(plan,{budget:request.budget}); if(errors.length){sm.transition('BLOCKED');throw new Error('invalid plan: '+errors.join('; '));} sm.transition('VALIDATING');sm.transition('EXECUTING');
  const state={offers:request.offers,hash:request.hash,attestation:request.attestation};const trace=[];let toolCalls=0;
  for(let i=0;i<plan.steps.length;i++){
   if(i>=maxIterations)throw new Error('runtime limit: max_loop_iterations exceeded');
@@ -214,9 +215,10 @@ export async function executeAgentLoop(plan,buyerNetwork,request,{maxIterations=
   if(signal?.aborted)throw new Error('execution aborted');
   trace.push({loop_index:i,agent:step.agent,action:step.action,tool_call_id:'tool-'+i,handler:step.agent,status:'PASSED',started_at:new Date(started).toISOString(),ended_at:new Date().toISOString(),input_hash:await sha256(canonical(redact({budget:request.budget,offers:(request.offers||[]).map(o=>o.id)}))),output_hash:await sha256(canonical(output||{})),output});
  }
- return {state,trace,decision:state.audit?.decision||'PENDING',tool_calls:toolCalls};
+ sm.transition('VERIFYING');const decision=state.audit?.decision||'PENDING';sm.transition(decision==='RELEASE'?'RELEASING':'BLOCKED');if(decision==='RELEASE')sm.transition('COMPLETED');
+ return {state,trace,decision,tool_calls:toolCalls,state_trace:sm.history.map(h=>h.state)};
 }
-export function buildReceipt({decision,reason,need,budget,peer,response,accepted,deliveredHash,verification,inference,siteAction,now=Date.now()}){
+export function buildReceipt({decision,reason,need,budget,peer,response,accepted,deliveredHash,verification,inference,siteAction,consentBinding,idempotencyKey,stateTrace,now=Date.now()}){
  return redact({type:'proofpay-audit-receipt/v3',receipt_version:3,execution_id:'exec-'+now.toString(36),build:BUILD_VERSION,decision,settlement:'NOT_IMPLEMENTED',settlement_status:'NOT_IMPLEMENTED',inference_mode:inference?.mode||INFERENCE_MODES.DETERMINISTIC_FALLBACK,model_id:inference?.model||null,site_action:siteAction||null,integrity_type:'sha256-integrity-checksum',reason:reason||null,consent:'explicit',trace_summary:(response?.trace||[]).map(t=>t.agent),
   buyer:'buyer_front',seller:response?.seller_id||peer?.entry?.name||null,peer_origin:peer?.origin||peer?.external_origin||null,peer_contacted:!!peer,
   seller_front_agent:response?.front_agent||null,need:need||null,budget_usd:budget,
@@ -224,7 +226,7 @@ export function buildReceipt({decision,reason,need,budget,peer,response,accepted
   offer:accepted?.id||null,price_usd:accepted?.price_usd??null,dataset_sha256:deliveredHash||null,
   proof_sha256:accepted?.proof_sha256||null,verification:verification||null,
   attestation_note:'Demo integrity tag only; not a production digital signature.',
-  private_context_sent:[],timestamp:new Date(now).toISOString()});
+  private_context_sent:[],consent_binding:consentBinding||null,idempotency_key:idempotencyKey||null,state_trace:stateTrace||null,timestamp:new Date(now).toISOString()});
 }
 export function checkerReport(manifest,network){
  const checks=[
@@ -249,12 +251,14 @@ export function validateActionArgs(action,args={}){
  for(const [k,v] of Object.entries(args)){ const sch=props[k]; if(!sch){errors.push('unexpected '+k);continue;} if(sch.type==='string'&&typeof v!=='string')errors.push(k+' must be string'); if(sch.type==='number'&&typeof v!=='number')errors.push(k+' must be number'); if(sch.pattern&&typeof v==='string'&&!(new RegExp(sch.pattern)).test(v))errors.push(k+' pattern mismatch'); }
  return errors;
 }
-export async function dispatchSiteAction(name,args,{confirm}={}){
+const _executedActions=new Map();
+export async function dispatchSiteAction(name,args,{confirm,idempotencyKey}={}){
+ if(name==='release_trust'&&idempotencyKey&&_executedActions.has(idempotencyKey)) return {..._executedActions.get(idempotencyKey),duplicate:true};
  const action=siteActions.find(a=>a.name===name); if(!action) throw new Error('unknown site action '+name);
  const errors=validateActionArgs(action,args); if(errors.length) throw new Error('invalid action args: '+errors.join('; '));
  if(action.effect==='irreversible'){ if(!confirm||await confirm(action,args)!==true) return {ok:false,reason:'user confirmation required'}; }
  if(name==='verify_delivery') return {ok:args.dataset_sha256===args.proof_sha256,action:name,effect:action.effect};
- return {ok:true,action:name,effect:action.effect,offer_id:args.offer_id,price_usd:args.price_usd};
+ const result={ok:true,action:name,effect:action.effect,offer_id:args.offer_id,price_usd:args.price_usd,idempotency_key:idempotencyKey||null}; if(name==='release_trust'&&idempotencyKey)_executedActions.set(idempotencyKey,result); return result;
 }
 export function runScenario(name,{budget=10,now=Date.now(),hash='h',attestation={}}={}){
  if(name==='reject') return {decision:'REJECTED',reasons:policyCheck({price_usd:budget+5,schema:'dataset-v1',generated_at:now,proof_sha256:hash,attestation},{budget,now}).reasons};
@@ -271,4 +275,39 @@ export function validateReceipt(r){
  if(r.decision==='RELEASE'){if(!(r.price_usd>0))errors.push('RELEASE requires positive price');if(r.price_usd>r.budget_usd)errors.push('RELEASE price exceeds budget');if(!/^[0-9a-f]{64}$/i.test(r.proof_sha256||''))errors.push('RELEASE requires proof hash');if(r.site_action?.action!=='release_trust'||r.site_action?.ok!==true)errors.push('RELEASE requires executed release_trust site action');}
  if(/sk-[A-Za-z0-9_-]{6,}/.test(JSON.stringify(r)))errors.push('secret-like value in receipt');
  return errors;
+}
+
+// ---- V5.3: agent state machine (invalid transitions rejected) ----
+export const AGENT_STATES=['IDLE','DISCOVERING','PLANNING','VALIDATING','AWAITING_CONSENT','EXECUTING','VERIFYING','RELEASING','COMPLETED','BLOCKED','FAILED','CANCELLED','TIMED_OUT'];
+export const STATE_TRANSITIONS={IDLE:['DISCOVERING','PLANNING','CANCELLED'],DISCOVERING:['PLANNING','BLOCKED','FAILED','CANCELLED','TIMED_OUT'],PLANNING:['VALIDATING','BLOCKED','FAILED','CANCELLED'],VALIDATING:['AWAITING_CONSENT','EXECUTING','BLOCKED','FAILED'],AWAITING_CONSENT:['EXECUTING','BLOCKED','CANCELLED'],EXECUTING:['VERIFYING','BLOCKED','FAILED','CANCELLED','TIMED_OUT'],VERIFYING:['RELEASING','BLOCKED','FAILED'],RELEASING:['COMPLETED','BLOCKED','FAILED'],COMPLETED:[],BLOCKED:[],FAILED:[],CANCELLED:[],TIMED_OUT:[]};
+export function createStateMachine(){
+ let state='IDLE';const history=[{state,at:new Date().toISOString()}];
+ return {get state(){return state;},history,
+  transition(next){if(!STATE_TRANSITIONS[state].includes(next))throw new Error('invalid state transition '+state+' -> '+next);state=next;history.push({state,at:new Date().toISOString()});return state;}};
+}
+// ---- V5.3: consent binding — consent is bound to exact transaction terms ----
+export async function createConsentBinding({peer_origin,offer_id,price_usd,currency='USD',delivery_hash,action='release_trust',session_id}){
+ const terms={peer_origin,offer_id,price_usd,currency,delivery_hash,action,session_id};
+ return {terms,binding_hash:await sha256(canonical(terms))};
+}
+export async function verifyConsentBinding(binding,current){
+ if(!binding?.terms||!binding?.binding_hash)return {valid:false,reason:'missing consent binding'};
+ for(const k of ['peer_origin','offer_id','price_usd','currency','delivery_hash','action','session_id'])
+  if(binding.terms[k]!==current[k])return {valid:false,reason:'consent invalidated: '+k+' changed after confirmation'};
+ if(binding.binding_hash!==await sha256(canonical(binding.terms)))return {valid:false,reason:'consent binding hash mismatch'};
+ return {valid:true};
+}
+// ---- V5.3: BYOK test connection (key only to user-chosen router, never echoed) ----
+export async function testByokConnection({apiKey,routerUrl,model='gpt-4o-mini',fetchImpl=globalThis.fetch,timeoutMs=10000}={}){
+ if(!apiKey)return {ok:false,mode:INFERENCE_MODES.DETERMINISTIC_FALLBACK,reason:'no BYOK key supplied; deterministic fallback, not LLM'};
+ const url=routerEndpoint(routerUrl||'https://api.openai.com/v1');
+ const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),timeoutMs);
+ try{
+  const r=await fetchImpl(url,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+apiKey},body:JSON.stringify({model,messages:[{role:'user',content:'Reply with JSON {"ok":true} only.'}],temperature:0,max_tokens:16})});
+  if(!r.ok)return {ok:false,mode:INFERENCE_MODES.LLM_BYOK,router:new URL(url).origin,model,http_status:r.status,reason:'router HTTP '+r.status+' (check key/model/router); key not logged'};
+  const j=await r.json().catch(()=>null);
+  const text=j?.choices?.[0]?.message?.content||'';
+  return {ok:!!text,mode:INFERENCE_MODES.LLM_BYOK,router:new URL(url).origin,model,http_status:r.status,reason:text?'router responded with model output':'router returned empty/invalid model output'};
+ }catch(e){return {ok:false,mode:INFERENCE_MODES.LLM_BYOK,router:new URL(url).origin,model,reason:'router unreachable or timed out: '+redact(String(e.message||e))};}
+ finally{clearTimeout(timer);}
 }
