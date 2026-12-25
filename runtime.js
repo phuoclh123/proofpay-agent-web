@@ -1,4 +1,4 @@
-export const BUILD_VERSION='proofpay-agent-web/2026-12-25-stage1-v3';
+export const BUILD_VERSION='proofpay-agent-web/2026-12-25-stage1-v4';
 export function validateNetwork(net){
  const errors=[]; if(!net||typeof net!=='object') return ['network not object'];
  const tools=net.tools||[]; const names=new Set();
@@ -105,34 +105,35 @@ export async function executePeer(peer,request,consent){
  const graph=await executeAgentGraph(peer.network,safe,{remoteCalls:0});
  return graph.result;
 }
+export const agentHandlers={
+ async catalog_agent({network,request,state}){const data=network.metadata.data;if(!data?.offers||!data?.rows)throw new Error('peer network has no data-only catalog; executable peer code is refused');const now=request.now||Date.now();state.dataset={schema:data.schema||'dataset-v1',generated_at:now,rows:data.rows};state.hash=await sha256(canonical(state.dataset));const body={type:'proofpay-demo-attestation/v1',dataset_sha256:state.hash,checks:{schema:true,fresh:true,min_rows:true,prices_positive:true},verdict:'pass',attested_at:now,note:'Public-label SHA-256 integrity tag, not a production digital signature.'};state.attestation={...body,integrity_tag:await sha256('proofpay-demo-verifier:'+canonical(body))};state.offers=data.offers.map(o=>({id:o.id,price_usd:o.price_usd,currency:o.currency||'USD',schema:state.dataset.schema,generated_at:now-(o.age_minutes||0)*60000,proof_sha256:request.test_mode==='tamper-proof'&&o.age_minutes===0?'0'.repeat(64):state.hash,attestation:state.attestation}));return{offers:state.offers.length,dataset_sha256:state.hash};},
+ async seller_front({state}){return{seller_id:state.seller_id,offers:state.offers?.length||0};},
+ async policy_agent({request,state}){state.policy=evaluateOffers(state.offers||[],{budget:request.budget,now:request.now});return{decision:state.policy.decision};},
+ async verifier_agent({state}){const a=state.policy?.accepted;state.verified=!!a&&a.proof_sha256===state.hash&&await verifyIntegrityTag(state.attestation,state.hash);return{verified:state.verified};},
+ async audit_agent({state}){state.audit={decision:state.verified?'RELEASE':state.policy?.accepted?'BLOCKED':'REJECTED',offer:state.policy?.accepted?.id||null};return state.audit;},
+ async buyer_front({state}){return{decision:state.audit?.decision||'PENDING'};}
+};
 export async function executeAgentGraph(network,request,{remoteCalls=0}={}){
  const lim={max_depth:3,max_invocations:12,max_remote_calls:4,max_concurrency:2,timeout_ms:10000,...network.runtime_limits};
- if(remoteCalls>lim.max_remote_calls) throw new Error('runtime limit: max_remote_calls exceeded');
- const trace=[]; let invocations=0; const deadline=Date.now()+lim.timeout_ms;
- const agents=new Map(network.tools.map(t=>[t.name,t]));
+ if(remoteCalls>lim.max_remote_calls)throw new Error('runtime limit: max_remote_calls exceeded');
+ const trace=[];let invocations=0;const deadline=Date.now()+lim.timeout_ms;const agents=new Map(network.tools.map(t=>[t.name,t]));
+ const state={seller_id:network.metadata.data?.seller_id,offers:request.offers,hash:request.hash,attestation:request.attestation};
  async function invoke(name,depth){
-  if(depth>lim.max_depth) throw new Error('runtime limit: max_depth exceeded');
-  if(++invocations>lim.max_invocations) throw new Error('runtime limit: max_invocations exceeded');
-  if(Date.now()>deadline) throw new Error('runtime limit: timeout exceeded');
-  const agent=agents.get(name); if(!agent) throw new Error('unknown agent '+name);
-  trace.push({agent:name,depth,invocation:invocations});
+  if(depth>lim.max_depth)throw new Error('runtime limit: max_depth exceeded');
+  if(++invocations>lim.max_invocations)throw new Error('runtime limit: max_invocations exceeded');
+  if(Date.now()>deadline)throw new Error('runtime limit: timeout exceeded');
+  const agent=agents.get(name);if(!agent)throw new Error('unknown agent '+name);
   const children=(agent.tools||[]).filter(t=>agents.has(t));
-  // bounded concurrency
-  for(let i=0;i<children.length;i+=lim.max_concurrency) await Promise.all(children.slice(i,i+lim.max_concurrency).map(c=>invoke(c,depth+1)));
-  return agent;
+  for(let i=0;i<children.length;i+=lim.max_concurrency)await Promise.all(children.slice(i,i+lim.max_concurrency).map(c=>invoke(c,depth+1)));
+  const handler=agentHandlers[name];if(!handler)throw new Error('no registered handler for agent '+name);
+  const output=await handler({network,request,state,agent});
+  trace.push({agent:name,depth,invocation:invocations,handler:name,input_schema:Object.keys(request||{}),output});
+  return output;
  }
  await invoke(network.metadata.front_man,0);
- const data=network.metadata.data;
- if(!data?.offers||!data?.rows) throw new Error('peer network has no data-only catalog; executable peer code is refused');
- const now=request.now||Date.now();
- const dataset={schema:data.schema||'dataset-v1',generated_at:now,rows:data.rows};
- const hash=await sha256(canonical(dataset));
- const body={type:'proofpay-demo-attestation/v1',dataset_sha256:hash,checks:{schema:true,fresh:true,min_rows:true,prices_positive:true},verdict:'pass',attested_at:now,note:'Public-label SHA-256 integrity tag, not a production digital signature.'};
- const attestation={...body,integrity_tag:await sha256('proofpay-demo-verifier:'+canonical(body))};
- const offers=data.offers.map(o=>({id:o.id,price_usd:o.price_usd,currency:o.currency||'USD',schema:dataset.schema,generated_at:now-(o.age_minutes||0)*60000,proof_sha256:request.test_mode==='tamper-proof'&&o.age_minutes===0?'0'.repeat(64):hash,attestation}));
- const result={seller_id:data.seller_id,front_agent:network.metadata.front_man,offers,dataset,dataset_sha256:hash,attestation,trace,limits:lim};
- const errs=validateSellerResponse(result,{network}); if(errs.length) throw new Error('invalid peer response: '+errs.join('; '));
- return {result,trace,invocations};
+ const result={seller_id:state.seller_id,front_agent:network.metadata.front_man,offers:state.offers,dataset:state.dataset,dataset_sha256:state.hash,attestation:state.attestation,trace,limits:lim,policy:state.policy,verified:state.verified,audit:state.audit};
+ if(network.metadata.data){const errs=validateSellerResponse(result,{network});if(errs.length)throw new Error('invalid peer response: '+errs.join('; '));}
+ return{result,trace,invocations};
 }
 export async function runInference({apiKey,endpoint='https://api.openai.com/v1/chat/completions',model='gpt-4o-mini',need,budget,fetchImpl=globalThis.fetch}={}){
  if(!apiKey) return {mode:'deterministic-fallback',plan:'policy-first procurement',model:null};
