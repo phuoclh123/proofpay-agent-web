@@ -14,13 +14,13 @@ Live: https://phuoclh123.github.io/proofpay-agent-web/
 Manifest: https://phuoclh123.github.io/proofpay-agent-web/agent-manifest.json
 
 ## Run
-Open live site or any static server. Tick consent, run success / reject / tamper scenarios. No API key required. BYOK OpenAI-compatible inference implemented (`byok.supported:true`, session-only key, never sent to peer); deterministic policy fallback without key. Consent is never auto-ticked.
+Open live site or any static server. Tick consent, run success / reject / tamper scenarios. No API key required. V5.2 build `proofpay-agent-web/2026-12-25-v5.2`. Inference modes: LLM_BYOK (configurable router URL + model, session-only key, never sent to peer), DETERMINISTIC_FALLBACK without key (not LLM), LLM_DEFAULT NOT_IMPLEMENTED on static hosting. Consent is never auto-ticked.
 
 ## Evidence
 - Conformance table: `docs/CONFORMANCE.md`
 - Integrate a seller: `docs/INTEGRATION.md`, example `examples/independent-seller/` (same-team example, not third-party claim)
 - Manifest & Network Validator (structural checks only): `docs/CHECKER.md`
-- Independent seller deployment (separate repo/origin, same team — not third-party): Northwind Data Seller, cross-origin peer `https://cdn.jsdelivr.net/gh/phuoclh123/proofpay-independent-seller@main/northwind-seller`
+- Independent seller deployment (separate repo/origin, same team — not third-party): Northwind Data Seller, cross-origin pinned peer `https://cdn.jsdelivr.net/gh/phuoclh123/proofpay-independent-seller@5cda51742878075ec157b1e5df6c2667133379f4/northwind-seller`
 - 68 automated demo transactions log (not users/revenue): `docs/AUTOMATED-TRANSACTIONS.md`, `data/automated-transactions-68.json`
 - User experiment protocol + internal pilot, no invented results: `docs/USER-EXPERIMENT.md`, `docs/IMPACT-EXPERIMENT.md`
 - QA evidence + Devpost screenshots (2026-12-23, timestamped, sha256): `docs/QA-EVIDENCE-2026-12-23.md`, `qa/devpost-2026-12-23/`
@@ -29,3 +29,5 @@ Open live site or any static server. Tick consent, run success / reject / tamper
 
 ## Honest scope
 Deterministic policy agents, sample dataset, public-label SHA-256 demo integrity tag in browser — not a production digital signature or independent verifier identity. Not autonomous LLM agents. No real payment, users, revenue, traction, or third-party integration claimed. Reuses ProofPay manifest/policy/verifier concepts and Sentry fail-closed/redaction lessons; new browser network/runtime/validator built for this hackathon. MIT license.
+
+V5.2 docs: `docs/CONFORMANCE_MATRIX_V5_2.md`, `docs/QA_REPORT_V5_2.md` (96 assertions), `docs/INFERENCE_V5_2.md`, `docs/NORTHWIND_INTEROPERABILITY_V5_2.md`. Stage One NOT VERIFIED.
