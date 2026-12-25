@@ -52,5 +52,16 @@
     "name": "ProofPay Agent Web"
   },
   "version": 1,
-  "build": "proofpay-agent-web/2026-12-25-v5.3"
+  "build": "proofpay-agent-web/2026-12-25-v5.3",
+  "mcp": {
+    "supported": true,
+    "role": "client+in-browser-tool-handler",
+    "protocol": "JSON-RPC 2.0 (MCP 2024-11-05 initialize/tools/list/tools/call)",
+    "consent_required_before_third_party": true,
+    "tools": [
+      "verify_delivery",
+      "checker_report"
+    ],
+    "live_third_party_server": "NOT_VERIFIED \u2014 no third-party MCP server tested yet"
+  }
 }
