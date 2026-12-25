@@ -1,15 +1,28 @@
 {
   "links": "links.json",
   "llm": {
+    "default_inference": {
+      "supported": false,
+      "mode": "LLM_DEFAULT",
+      "status": "NOT_IMPLEMENTED",
+      "note": "Static hosting has no server-side router/secret; deterministic fallback is not LLM inference."
+    },
+    "default_router": null,
+    "default_model": null,
     "byok": {
       "supported": true,
+      "mode": "LLM_BYOK",
       "protocol": "openai-compatible",
+      "router_configurable": true,
+      "default_router_url": "https://api.openai.com/v1",
       "storage": "session-only",
       "peer_access": "never",
-      "note": "Visitor key stays in browser session; inference optional, deterministic policy fallback when no key."
+      "note": "Visitor key sent only to visitor-chosen router; never to peer/receipt/log."
     },
-    "default_model": "visitor-selected",
-    "default_router": "byok-openai-compatible"
+    "fallback": {
+      "mode": "DETERMINISTIC_FALLBACK",
+      "note": "Deterministic policy plan when no BYOK key; not LLM inference."
+    }
   },
   "networks": [
     {
@@ -38,5 +51,6 @@
     "description": "Trusted agent commerce in the browser",
     "name": "ProofPay Agent Web"
   },
-  "version": 1
+  "version": 1,
+  "build": "proofpay-agent-web/2026-12-25-v5.2"
 }
