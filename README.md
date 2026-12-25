@@ -14,7 +14,7 @@ Live: https://phuoclh123.github.io/proofpay-agent-web/
 Manifest: https://phuoclh123.github.io/proofpay-agent-web/agent-manifest.json
 
 ## Run
-Open live site or any static server. Tick consent, run success / reject / tamper scenarios. No API key required. BYOK/LLM inference is NOT implemented (`byok.supported:false`); deterministic policy runtime only. Consent is never auto-ticked.
+Open live site or any static server. Tick consent, run success / reject / tamper scenarios. No API key required. BYOK OpenAI-compatible inference implemented (`byok.supported:true`, session-only key, never sent to peer); deterministic policy fallback without key. Consent is never auto-ticked.
 
 ## Evidence
 - Conformance table: `docs/CONFORMANCE.md`

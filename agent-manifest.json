@@ -8,12 +8,14 @@
     "name": "ProofPay"
   },
   "llm": {
-    "default_router": "deterministic-local",
-    "default_model": "policy-runtime-v1",
+    "default_router": "byok-openai-compatible",
+    "default_model": "visitor-selected",
     "byok": {
-      "supported": false,
-      "status": "not-implemented",
-      "note": "Deterministic policy runtime only; no LLM inference or BYOK call in this demo."
+      "supported": true,
+      "protocol": "openai-compatible",
+      "storage": "session-only",
+      "peer_access": "never",
+      "note": "Visitor key stays in browser session; inference optional, deterministic policy fallback when no key."
     }
   },
   "peer_policy": {

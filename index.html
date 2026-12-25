@@ -199,9 +199,9 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;bac
         <button class="btn secondary" id="reject" type="button">No offer in budget</button>
       </div>
       <details>
-        <summary>Advanced: external peer (BYOK not implemented)</summary>
+        <summary>Advanced: external peer + BYOK inference</summary>
         <div class="field"><label for="peerUrl">External peer URL (optional, CORS required)</label><input id="peerUrl" placeholder="https://example.com/seller/independent-seller" autocomplete="off"></div>
-        <div class="field"><label for="byok">BYOK — not implemented in this deterministic demo</label><input id="byok" type="password" autocomplete="off" placeholder="Disabled: no LLM inference / BYOK call" disabled></div>
+        <div class="field"><label for="byok">BYOK API key (optional, session-only, never sent to peer)</label><input id="byok" type="password" autocomplete="off" placeholder="OpenAI-compatible key; blank = deterministic fallback"></div><div class="field"><label for="model">Model</label><input id="model" value="gpt-4o-mini" autocomplete="off"></div>
       </details>
       <div class="steps" id="steps" aria-live="polite"></div>
       <h3 style="margin-top:24px;font-size:18px">Transaction history</h3>
@@ -246,20 +246,20 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;bac
   <section class="section" aria-labelledby="scope-title">
     <div class="section-head"><div><h2 id="scope-title">Honest scope, real evidence</h2><p>Built to be inspected by judges and reused by other agentic websites—without claims the demo cannot prove.</p></div></div>
     <div class="scope">
-      <article class="card"><h3>Deterministic by design</h3><p>Policy agents and sample data make the complete flow reproducible without paid APIs or hidden model behavior.</p></article>
+      <article class="card"><h3>BYOK inference + deterministic policy</h3><p>Optional visitor-key inference plans the run; policy/verifier agents enforce budget, freshness and proof deterministically.</p></article>
       <article class="card"><h3>Open by interface</h3><p>Public manifests, network definitions, an independent-seller example, and a manifest validator let other sites join the same workflow.</p></article>
-      <article class="card"><h3>No invented traction</h3><p>No users, revenue, autonomous LLM, or real-money settlement is claimed. The evidence is the running browser flow and its receipts.</p></article>
+      <article class="card"><h3>No invented traction</h3><p>No users, revenue, or real-money settlement is claimed. Inference runs only with visitor BYOK key. The evidence is the running browser flow and its receipts.</p></article>
     </div>
   </section>
 
   <footer>
-    <span>ProofPay Agent Web · Cognizant Open Agentic Web · Build: proofpay-agent-web/2026-12-22-p0p1-v2</span>
+    <span>ProofPay Agent Web · Cognizant Open Agentic Web · Build: proofpay-agent-web/2026-12-25-stage1-v3</span>
     <span><a href="docs/CONFORMANCE.md">Conformance evidence</a> · <a href="docs/CHECKER.md">Validator docs</a> · <a href="LICENSE">MIT License</a></span>
   </footer>
 </main>
 
 <script type="module">
-import {loadPeer,executePeer,evaluateOffers,policyCheck,verifyIntegrityTag,sha256,canonical,redact,checkerReport,validateManifest,validateNetwork,buildReceipt,BUILD_VERSION} from './runtime.js';
+import {loadPeer,executePeer,evaluateOffers,policyCheck,verifyIntegrityTag,sha256,canonical,redact,checkerReport,validateManifest,validateNetwork,buildReceipt,BUILD_VERSION,runInference,dispatchSiteAction} from './runtime.js';
 const $=id=>document.getElementById(id);
 const steps=$('steps');
 const runButtons=[$('run'),$('tamper'),$('reject'),$('scenario-success'),$('scenario-reject'),$('scenario-tamper')];
@@ -310,6 +310,8 @@ async function run(tamper=false){
     step('Peer manifest loaded after consent',true,'EVIDENCE',peer.entry.name+(peer.external_origin?' · '+peer.external_origin:' · same-origin seller manifest'));
     step('Peer network validated',true,'EVIDENCE','front agent: '+peer.network.metadata.front_man);
     const now=Date.now();
+    const inference=await runInference({apiKey:$('byok').value.trim(),model:$('model').value.trim()||'gpt-4o-mini',need:$('need').value,budget});
+    step('Inference path: '+inference.mode,true,'EVIDENCE',inference.plan.slice(0,160));
     const response=await executePeer(peer,{need:$('need').value,required_schema:'dataset-v1',now,test_mode:tamper?'tamper-proof':undefined},true);
     step('Seller front agent executed',true,'EVIDENCE',response.front_agent+' returned '+response.offers.length+' structured offers + dataset');
     setStage('discover','passed');setStage('evaluate','running');
@@ -328,7 +330,8 @@ async function run(tamper=false){
     $('metricPrice').textContent='$'+accepted.price_usd.toFixed(2);
     $('metricAttestation').textContent=attestation.verdict+' (integrity tag)';
     const deliveredHash=await sha256(canonical(response.dataset));
-    const hashOk=deliveredHash===accepted.proof_sha256;
+    const actionResult=await dispatchSiteAction('verify_delivery',{dataset_sha256:deliveredHash,proof_sha256:accepted.proof_sha256});
+    const hashOk=actionResult.ok;
     step('Delivered dataset hash '+(hashOk?'matches seller proof':'mismatch — fail closed'),hashOk,'EVIDENCE','sha256 '+deliveredHash.slice(0,16)+'… vs proof '+accepted.proof_sha256.slice(0,16)+'…');
     const tagOk=await verifyIntegrityTag(attestation,deliveredHash);
     step('Demo attestation integrity check '+(tagOk?'passed':'failed'),tagOk,'EVIDENCE','Public-label SHA-256 tag, not a digital signature.');

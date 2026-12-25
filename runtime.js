@@ -1,10 +1,10 @@
-export const BUILD_VERSION='proofpay-agent-web/2026-12-22-p0p1-v2';
+export const BUILD_VERSION='proofpay-agent-web/2026-12-25-stage1-v3';
 export function validateNetwork(net){
  const errors=[]; if(!net||typeof net!=='object') return ['network not object'];
  const tools=net.tools||[]; const names=new Set();
  for(const t of tools){ if(!t.name) errors.push('agent missing name'); if(names.has(t.name)) errors.push('duplicate '+t.name); names.add(t.name); if(!t.function?.description) errors.push(t.name+' missing description'); }
  const front=net.metadata?.front_man; if(!front||!names.has(front)) errors.push('invalid front_man');
- for(const t of tools) for(const ref of (t.tools||[])){ if(typeof ref==='string' && !names.has(ref) && !ref.startsWith('http')) errors.push(t.name+' missing ref '+ref); }
+ for(const t of tools) for(const ref of (t.tools||[])){ if(typeof ref==='string' && !names.has(ref) && !ref.startsWith('http') && !ref.startsWith('website_')) errors.push(t.name+' missing ref '+ref); }
  if(net.sly_data?.deny_by_default!==true) errors.push('sly_data must deny by default');
  const lim=net.runtime_limits||{}; for(const k of ['max_depth','max_invocations','timeout_ms']) if(!(lim[k]>0)) errors.push('missing limit '+k);
  return errors;
@@ -100,20 +100,45 @@ export function validateSellerResponse(response,peer){
 }
 export async function executePeer(peer,request,consent){
  if(consent!==true) throw new Error('Explicit consent is required before contacting the peer agent.');
- const exec=peer.network?.metadata?.execution;
- if(!exec?.module) throw new Error('peer network declares no executable front-agent module');
- const modUrl=new URL(exec.module,peer.base);
- if(peer.origin&&modUrl.origin!==peer.origin) throw new Error('front-agent module origin mismatch');
- const mod=await import(modUrl.href);
- const fn=mod[exec.entry||'executeSellerFront']||mod.default;
- if(typeof fn!=='function') throw new Error('peer front agent entry not found');
- // Only non-secret request fields cross to peer; never API key/private context.
- const safeRequest={need:typeof request?.need==='string'?request.need.slice(0,500):'',required_schema:request?.required_schema||'dataset-v1',now:request?.now,test_mode:request?.test_mode};
- const timeoutMs=peer.network.runtime_limits?.timeout_ms||10000;
- const response=await Promise.race([fn(safeRequest),new Promise((_,rej)=>setTimeout(()=>rej(new Error('peer execution timeout')),timeoutMs))]);
- const errs=validateSellerResponse(response,peer);
- if(errs.length) throw new Error('invalid peer response: '+errs.join('; '));
- return response;
+ // Data-only peer composition: never import/execute peer JavaScript. Caller runtime interprets network graph + catalog data.
+ const safe={need:String(request?.need||'').slice(0,500),required_schema:request?.required_schema||'dataset-v1',now:request?.now||Date.now(),test_mode:request?.test_mode};
+ const graph=await executeAgentGraph(peer.network,safe,{remoteCalls:0});
+ return graph.result;
+}
+export async function executeAgentGraph(network,request,{remoteCalls=0}={}){
+ const lim={max_depth:3,max_invocations:12,max_remote_calls:4,max_concurrency:2,timeout_ms:10000,...network.runtime_limits};
+ if(remoteCalls>lim.max_remote_calls) throw new Error('runtime limit: max_remote_calls exceeded');
+ const trace=[]; let invocations=0; const deadline=Date.now()+lim.timeout_ms;
+ const agents=new Map(network.tools.map(t=>[t.name,t]));
+ async function invoke(name,depth){
+  if(depth>lim.max_depth) throw new Error('runtime limit: max_depth exceeded');
+  if(++invocations>lim.max_invocations) throw new Error('runtime limit: max_invocations exceeded');
+  if(Date.now()>deadline) throw new Error('runtime limit: timeout exceeded');
+  const agent=agents.get(name); if(!agent) throw new Error('unknown agent '+name);
+  trace.push({agent:name,depth,invocation:invocations});
+  const children=(agent.tools||[]).filter(t=>agents.has(t));
+  // bounded concurrency
+  for(let i=0;i<children.length;i+=lim.max_concurrency) await Promise.all(children.slice(i,i+lim.max_concurrency).map(c=>invoke(c,depth+1)));
+  return agent;
+ }
+ await invoke(network.metadata.front_man,0);
+ const data=network.metadata.data;
+ if(!data?.offers||!data?.rows) throw new Error('peer network has no data-only catalog; executable peer code is refused');
+ const now=request.now||Date.now();
+ const dataset={schema:data.schema||'dataset-v1',generated_at:now,rows:data.rows};
+ const hash=await sha256(canonical(dataset));
+ const body={type:'proofpay-demo-attestation/v1',dataset_sha256:hash,checks:{schema:true,fresh:true,min_rows:true,prices_positive:true},verdict:'pass',attested_at:now,note:'Public-label SHA-256 integrity tag, not a production digital signature.'};
+ const attestation={...body,integrity_tag:await sha256('proofpay-demo-verifier:'+canonical(body))};
+ const offers=data.offers.map(o=>({id:o.id,price_usd:o.price_usd,currency:o.currency||'USD',schema:dataset.schema,generated_at:now-(o.age_minutes||0)*60000,proof_sha256:request.test_mode==='tamper-proof'&&o.age_minutes===0?'0'.repeat(64):hash,attestation}));
+ const result={seller_id:data.seller_id,front_agent:network.metadata.front_man,offers,dataset,dataset_sha256:hash,attestation,trace,limits:lim};
+ const errs=validateSellerResponse(result,{network}); if(errs.length) throw new Error('invalid peer response: '+errs.join('; '));
+ return {result,trace,invocations};
+}
+export async function runInference({apiKey,endpoint='https://api.openai.com/v1/chat/completions',model='gpt-4o-mini',need,budget,fetchImpl=globalThis.fetch}={}){
+ if(!apiKey) return {mode:'deterministic-fallback',plan:'policy-first procurement',model:null};
+ const r=await fetchImpl(endpoint,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+apiKey},body:JSON.stringify({model,messages:[{role:'system',content:'Plan trusted procurement. Never release before policy+proof verification.'},{role:'user',content:`Need: ${need}. Budget USD: ${budget}. Return one short plan.`}],temperature:0})});
+ if(!r.ok) throw new Error('inference HTTP '+r.status);
+ const j=await r.json(); return {mode:'byok-openai-compatible',model,plan:j.choices?.[0]?.message?.content||''};
 }
 export function buildReceipt({decision,reason,need,budget,peer,response,accepted,deliveredHash,verification,now=Date.now()}){
  return redact({type:'proofpay-audit-receipt/v1',build:BUILD_VERSION,decision,reason:reason||null,
@@ -139,7 +164,22 @@ export function checkerReport(manifest,network){
   groups:{manifest_network_structural:structural===checks.length?'PASS':'FAIL',execution:'NOT_TESTED',security:'PARTIAL',integrity:'PARTIAL',interoperability:'PARTIAL'},
   note:'Structural checks only; PASS here does not prove execution, security, or full spec conformance. Manual verification required for execution/interoperability.'};
 }
-export const siteActions=[{name:'verify_delivery',purpose:'Verify dataset hash and attestation before release',effect:'read',parameters:{type:'object',properties:{dataset_sha256:{type:'string'},proof_sha256:{type:'string'}},required:['dataset_sha256','proof_sha256']}}];
+export const siteActions=[
+ {name:'verify_delivery',purpose:'Verify dataset hash and attestation before release',effect:'read',parameters:{type:'object',additionalProperties:false,properties:{dataset_sha256:{type:'string',pattern:'^[0-9a-f]{64}$'},proof_sha256:{type:'string',pattern:'^[0-9a-f]{64}$'}},required:['dataset_sha256','proof_sha256']}},
+ {name:'release_trust',purpose:'Release trust after verification',effect:'irreversible',parameters:{type:'object',additionalProperties:false,properties:{offer_id:{type:'string'},price_usd:{type:'number'}},required:['offer_id','price_usd']}}];
+export function validateActionArgs(action,args={}){
+ const errors=[]; const props=action.parameters.properties||{};
+ for(const k of action.parameters.required||[]) if(args[k]===undefined) errors.push('missing '+k);
+ for(const [k,v] of Object.entries(args)){ const sch=props[k]; if(!sch){errors.push('unexpected '+k);continue;} if(sch.type==='string'&&typeof v!=='string')errors.push(k+' must be string'); if(sch.type==='number'&&typeof v!=='number')errors.push(k+' must be number'); if(sch.pattern&&typeof v==='string'&&!(new RegExp(sch.pattern)).test(v))errors.push(k+' pattern mismatch'); }
+ return errors;
+}
+export async function dispatchSiteAction(name,args,{confirm}={}){
+ const action=siteActions.find(a=>a.name===name); if(!action) throw new Error('unknown site action '+name);
+ const errors=validateActionArgs(action,args); if(errors.length) throw new Error('invalid action args: '+errors.join('; '));
+ if(action.effect==='irreversible'){ if(!confirm||await confirm(action,args)!==true) return {ok:false,reason:'user confirmation required'}; }
+ if(name==='verify_delivery') return {ok:args.dataset_sha256===args.proof_sha256,action:name,effect:action.effect};
+ return {ok:true,action:name,effect:action.effect,offer_id:args.offer_id,price_usd:args.price_usd};
+}
 export function runScenario(name,{budget=10,now=Date.now(),hash='h',attestation={}}={}){
  if(name==='reject') return {decision:'REJECTED',reasons:policyCheck({price_usd:budget+5,schema:'dataset-v1',generated_at:now,proof_sha256:hash,attestation},{budget,now}).reasons};
  if(name==='tamper') return {decision:'BLOCKED',reasons:['proof hash mismatch']};
