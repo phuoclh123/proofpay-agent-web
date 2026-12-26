@@ -1,18 +1,51 @@
 {
   "metadata": {
     "name": "independent-seller",
-    "description": "Independent seller",
+    "description": "Same-team independent-deployment seller example (data-only catalog; peer JS is never executed by buyer)",
     "front_man": "seller_front",
-    "execution": {
-      "type": "browser-module",
-      "module": "seller-agent.js",
-      "entry": "executeSellerFront"
+    "data": {
+      "seller_id": "independent-seller",
+      "schema": "dataset-v1",
+      "rows": [
+        {
+          "symbol": "SOL",
+          "price_usd": 210,
+          "volume_24h": 1000000,
+          "source": "sample"
+        },
+        {
+          "symbol": "LINK",
+          "price_usd": 22,
+          "volume_24h": 500000,
+          "source": "sample"
+        }
+      ],
+      "offers": [
+        {
+          "id": "independent-stale",
+          "price_usd": 3,
+          "currency": "USD",
+          "age_minutes": 120
+        },
+        {
+          "id": "independent-premium",
+          "price_usd": 12,
+          "currency": "USD",
+          "age_minutes": 0
+        },
+        {
+          "id": "independent-seller",
+          "price_usd": 7,
+          "currency": "USD",
+          "age_minutes": 0
+        }
+      ]
     }
   },
   "runtime_limits": {
     "max_depth": 2,
     "max_invocations": 6,
-    "max_remote_calls": 0,
+    "max_remote_calls": 4,
     "timeout_ms": 10000
   },
   "sly_data": {
