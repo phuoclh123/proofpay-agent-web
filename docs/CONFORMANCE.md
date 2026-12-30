@@ -69,9 +69,11 @@ per-seller idempotency, consent gating, and guarded remote fetch.
 ## Not verified yet
 
 - A real (non-scripted) model request through the chat: NOT VERIFIED.
-- Production cross-origin fetch of Northwind's signed file: NOT VERIFIED
-  until `offers.signed.json` is published at the configured jsDelivr URL.
-  Consent card, guarded fetch, and cross-origin verification against the
-  pinned key are implemented and tested against a local second origin.
-- The checker result above is from a local serve of this branch; the live
-  URL still serves the submitted V5.3 build until this branch is merged.
+- Production publication of Northwind's signed file at the configured
+  jsDelivr URL: VERIFIED 2026-12-30 (HTTP 200; seller_id, key_id, offers
+  and signature match the pinned copy; $7 offer verifies against the
+  pinned key). Consent card and guarded fetch are implemented and tested
+  against a local second origin.
+- The checker result above is from a local serve; v6 was merged to main
+  and the live URL serves build proofpay-agent-web/v6-qa-remediation
+  (verified 2026-12-30).

@@ -146,9 +146,10 @@ Conformance: see [docs/CONFORMANCE.md](docs/CONFORMANCE.md). Architecture:
 - The data is sample data, and both sellers (ProofPay and Northwind) are run
   by the same team. Northwind's signed offers are configured at the jsDelivr CDN origin
   (`allowed_peers: ["https://cdn.jsdelivr.net"]`) and are fetched only
-  after explicit visitor consent; until the signed file is published at
-  that remote URL, production cross-origin fetch is `NOT VERIFIED` and the
-  page surfaces the remote error and labels any same-origin fallback.
+  after explicit visitor consent. The signed file is published at that
+  remote URL (verified 2026-12-30: HTTP 200, seller/key/offers/signature
+  match the pinned copy); if a remote fetch ever fails, the page surfaces
+  the error and labels any same-origin fallback.
 - A real model request through the chat is `NOT VERIFIED` yet (the official
   checker was run scripted-only; see docs/CONFORMANCE.md).
 - No users, revenue, or third-party adoption is claimed.

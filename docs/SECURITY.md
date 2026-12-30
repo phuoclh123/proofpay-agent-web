@@ -72,8 +72,9 @@ visitor clicks the peer consent card; the fetch is HTTPS-only, rejects
 credentialed URLs and cross-origin redirects, checks content type, caps
 the response at 256 KB, times out after 8 s, sends no key or private
 context, and never imports or executes seller JavaScript. Production
-publication of the signed file at that remote URL is NOT VERIFIED yet;
-the page labels any same-origin fallback instead of claiming cross-origin.
+publication of the signed file at that remote URL was verified
+2026-12-30 (HTTP 200, content matches the pinned copy); the page still
+labels any same-origin fallback if a remote fetch fails.
 
 ## Known gaps
 

@@ -18,8 +18,7 @@ Checker (scripted-only, local): PASS Stage 1 files + page. 21/21 unit tests.
 
 Honest limits: signature proves issuer/integrity, not data truth; RELEASE
 is a demo decision, settlement NOT_IMPLEMENTED; sample data, both sellers
-same team; real-model BYOK end-to-end NOT VERIFIED; production Northwind
-remote publication NOT VERIFIED. No users/revenue claimed.
+same team; real-model BYOK end-to-end NOT VERIFIED; production Northwind remote publication verified 2026-12-30. No users/revenue claimed.
 
 Reuse disclosure: ProofPay concept/logo predate the hackathon; browser
 runtime is the official Cognizant agentify-website runtime, unchanged,

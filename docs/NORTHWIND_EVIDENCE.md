@@ -17,8 +17,13 @@
 - Tested: `tests/qa-remediation.test.mjs` serves the signed file from a
   second local origin (different port), fetches it through the guarded
   path, and verifies the $7 offer against the pinned key. PASS.
-- NOT VERIFIED: production publication of `offers.signed.json` at the
-  jsDelivr URL above (needs the independent-seller repo publish step).
-  Until then the page surfaces the remote error and labels any same-origin
-  fallback; cross-origin production flow is not claimed.
+- VERIFIED 2026-12-30: production publication of `offers.signed.json` at
+  the jsDelivr URL above returns HTTP 200; seller_id `northwind-seller`,
+  key_id `northwind-2027-01`, offers northwind-stale-3 ($3, expired),
+  northwind-premium-12 ($12), northwind-fresh-7 ($7), dataset hash and
+  Ed25519 signature all match the pinned local copy (sha256
+  12f8d472815b00a8f86e8f0a86147ccbf684a6bbc695faeafa99a3dae4bb5f62).
+  The $7 offer verifies against the pinned key (21/21 tests pass).
+  If a remote fetch fails, the page surfaces the error and labels any
+  same-origin fallback.
 - Both sellers are run by the same team; this is not third-party adoption.
