@@ -211,7 +211,7 @@ export class AssistantMount {
    * :return: Details by label, {refusal: reason}, or {} when the action has none.
    */
   static reviewDetails(action, args) {
-    if (action === "release_trust") return getReleaseDetails(args.offer_id);
+    if (action === "release_trust") return getReleaseDetails(args.offer_id, args.seller_id);
     return {};
   }
 

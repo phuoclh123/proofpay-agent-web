@@ -89,6 +89,13 @@ h1{margin:16px 0 14px;font-size:clamp(36px,4.6vw,58px);line-height:1.04;letter-s
 .confirm{margin-top:16px;border:2px solid var(--amber);background:var(--amber-bg);padding:14px}
 .confirm strong{display:block}
 .confirm p{margin:6px 0 12px;font-size:14px}
+.confirm dl{margin:10px 0 12px;border-top:1px solid var(--line)}
+.confirm dl div{display:flex;justify-content:space-between;gap:16px;padding:6px 0;border-bottom:1px dotted var(--line);font-size:14px}
+.confirm dt{color:var(--muted);font-weight:700}.confirm dd{margin:0;font-weight:750;text-align:right;overflow-wrap:anywhere}
+details.collapse{margin-top:0;border:0;background:transparent;padding:0}
+details.collapse>summary{font-size:clamp(24px,3vw,32px);letter-spacing:-.015em;min-height:44px}
+details.collapse>summary::after{content:" — show";font-size:14px;color:var(--muted);letter-spacing:0}
+details.collapse[open]>summary::after{content:" — hide"}
 .confirm .row{display:flex;gap:10px;flex-wrap:wrap}
 .meta{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:16px;border:1px solid var(--line)}
 .meta div{padding:7px 12px;border-bottom:1px solid var(--line);min-width:0}
@@ -186,7 +193,14 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
       </div>
       <div class="confirm" id="confirmPanel" hidden role="alertdialog" aria-labelledby="confirmTitle" aria-describedby="confirmText">
         <strong id="confirmTitle">Confirm release_trust &mdash; demo trust decision, not a payment</strong>
-        <p id="confirmText"></p>
+        <dl id="confirmText">
+          <div><dt>Seller</dt><dd id="confirmSeller">&mdash;</dd></div>
+          <div><dt>Offer</dt><dd id="confirmOffer">&mdash;</dd></div>
+          <div><dt>Price</dt><dd id="confirmPrice">&mdash;</dd></div>
+          <div><dt>Budget</dt><dd id="confirmBudget">&mdash;</dd></div>
+          <div><dt>Key</dt><dd class="mono" id="confirmKey">&mdash;</dd></div>
+        </dl>
+        <p>Signature PASSED. release_trust is irreversible; settlement/payment NOT_IMPLEMENTED.</p>
         <div class="row">
           <button class="btn" id="confirmRelease" type="button">Confirm release</button>
           <button class="btn danger" id="cancelRelease" type="button">Do not release</button>
@@ -254,7 +268,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   </section>
 
   <section class="block" aria-labelledby="how-title">
-    <h2 id="how-title">How verification works</h2>
+    <details class="collapse"><summary id="how-title">How verification works — six checks</summary>
     <p class="sub">Six checks, in order. Any failure fails closed: BLOCKED or REJECTED, with the reason stamped above. The model never supplies the facts &mdash; signed data is fetched by code and checked against a pinned public key.</p>
     <table class="ledger">
       <thead><tr><th>Step</th><th>Check</th><th>Why it matters</th></tr></thead>
@@ -266,17 +280,17 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
         <tr><td class="mono">5</td><td>Schema, price, and expiry are valid</td><td>Stale or malformed offers are rejected with the reason.</td></tr>
         <tr><td class="mono">6</td><td>Price is within budget</td><td>Policy is enforced by code, not by the model&rsquo;s judgement.</td></tr>
       </tbody>
-    </table>
+    </table></details>
   </section>
 
   <section class="block" aria-labelledby="scope-title">
-    <h2 id="scope-title">Honest scope</h2>
+    <details class="collapse"><summary id="scope-title">Honest scope</summary>
     <p class="sub">What this demo proves, and what it does not.</p>
     <div class="scope">
       <article><h3>Signature &ne; truth</h3><p>A valid signature proves who issued the data and that it was not changed. It does not prove the data itself is correct.</p></article>
       <article><h3>Release is a demo decision</h3><p>No payment, escrow, or settlement moves. Demo data is public, so a buyer can see it before release.</p></article>
       <article><h3>Sample data, one team</h3><p>Both demo sellers are run by the same team. No users, revenue, or third-party adoption is claimed.</p></article>
-    </div>
+    </div></details>
   </section>
 
 <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
@@ -301,7 +315,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 </main>
 
 <script type="module">
-import { listSellers, fetchOffers, verifyOffer, releaseOffer, loadSigned, verifyCopy, grantPeerConsent } from './site-actions.js?v=v6-qa-remediation';
+import { listSellers, fetchOffers, verifyOffer, releaseOffer, loadSigned, verifyCopy, grantPeerConsent } from './site-actions.js';
 const $ = id => document.getElementById(id);
 const SELLER = 'proofpay-seller', FRESH = 'proofpay-fresh-9';
 const CHECKS = [
@@ -391,7 +405,11 @@ async function runVerify(budget) {
     setMeta(SELLER, accepted.offer.id, '$' + accepted.offer.price_usd.toFixed(2), accepted.key_id, accepted.dataset_sha256);
     setVerdict('VERIFIED', 'verified', 'Delivery verified. Confirm to release.',
       `Offer ${accepted.offer.id} at $${accepted.offer.price_usd.toFixed(2)} passed all six checks.`, statesFor(accepted));
-    $('confirmText').textContent = `Seller ${SELLER} · offer ${accepted.offer.id} · $${accepted.offer.price_usd.toFixed(2)} USD · key ${accepted.key_id} · dataset sha256 ${accepted.dataset_sha256.slice(0,16)}… · signature PASSED. release_trust is irreversible; settlement/payment NOT_IMPLEMENTED.`;
+    $('confirmSeller').textContent = SELLER;
+    $('confirmOffer').textContent = accepted.offer.id;
+    $('confirmPrice').textContent = `$${accepted.offer.price_usd.toFixed(2)} USD`;
+    $('confirmBudget').textContent = `$${Number(budget).toFixed(2)} USD`;
+    $('confirmKey').textContent = accepted.key_id;
     $('confirmPanel').hidden = false;
     $('confirmPanel').scrollIntoView({ block: innerWidth < 900 ? 'center' : 'nearest', behavior: 'instant' });
     $('confirmRelease').focus({ preventScroll: true });
@@ -490,7 +508,7 @@ $('consentBtn').onclick = async () => {
     $('northwindResult').textContent = (v.ok
       ? 'VERIFIED: Northwind $7 offer signature, hash, schema, expiry and budget all pass.'
       : v.decision + ': ' + v.reason)
-      + (fetched.remote_error ? ' Source note: remote fetch failed (' + fetched.remote_error + '); same-origin fallback used, production cross-origin NOT VERIFIED.' : ' Source: external origin.');
+      + (fetched.remote_error ? ' Source note: remote fetch failed (' + fetched.remote_error + '); same-origin fallback used for this run.' : ' Source: external origin.');
   } catch (e) {
     $('northwindResult').className = 'tamper-result blocked';
     $('northwindResult').textContent = 'BLOCKED: ' + e.message;

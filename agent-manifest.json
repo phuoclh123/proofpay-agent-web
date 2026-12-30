@@ -30,7 +30,7 @@
       "https://cdn.jsdelivr.net"
     ],
     "deny_origins": [],
-    "note": "Northwind signed offers are fetched from the jsDelivr CDN origin only after explicit visitor consent; no key/private context is sent. Production remote file publication NOT VERIFIED yet."
+    "note": "Northwind signed offers are fetched from the jsDelivr CDN origin only after explicit visitor consent; no key/private context is sent. Remote file pinned to commit 33db23a and verified 2026-12-30."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",

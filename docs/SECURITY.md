@@ -45,7 +45,8 @@ the buyer's clock creating timestamps for the seller.
 
 ## The model cannot decide facts
 
-Site actions accept only IDs (`seller_id`, `offer_id`, `budget_usd`) with
+Site actions accept only IDs (`seller_id`, `offer_id`); the budget is read
+only from the page's `#budget` field (default 10), never from the model, with
 `additionalProperties: false` schemas. Hashes, prices, and verdicts are
 never accepted from the model; signed data is fetched by code and checked
 by `verify.mjs`. `release_trust` re-verifies from the signed file at

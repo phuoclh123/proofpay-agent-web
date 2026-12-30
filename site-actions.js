@@ -4,10 +4,10 @@
 // file against the pinned trusted-sellers.json. RELEASE is a demo trust
 // decision, settlement NOT_IMPLEMENTED. Northwind has a configured remote
 // origin (jsDelivr CDN, different origin from this site); contacting it
-// requires explicit visitor consent first (see requestPeerConsent). Until
-// the signed file is published at that remote URL, production cross-origin
-// fetch is NOT VERIFIED and the same-origin copy is used only after the
-// consent card says so — never silently claimed as cross-origin.
+// requires explicit visitor consent first (see requestPeerConsent). The
+// signed file is published at the pinned remote URL (verified 2026-12-30);
+// if a remote fetch fails, the same-origin copy is used only with the
+// failure surfaced — never silently claimed as cross-origin.
 import { verifySignedOffer, canonical, sha256Hex } from "./verify.mjs";
 
 const base = new URL("./", import.meta.url);
@@ -15,6 +15,14 @@ let trustedCache = null;
 const signedCache = new Map();
 const verified = new Map();
 const released = new Map();
+// The visitor's budget lives only in the page's #budget field (default 10).
+// The model can never supply or raise it: budget_usd is not in any action
+// schema, and guardArgs refuses it as an unexpected argument.
+export function pageBudget() {
+  const el = typeof document !== "undefined" ? document.querySelector("#budget") : null;
+  const n = el ? Number(el.value) : NaN;
+  return Number.isFinite(n) && n >= 0 ? n : 10;
+}
 
 async function loadJson(url) {
   if (url.protocol === "file:") { // Node tests
@@ -107,7 +115,7 @@ export async function fetchOffers(sellerId) {
   if (!signed) return { ok: false, decision: "BLOCKED", reason: `Unknown seller "${sellerId}".` };
   return { ok: true, seller_id: sellerId, key_id: signed.payload.key_id, issued_at: signed.payload.issued_at,
     dataset_sha256: signed.payload.dataset_sha256, offers: signed.payload.offers,
-    ...(signed.__remote_error ? { remote_error: signed.__remote_error, source: "same-origin fallback (remote NOT VERIFIED)" } : {}) };
+    ...(signed.__remote_error ? { remote_error: signed.__remote_error, source: "same-origin fallback (remote fetch failed)" } : {}) };
 }
 async function resolveSeller(sellerId, offerId) {
   if (sellerId) return sellerId;
@@ -146,11 +154,17 @@ export async function releaseOffer(sellerId, offerId, budgetUsd = 10) {
   return { ok: true, decision: "RELEASED", receipt };
 }
 export function getReleaseDetails(offerId, sellerId) {
-  const v = sellerId ? verified.get(sellerId + "\u0000" + offerId)
-    : [...verified.entries()].find(([k]) => k.endsWith("\u0000" + offerId))?.[1];
-  if (!v) return { Offer: offerId, Warning: "Not verified yet in this page. Confirming re-verifies the signed offer first; anything unverified, expired or tampered is blocked." };
+  const budget = "$" + pageBudget().toFixed(2) + " USD";
+  const find = (map) => sellerId ? map.get(sellerId + "\u0000" + offerId)
+    : [...map.entries()].find(([k]) => k.endsWith("\u0000" + offerId))?.[1];
+  const done = find(released);
+  if (done) return { refusal: `Offer "${offerId}" was already released for ${done.seller_id}; releasing again would do nothing.`,
+    Price: "$" + done.price_usd + " " + done.currency, Budget: budget };
+  const v = find(verified);
+  if (!v) return { refusal: `Offer "${offerId}" has not passed verification in this page yet. Run verify_delivery first; unverified, expired or tampered offers cannot be released.`,
+    Budget: budget };
   return { Seller: v.seller_id, Offer: offerId, Price: "$" + v.offer.price_usd + " " + v.offer.currency,
-    Key: v.key_id, "Dataset sha256": v.dataset_sha256.slice(0, 16) + "…",
+    Budget: budget, Key: v.key_id, "Dataset sha256": v.dataset_sha256.slice(0, 16) + "…",
     Note: "Demo trust decision, not a payment settlement." };
 }
 // Guided-demo helper: verify a possibly-edited copy. A tampered copy can
@@ -186,11 +200,11 @@ export const registerActions = (actions) => {
   actions.register({ name: "verify_delivery", effect: "read",
     description: "Verify one signed offer: pinned key, Ed25519 signature, dataset hash, expiry, budget. Must succeed before release_trust.",
     inputSchema: { type: "object", additionalProperties: false, required: ["offer_id"],
-      properties: { seller_id: sellerArg, offer_id: { type: "string" }, budget_usd: { type: "number", minimum: 0 } } },
-    execute: async (args = {}) => guardArgs(args, ["seller_id","offer_id","budget_usd"]) || verifyOffer(args.seller_id, args.offer_id, args.budget_usd ?? 10) });
+      properties: { seller_id: sellerArg, offer_id: { type: "string" } } },
+    execute: async (args = {}) => guardArgs(args, ["seller_id","offer_id"]) || verifyOffer(args.seller_id, args.offer_id, pageBudget()) });
   actions.register({ name: "release_trust", effect: "irreversible",
     description: "Release demo trust for a verified signed offer only. The site re-verifies from the signed file; unverified offers are refused. Not a payment settlement.",
     inputSchema: { type: "object", additionalProperties: false, required: ["offer_id"],
-      properties: { seller_id: sellerArg, offer_id: { type: "string" }, budget_usd: { type: "number", minimum: 0 } } },
-    execute: async (args = {}) => guardArgs(args, ["seller_id","offer_id","budget_usd"]) || releaseOffer(args.seller_id, args.offer_id, args.budget_usd ?? 10) });
+      properties: { seller_id: sellerArg, offer_id: { type: "string" } } },
+    execute: async (args = {}) => guardArgs(args, ["seller_id","offer_id"]) || releaseOffer(args.seller_id, args.offer_id, pageBudget()) });
 };

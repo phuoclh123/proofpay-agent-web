@@ -28,9 +28,11 @@ Press `Restore original` and verify again: the checks pass.
 
 In the chat, send: "Find a market dataset under $10 and verify it before
 release." The agent lists sellers, fetches offers, explains the expired $3
-offer, and verifies the fresh offer. If a cross-origin seller is live by
-recording day, show the consent card before the partner is contacted;
-otherwise do not claim it.
+offer, and verifies the fresh offer. Then show the Northwind consent card:
+after consent the page fetches Northwind's signed file from a different
+origin (jsDelivr) and verifies it against the pinned key. Say exactly
+that — a signed-file fetch from another origin, not yet an agent-to-agent
+call to a partner agent network; do not claim agent-to-agent.
 
 > "The agent finds offers, rejects the expired three-dollar one, and
 > verifies the signature, the dataset hash, expiry, and budget — facts come
@@ -38,7 +40,8 @@ otherwise do not claim it.
 
 ### 1:10–1:30 — Confirm and release
 
-The confirmation dialog shows seller, offer, price, key, and hash. Confirm.
+The confirmation dialog shows Seller / Offer / Price / Budget / Key, one
+per line. Confirm.
 Verdict stamp: `RELEASED`, with the receipt.
 
 > "Release needs my confirmation, and the site re-verifies at that moment.

@@ -13,7 +13,10 @@ release re-verifies from the signed file.
 Implemented and tested: official Cognizant runtime + chat, two-agent
 network (assistant + release_guardian), real Ed25519 signed offers, strict
 expiry/schema validation, per-seller idempotent release with receipt hash,
-peer consent card + guarded cross-origin fetch code, editable tamper test.
+peer consent card + guarded cross-origin fetch of Northwind's signed file
+from a different origin (jsDelivr, pinned commit 33db23a) — this is a
+signed-file fetch after consent, not yet an agent-to-agent call to a
+partner agent network — editable tamper test.
 Checker (scripted-only, local): PASS Stage 1 files + page. 21/21 unit tests.
 
 Honest limits: signature proves issuer/integrity, not data truth; RELEASE

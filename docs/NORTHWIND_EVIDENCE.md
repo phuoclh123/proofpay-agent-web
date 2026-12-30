@@ -2,7 +2,7 @@
 
 - Configured remote origin: `https://cdn.jsdelivr.net` (different origin
   from this site), file
-  `https://cdn.jsdelivr.net/gh/phuoclh123/proofpay-independent-seller@main/offers.signed.json`.
+  `https://cdn.jsdelivr.net/gh/phuoclh123/proofpay-independent-seller@33db23a/offers.signed.json`.
 - `allowed_peers` in `agent-manifest.json`: `["https://cdn.jsdelivr.net"]`.
 - Consent: the page shows a peer consent card and contacts the origin only
   after the visitor clicks consent; declining contacts nothing.

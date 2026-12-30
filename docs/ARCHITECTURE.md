@@ -14,7 +14,7 @@ browser from published files.
 | Site actions | `site-actions.js` | `list_sellers`, `fetch_offers`, `verify_delivery` (read) and `release_trust` (irreversible). Actions accept only IDs. |
 | Verification core | `verify.mjs` | Pure module shared by the page and the tests. Ed25519 signature, dataset hash, schema, expiry, budget. |
 | Trust list | `trusted-sellers.json` | Pinned public key, key_id, and base URL per seller. Never read from a seller response. |
-| Signed offers | `sellers/<seller_id>/offers.signed.json`; Northwind also configured at `https://cdn.jsdelivr.net/gh/phuoclh123/proofpay-independent-seller@main/offers.signed.json` (publication verified 2026-12-30) | Payload (dataset, offers, `valid_until`) plus a base64url Ed25519 signature over the canonical payload. |
+| Signed offers | `sellers/<seller_id>/offers.signed.json`; Northwind also configured at `https://cdn.jsdelivr.net/gh/phuoclh123/proofpay-independent-seller@33db23a/offers.signed.json` (publication verified 2026-12-30) | Payload (dataset, offers, `valid_until`) plus a base64url Ed25519 signature over the canonical payload. |
 | Signing tool | `tools/sign-offers.mjs` | Generates keys outside the repo and signs offers. Shared for other sellers to reuse. |
 | Interface | `index.html`, `assistant.css`, `site.js` | Verification-ledger design: guided demo, editable tamper test, verdict stamp, chat. `checker.html` is a secondary manifest checker page, not a conformance verdict. |
 
