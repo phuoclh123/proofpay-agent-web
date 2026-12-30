@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "proofpay"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

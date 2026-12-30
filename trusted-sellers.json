@@ -1,0 +1,33 @@
+[
+  {
+    "seller_id": "proofpay-seller",
+    "base_url": "./sellers/proofpay-seller/",
+    "key_id": "proofpay-2027-01",
+    "public_key_jwk": {
+      "key_ops": [
+        "verify"
+      ],
+      "ext": true,
+      "alg": "Ed25519",
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "glHGaDJnOextWsO3n3hXu-DGnZ1ga6lWoLkF2Q2pOVQ"
+    }
+  },
+  {
+    "seller_id": "northwind-seller",
+    "base_url": "./sellers/northwind-seller/",
+    "key_id": "northwind-2027-01",
+    "public_key_jwk": {
+      "key_ops": [
+        "verify"
+      ],
+      "ext": true,
+      "alg": "Ed25519",
+      "kty": "OKP",
+      "crv": "Ed25519",
+      "x": "cYZJccrjXqlle_KjwXTbVhXr1IKq55UUK0Sb6c16v1g"
+    },
+    "remote_base_url": "https://cdn.jsdelivr.net/gh/phuoclh123/proofpay-independent-seller@main/"
+  }
+]

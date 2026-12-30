@@ -1,28 +1,77 @@
-# Conformance evidence — MVP Profile 0.3
+# Conformance
 
-Spec: https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md
+ProofPay Agent Web targets the Open Agentic Web MVP specification and is
+checked with the official tool from
+https://github.com/cognizant-ai-labs/agentic-web (`conformance/check_site.mjs`).
 
-| Requirement | Evidence | Status |
-|---|---|---|
-| Public HTTPS site | https://phuoclh123.github.io/proofpay-agent-web/ | PASS |
-| Root agent-manifest.json | `/agent-manifest.json` name/front_man/hocon, llm, peer_policy | PASS |
-| Resolved data-only network JSON | `agents/proofpay-buyer.network.json`, `seller/proofpay-seller.network.json` | PASS |
-| links.json peer map | `/links.json`, `agents/links.json` | PASS |
-| Browser runtime validate/reject duplicate/missing/front | `runtime.js`, `tests/test_runtime.mjs` | PASS |
-| Consent before peer contact | `loadPeer/executePeer` require consent===true; test C fetch-count=0, scenario never auto-ticks | PASS |
-| Peer origin security | `validatePeerUrl`: https-only (localhost http), no credentials/schemes, external only explicit user URL, redirect/module origin checked; test D | PASS (self + explicit external); PARTIAL interoperability: no third-party seller yet |
-| Private context deny-by-default | manifests/networks `sly_data`, receipt `private_context_sent: []` | PASS |
-| Bounded execution | runtime_limits depth/invocations/timeout in networks | PASS |
-| Fail closed invalid/tamper/denied | scenarios reject/tamper, tests | PASS |
-| BYOK inference | LLM_BYOK configurable router, session-only | PARTIAL; DETERMINISTIC_FALLBACK without key, LLM_DEFAULT NOT_IMPLEMENTED |
-| MCP/site action grounded capability | registered local site action `verify_delivery` schema/effect in UI/runtime | PARTIAL: no third-party MCP server |
-| Cross-origin peer | external peer only if user types URL + ticks consent (`explicit-user-approved-external-peer`), CORS required; data-only seller graph executed by caller runtime via `executePeer` (peer JS never imported) | PARTIAL: same-team example, no third-party claim |
-| Seller front-agent execution | data-only seller catalog interpreted by buyer runtime handlers, returns structured offers/dataset; prices independent of budget; budget tests 1/5/9/10 + invalid price/currency, seller-price-change flips decision; test A/B (119 assertions, see V5_3_QA_REPORT.md) | PASS |
-| Observable execution | workflow stages follow real events, steps, receipt, validator report, history | PASS |
-| Video <2m entrant narrates | 70s video, Le Vietnamese narration + burned-in English subtitles, concept 5 | READY locally; YouTube public upload pending |
+## How the site conforms
 
-Not claimed: autonomous LLM, real payment, users, revenue, third-party integration.
+- **Published manifest and network**: `agent-manifest.json` names the
+  `proofpay` network, its front agent `proofpay_assistant`, the generated
+  `proofpay.network.json` (built from `proofpay.hocon`, never hand-edited),
+  and `links.json` is published alongside.
+- **Official runtime**: `runtime/` is the agentify-website reference runtime
+  copied unchanged (Apache 2.0, `runtime/LICENSE.txt`). The page mounts its
+  chat with key, message, and send controls; sample queries are one click.
+- **Router**: the manifest names the Otari BYOK router
+  (`https://api.otari.ai/api/v1`). There is no publisher-funded default
+  inference; the visitor supplies their own OpenRouter/Otari key, and the
+  guided demo runs the same actions with no model at all.
+- **Grounded actions**: four site actions are declared in the manifest and
+  named by the agents — `list_sellers`, `fetch_offers`, `verify_delivery`
+  (read) and `release_trust` (irreversible, confirmation dialog before it
+  runs). No coded tools, no MCP facade claim: `agent_mcp.available` is
+  `false` because this is a static bundle.
+- **Peers and private context**: `allowed_peers` lists only
+  `https://cdn.jsdelivr.net`, Northwind's configured signed-offers origin,
+  contacted only after explicit visitor consent. No agent passes private
+  context to another (deny by default); no key is sent to a seller.
+- **Secrets**: no API key is published in the site files; seller private
+  keys stay outside the repo.
 
-Build: `proofpay-agent-web/2026-12-25-v5.3` (footer + receipt `build` field). Official checker (local copy, 2026-12-25): files meet Stage 1 criteria, 21/22 PASS (S2 https WARN on loopback only); page check NOT EXECUTED in sandbox — full Stage One PASS not claimed. See docs/STAGE_ONE_FINAL_VERDICT.md.
+## Checker results
 
-QA/QC 2026-12-26: `docs/QA_QC_2026-12-26.md` (119 assertions re-run, version sync, screenshots, video). Historical 2026-12-23 evidence in `docs/QA-EVIDENCE-2026-12-23.md`.
+Run against the published site:
+
+```sh
+git clone https://github.com/cognizant-ai-labs/agentic-web.git
+cd agentic-web
+node conformance/check_site.mjs https://phuoclh123.github.io/proofpay-agent-web/
+```
+
+Latest run recorded for this v6 branch (2026-12-30 QA remediation,
+official checker, site served locally with CORS, `--local-site
+--scripted-only`, headless Chrome; full output in
+`qa/checker-v6-qa-remediation.txt`):
+
+- Files: S1, M1–M5, L1, N1–N12, F1, R1 **PASS**. S2 is WARN only because
+  the local test address is http; the published site must use https.
+- Page: P1 `page.runs` **PASS** (9 model requests, scripted model),
+  P3 `page.grounded` **PASS**, P4 `page.asks` **PASS** (confirmation dialog
+  before the irreversible action; declining sent nothing),
+  P5 `page.partner` **PASS** (no partner), P6 `page.key` **PASS** (visitor
+  key went only to the model router).
+- P2 `page.model` is INFO: the real model request was skipped
+  (`--scripted-only`), so a real model accepting the page's requests is
+  **NOT VERIFIED** yet.
+- Result line: **PASS. The files and the page meet the Stage 1 criteria.**
+
+Unit tests for the verification core:
+
+```sh
+node --test tests/verify.test.mjs
+```
+
+21/21 pass (tests/verify.test.mjs + tests/qa-remediation.test.mjs),
+including signed invalid expiry failing closed, strict dataset schema,
+per-seller idempotency, consent gating, and guarded remote fetch.
+
+## Not verified yet
+
+- A real (non-scripted) model request through the chat: NOT VERIFIED.
+- Production cross-origin fetch of Northwind's signed file: NOT VERIFIED
+  until `offers.signed.json` is published at the configured jsDelivr URL.
+  Consent card, guarded fetch, and cross-origin verification against the
+  pinned key are implemented and tested against a local second origin.
+- The checker result above is from a local serve of this branch; the live
+  URL still serves the submitted V5.3 build until this branch is merged.

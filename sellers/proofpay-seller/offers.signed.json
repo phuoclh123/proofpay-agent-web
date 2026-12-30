@@ -1,0 +1,51 @@
+{
+  "payload": {
+    "type": "proofpay-signed-offers/v1",
+    "seller_id": "proofpay-seller",
+    "key_id": "proofpay-2027-01",
+    "issued_at": "2026-12-30T00:00:00Z",
+    "dataset": {
+      "schema": "dataset-v1",
+      "rows": [
+        {
+          "symbol": "BTC",
+          "price_usd": 97412.5
+        },
+        {
+          "symbol": "ETH",
+          "price_usd": 3412.8
+        },
+        {
+          "symbol": "SOL",
+          "price_usd": 214.6
+        },
+        {
+          "symbol": "SUI",
+          "price_usd": 4.62
+        }
+      ]
+    },
+    "dataset_sha256": "ccb7428bc9640ce91362d7d0be5749492eab0c0d691cab562a84506acc242828",
+    "offers": [
+      {
+        "id": "proofpay-stale-3",
+        "price_usd": 3,
+        "currency": "USD",
+        "valid_until": "2026-12-01T00:00:00Z"
+      },
+      {
+        "id": "proofpay-premium-15",
+        "price_usd": 15,
+        "currency": "USD",
+        "valid_until": "2027-03-31T00:00:00Z"
+      },
+      {
+        "id": "proofpay-fresh-9",
+        "price_usd": 9,
+        "currency": "USD",
+        "valid_until": "2027-03-31T00:00:00Z"
+      }
+    ]
+  },
+  "signature": "2vKr4F5lsaT_DUmL3HJE-druyj8JWFtccZnGj0NM_C1gDTw9C4JXQkgbxZ4C8o_PFm0XcYZMbeUCJi4w0izFDw"
+}
