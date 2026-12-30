@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProofPay — Manifest checker</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<style>
+:root{--paper:#F7F5EF;--card:#FFFDF7;--ink:#14213D;--muted:#46536B;--line:#D8D2C2;--red:#B3261E;--green:#0F7A4F;--code:#EFEADD;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{--paper:#101623;--card:#161F33;--ink:#EDF1F8;--muted:#B9C4D8;--line:#33415E;--red:#FF8A80;--green:#4CC38A;--code:#0B1120}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}
+.wrap{width:min(820px,100% - 36px);margin:auto;padding:28px 0 56px}
+a{color:var(--ink)}:focus-visible{outline:3px solid #9A6700;outline-offset:2px}
+h1{font-size:32px;margin:14px 0 8px}.sub{color:var(--muted)}
+.card{background:var(--card);border:2px solid var(--ink);padding:20px;margin-top:20px}
+label{font-weight:750;display:block;margin-bottom:8px}
+input{width:100%;min-height:48px;padding:11px 13px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font-family:var(--mono);font-size:14px}
+button{min-height:48px;margin-top:14px;padding:12px 18px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font:inherit;font-weight:750;cursor:pointer}
+@media(prefers-color-scheme:dark){button{background:var(--ink);color:#101623}}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code);border:1px solid var(--line);padding:14px;font-family:var(--mono);font-size:12.5px;max-height:420px;overflow:auto}
+.note{border-left:4px solid #9A6700;padding:10px 14px;background:var(--card);margin-top:18px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <a href="index.html">← Back to ProofPay</a>
+  <h1>Manifest checker</h1>
+  <p class="sub">A small structural look at an agent manifest, for builders wiring up their own site. It lists what is present and what is missing.</p>
+  <div class="note"><strong>Not a conformance verdict.</strong> Official Stage 1 conformance is decided by the Cognizant <span style="font-family:var(--mono)">check_site.mjs</span> tool against the whole site and page, not by this page.</div>
+  <div class="card">
+    <label for="manifestUrl">Manifest URL</label>
+    <input id="manifestUrl" value="agent-manifest.json" autocomplete="off">
+    <button id="check" type="button">Inspect manifest</button>
+    <pre id="out" aria-live="polite">Ready.</pre>
+  </div>
+  <p class="sub" style="margin-top:18px">Links: <a href="agent-manifest.json">root manifest</a> · <a href="trusted-sellers.json">pinned trusted sellers</a> · <a href="sellers/proofpay-seller/offers.signed.json">signed offers</a> · <a href="https://github.com/phuoclh123/proofpay-agent-web">GitHub</a></p>
+</main>
+<script type="module">
+const $ = id => document.getElementById(id);
+$('check').onclick = async () => {
+  const btn = $('check'); btn.disabled = true; btn.textContent = 'Inspecting…';
+  try {
+    const res = await fetch($('manifestUrl').value);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const m = await res.json();
+    const fields = {
+      brand: m.brand ?? null,
+      networks: Array.isArray(m.networks) ? m.networks.map(n => n.name) : null,
+      allowed_peers: Array.isArray(m.allowed_peers) ? m.allowed_peers : 'missing',
+      actions_module: m.actions?.module ?? null,
+      agent_tools: m.actions?.agentTools ?? null,
+      llm_router: m.llm_router?.base_url ?? null,
+      build: m.build ?? null,
+    };
+    $('out').textContent = JSON.stringify({ fields, note: 'Structural fields only. Run the official check_site.mjs for a conformance result.' }, null, 2);
+  } catch (e) {
+    $('out').textContent = 'Could not inspect manifest: ' + e.message;
+  } finally { btn.disabled = false; btn.textContent = 'Inspect manifest'; }
+};
+</script>
+</body>
+</html>

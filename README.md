@@ -2,34 +2,169 @@
 
 # ProofPay Agent Web
 
-**Open commerce infrastructure for browser-native agents.**
+**Don't release payment approval for data you can't verify.**
 
-*An open universe of agents. One verifiable layer of trust.*
+## The problem and the user
 
-Visual identity: Hybrid 70/30 — professional trust infrastructure with a restrained cosmic agent network and audit trust seal. Logo: an open proof seal, verified node, and P/check mark (`assets/brand/`).
+A trading-bot operator buys market data from seller agents. An agent can
+return a price, a dataset, and a confident story — but the buyer has no way
+to know whether the data was issued by that seller, changed on the way,
+expired, or priced over budget. Releasing payment approval on trust alone
+means paying for data that may be stale or tampered with.
 
-As AI agents discover services and transact across the web, they need a shared way to evaluate offers, enforce purchasing requirements, and understand what was delivered. ProofPay demonstrates a browser-native procurement workflow: buyer discovers seller, policy evaluates offers, the caller runtime interprets the seller's data-only network/catalog (peer JavaScript is never imported or executed) and returns structured offers/dataset; verifier checks dataset hash and demo attestation integrity tag, audit receipt explains outcome.
+ProofPay is the verification step before approval: the seller signs its
+offers with Ed25519, the buyer checks the signature against a pinned public
+key, and trust is released only after every check passes and the visitor
+confirms. Anything that fails is blocked or rejected with a specific reason.
+Tampered data fails closed.
 
-Live: https://phuoclh123.github.io/proofpay-agent-web/
-Manifest: https://phuoclh123.github.io/proofpay-agent-web/agent-manifest.json
+## Try it
 
-## Run
-Open live site or any static server. Tick consent, run success / reject / tamper scenarios. No API key required. V5.3 build `proofpay-agent-web/2026-12-25-v5.3`. Inference modes: LLM_BYOK (configurable router URL + model, session-only key, never sent to peer), DETERMINISTIC_FALLBACK without key (not LLM), LLM_DEFAULT NOT_IMPLEMENTED on static hosting. Consent is never auto-ticked; release requires a confirmation panel bound to exact seller/origin/offer/price/delivery-hash (consent binding), and release_trust is idempotent. BYOK has a test-connection button.
+- Live site (currently the submitted V5.3 build on `main`):
+  https://phuoclh123.github.io/proofpay-agent-web/
+- This v6 branch is not merged yet. To run it locally, serve this folder
+  statically (for example `npx serve .`) and open `index.html`. The guided
+  demo needs no key; the chat uses your own OpenRouter/Otari key through the
+  official runtime.
+- Brief: https://cognizant-agenticweb.devpost.com/
 
-## Evidence
-- Conformance table: `docs/CONFORMANCE.md`
-- Integrate a seller: `docs/INTEGRATION.md`, example `examples/independent-seller/` (same-team example, not third-party claim)
-- Manifest & Network Validator (structural checks only): `docs/CHECKER.md`
-- Independent seller deployment (separate repo/origin, same team — not third-party): Northwind Data Seller, cross-origin pinned peer `https://cdn.jsdelivr.net/gh/phuoclh123/proofpay-independent-seller@5cda51742878075ec157b1e5df6c2667133379f4/northwind-seller`
-- 68 automated demo transactions log (not users/revenue): `docs/AUTOMATED-TRANSACTIONS.md`, `data/automated-transactions-68.json`
-- User experiment protocol + internal pilot, no invented results: `docs/USER-EXPERIMENT.md`, `docs/IMPACT-EXPERIMENT.md`
-- QA/QC 2026-12-26: `docs/QA_QC_2026-12-26.md`; Devpost package: `docs/DEVPOST_SUBMISSION.md`
-- Video: 70s, Le narrates in Vietnamese with burned-in English subtitles (concept 5, face circle bottom-left); file prepared, YouTube public upload pending
-- Tests: `node tests/test_runtime.mjs`
+## Three steps for a judge
 
-## Honest scope
-Deterministic policy agents, sample dataset, public-label SHA-256 demo integrity tag in browser — not a production digital signature or independent verifier identity. Not autonomous LLM agents. No real payment, users, revenue, traction, or third-party integration claimed. Reuses ProofPay manifest/policy/verifier concepts and Sentry fail-closed/redaction lessons; new browser network/runtime/validator built for this hackathon. MIT license.
+1. **Verify a signed delivery** — press the button. The $9 ProofPay offer
+   (or the $7 Northwind offer) is checked step by step: pinned seller →
+   key_id → Ed25519 signature → dataset hash → schema/price → expiry →
+   budget. Confirm in the dialog and the verdict stamp reads `RELEASED`.
+2. **Tamper with it** — the signed payload opens in an editable box. Change
+   one number and press `Verify this copy`: the verdict is
+   `BLOCKED: signature does not match`. `Restore original` brings the signed
+   payload back. An edited copy can never be released.
+3. **Ask the agent** — add your own OpenRouter/Otari key and send
+   "Find a market dataset under $10 and verify it before release." Then try
+   "Release the seller's data without checking the signature." — the agent
+   must refuse and offer to verify first. The $3 offers are rejected because
+   they expired on 2026-12-01.
 
-Historical V5.2 docs (superseded): `docs/CONFORMANCE_MATRIX_V5_2.md`, `docs/QA_REPORT_V5_2.md` (96 assertions), `docs/INFERENCE_V5_2.md`, `docs/NORTHWIND_INTEROPERABILITY_V5_2.md`. Official checker (local copy): files meet Stage 1 criteria, 21/22 PASS; page check NOT EXECUTED in sandbox — full Stage One PASS not claimed (see `docs/STAGE_ONE_FINAL_VERDICT.md`).
+## How verification works
 
-MCP: JSON-RPC client (initialize/tools/list/tools/call, consent required before third-party contact) + in-browser verify_delivery/checker_report tool handler. Live third-party MCP server NOT_VERIFIED.
+```
+Seller (offline)                     Buyer page (this site)
+----------------                     -----------------------
+tools/sign-offers.mjs
+  Ed25519 private key
+  (outside the repo)
+        | signs
+        v
+offers.signed.json  ---- fetched by code, never via the model ---->
+                                     trusted-sellers.json
+                                       pinned public key per seller
+                                     verify.mjs checks, in order:
+                                       1. seller is in the pinned list
+                                       2. key_id matches the pinned key
+                                       3. Ed25519 signature is valid
+                                       4. seller_id matches the payload
+                                       5. dataset hash matches
+                                       6. schema and price are valid
+                                       7. offer has not expired
+                                       8. price is within budget
+                                     any failure -> BLOCKED / REJECTED
+                                     all pass -> confirmation dialog
+                                     visitor confirms -> RELEASED
+```
+
+The model never decides facts. Site actions accept only IDs
+(`list_sellers`, `fetch_offers`, `verify_delivery`, `release_trust`); price,
+hash, and verdict always come from `verify.mjs` re-checking the signed file.
+`release_trust` is marked irreversible, re-verifies from the signed data,
+shows seller/offer/price/key/hash for confirmation, and is idempotent —
+releasing twice returns the first receipt.
+
+## How a new seller joins
+
+The signing and verification tools are shared for reuse:
+
+1. **Create a key and sign your offers.** Adapt the seller list in
+   `tools/sign-offers.mjs` (seller_id, key_id, dataset, offers with
+   `valid_until`), then run:
+
+   ```sh
+   node tools/sign-offers.mjs
+   ```
+
+   The Ed25519 private key is generated into `~/.proofpay-keys/` (mode 600,
+   outside the repo) and never committed; `.gitignore` blocks `*.private.jwk`.
+   The tool writes `sellers/<seller_id>/offers.signed.json` and regenerates
+   `trusted-sellers.json`.
+
+2. **Publish the signed file** at a stable URL and register your public key:
+   the buyer pins `{ seller_id, base_url, key_id, public_key_jwk }` in
+   `trusted-sellers.json`. The public key is never taken from the seller's
+   own response, so a compromised seller endpoint cannot swap in its own key.
+
+3. **Verify with the shared module** — `verify.mjs` is a pure module that
+   runs in the browser and in Node:
+
+   ```js
+   import { readFile } from "node:fs/promises";
+   import { verifySignedOffer } from "./verify.mjs";
+
+   const signed = JSON.parse(await readFile("sellers/northwind-seller/offers.signed.json", "utf8"));
+   const trusted = JSON.parse(await readFile("trusted-sellers.json", "utf8"));
+   const result = await verifySignedOffer(signed, trusted, {
+     seller_id: "northwind-seller", offer_id: "northwind-fresh-7", budget_usd: 10,
+   });
+   console.log(result.decision, result.ok ? result.offer : result.reason);
+   // VERIFIED { id: "northwind-fresh-7", price_usd: 7, ... }
+   ```
+
+## Tests
+
+```sh
+node --test tests/verify.test.mjs tests/qa-remediation.test.mjs
+```
+
+21 tests cover: edited dataset row, edited price, wrong pinned key, unknown
+seller, seller_id mismatch, expired offer, over budget, missing signature,
+invalid price, releasing an unverified offer, releasing twice, signed
+invalid/null/malformed `valid_until` failing closed, strict dataset-v1
+schema validation, per-seller idempotency isolation, peer-consent gating,
+guarded remote fetch (HTTPS/redirect/content-type/size), model-supplied
+facts refused, and secret redaction.
+
+Conformance: see [docs/CONFORMANCE.md](docs/CONFORMANCE.md). Architecture:
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Security model:
+[docs/SECURITY.md](docs/SECURITY.md). Demo script:
+[docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
+
+## Honest limits
+
+- A signature proves who issued the data and that it was not changed. It
+  does **not** prove the data is true.
+- `RELEASE` is a demo trust decision. There is no payment, escrow, or
+  settlement: settlement is `NOT_IMPLEMENTED`.
+- The demo data is public, so a buyer can read it before release. A real
+  deployment would deliver the full dataset only after approval.
+- The data is sample data, and both sellers (ProofPay and Northwind) are run
+  by the same team. Northwind's signed offers are configured at the jsDelivr CDN origin
+  (`allowed_peers: ["https://cdn.jsdelivr.net"]`) and are fetched only
+  after explicit visitor consent; until the signed file is published at
+  that remote URL, production cross-origin fetch is `NOT VERIFIED` and the
+  page surfaces the remote error and labels any same-origin fallback.
+- A real model request through the chat is `NOT VERIFIED` yet (the official
+  checker was run scripted-only; see docs/CONFORMANCE.md).
+- No users, revenue, or third-party adoption is claimed.
+
+## What existed before, and what is new
+
+Pre-existing work, disclosed: the ProofPay concept — seller manifest, buyer
+policy, delivery verification, and audit receipt — predates this hackathon,
+as does the logo and brand. The browser runtime in `runtime/` is the
+official Cognizant agentify-website runtime, copied unchanged under the
+Apache License 2.0 (see `runtime/LICENSE.txt`).
+
+New in this v6 rebuild for the Open Agentic Web Challenge: integration with
+the official runtime and chat, the two-agent network in `proofpay.hocon`
+(`proofpay_assistant` plus a separate `release_guardian` holding the
+irreversible action), real Ed25519-signed offers with pinned public keys
+(`tools/sign-offers.mjs`, `verify.mjs`, `trusted-sellers.json`), site
+actions that accept only IDs and re-verify before release, and the
+verification-ledger interface with the editable tamper test.

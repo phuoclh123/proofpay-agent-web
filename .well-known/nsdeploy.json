@@ -1,13 +1,18 @@
 {
-  "version": 1,
+  "protocol": "nsdeploy-link/v1",
   "exports": [
     {
-      "network": "proofpay-buyer",
-      "manifest": "../agent-manifest.json"
-    },
-    {
-      "network": "proofpay-seller",
-      "manifest": "../seller/agent-manifest.json"
+      "network": "proofpay",
+      "front_man": "proofpay_assistant",
+      "aliases": [
+        "proofpay",
+        "proofpay_assistant"
+      ],
+      "url": "proofpay"
     }
-  ]
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
 }

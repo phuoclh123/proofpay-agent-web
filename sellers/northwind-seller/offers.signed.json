@@ -1,0 +1,51 @@
+{
+  "payload": {
+    "type": "proofpay-signed-offers/v1",
+    "seller_id": "northwind-seller",
+    "key_id": "northwind-2027-01",
+    "issued_at": "2026-12-30T00:00:00Z",
+    "dataset": {
+      "schema": "dataset-v1",
+      "rows": [
+        {
+          "symbol": "SOL",
+          "price_usd": 214.6
+        },
+        {
+          "symbol": "LINK",
+          "price_usd": 22.4
+        },
+        {
+          "symbol": "AVAX",
+          "price_usd": 38.9
+        },
+        {
+          "symbol": "NEAR",
+          "price_usd": 5.1
+        }
+      ]
+    },
+    "dataset_sha256": "6e4e840c491095889304844959f7041906824accf7ce64d529153d6d7a35f5fe",
+    "offers": [
+      {
+        "id": "northwind-stale-3",
+        "price_usd": 3,
+        "currency": "USD",
+        "valid_until": "2026-12-01T00:00:00Z"
+      },
+      {
+        "id": "northwind-premium-12",
+        "price_usd": 12,
+        "currency": "USD",
+        "valid_until": "2027-03-31T00:00:00Z"
+      },
+      {
+        "id": "northwind-fresh-7",
+        "price_usd": 7,
+        "currency": "USD",
+        "valid_until": "2027-03-31T00:00:00Z"
+      }
+    ]
+  },
+  "signature": "k-QR7ya8KhrZKig-T_RMRTLVylqVZI-pTQlygDE7BSx6gfAk4qvzoYSBiyn199M-YyIiVmNxAAwgBsKEENLcAA"
+}

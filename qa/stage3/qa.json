@@ -1,0 +1,63 @@
+{
+  "base": "http://127.0.0.1:38705/",
+  "generated_at": "2026-12-30T05:11:52.760Z",
+  "states": [
+    {
+      "name": "desktop-1366-1-initial",
+      "stamp": "NOT RUN",
+      "reason": "No delivery checked yet.",
+      "overflow": -15,
+      "confirmVisible": false
+    },
+    {
+      "name": "desktop-1366-2-confirm",
+      "stamp": "VERIFIED",
+      "reason": "Delivery verified. Confirm to release.",
+      "overflow": -15,
+      "confirmVisible": true
+    },
+    {
+      "name": "desktop-1366-3-released",
+      "stamp": "RELEASED",
+      "reason": "Verified delivery released.",
+      "overflow": -15,
+      "confirmVisible": false
+    },
+    {
+      "name": "desktop-1366-4-blocked",
+      "stamp": "BLOCKED",
+      "reason": "BLOCKED: signature does not match.",
+      "overflow": -15,
+      "confirmVisible": false
+    },
+    {
+      "name": "mobile-390-1-initial",
+      "stamp": "NOT RUN",
+      "reason": "No delivery checked yet.",
+      "overflow": 0,
+      "confirmVisible": false
+    },
+    {
+      "name": "mobile-390-2-confirm",
+      "stamp": "VERIFIED",
+      "reason": "Delivery verified. Confirm to release.",
+      "overflow": 0,
+      "confirmVisible": true
+    },
+    {
+      "name": "mobile-390-3-released",
+      "stamp": "RELEASED",
+      "reason": "Verified delivery released.",
+      "overflow": 0,
+      "confirmVisible": false
+    },
+    {
+      "name": "mobile-390-4-blocked",
+      "stamp": "BLOCKED",
+      "reason": "BLOCKED: signature does not match.",
+      "overflow": 0,
+      "confirmVisible": false
+    }
+  ],
+  "console_errors": []
+}

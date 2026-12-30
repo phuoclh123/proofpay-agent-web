@@ -1,4 +1,16 @@
-# Threat model — build proofpay-agent-web/2026-12-25-v5.3
-Assets: BYOK key, buyer private context, trust decision integrity, receipt.
-Threats/mitigations: malicious peer manifest/network (schema validation, data-only, no peer JS eval/import); prompt injection in peer data (untrusted, deterministic policy wins, plan validator); origin/redirect abuse (HTTPS-only, no URL credentials, redirect origin check, explicit external approval); oversized/malformed response (256KB cap, content-type, JSON parse fail-closed); secret leakage (redact, key only to user router, tests with markers); consent replay/term change (consent binding hash invalidates); duplicate release (idempotency key); timeout/abort (AbortController, handler timeout, no late RELEASE); receipt tampering (validator rejects price>budget, missing release action, secret-like values).
-Limits: integrity tag is SHA-256 checksum with public label, NOT a digital signature or seller identity authentication. Settlement NOT_IMPLEMENTED.
+# Threat model
+
+| Threat | Mitigation | Status |
+| --- | --- | --- |
+| Tampered dataset/price after signing | Ed25519 signature over canonical payload, pinned key | Implemented, tested |
+| Impersonated seller / swapped key | Public key pinned in `trusted-sellers.json`, never from seller response; unknown seller/key_id/seller_id BLOCKED | Implemented, tested |
+| Signed but invalid expiry (null/malformed/NaN) | Strict ISO-8601 `parseValidUntil`, fail closed | Implemented, tested |
+| Signed garbage dataset | Strict dataset-v1 validation (exact fields, types, ranges, duplicates) | Implemented, tested |
+| Stale / over-budget offer | Signed `valid_until` and price checked in code | Implemented, tested |
+| Model invents price/hash/verdict or skips checks | Actions accept only IDs; extra arguments refused; release re-verifies | Implemented, tested |
+| Cross-seller receipt reuse via same offer_id | Idempotency keyed by (seller_id, offer_id); receipt hash | Implemented, tested |
+| Malicious/compromised seller endpoint | HTTPS-only, no credentialed URL, redirect-origin check, content-type check, 256 KB cap, 8 s timeout, no seller JS executed, consent before contact, no key/private context sent | Implemented, tested locally; production remote publication NOT VERIFIED |
+| Visitor BYOK key leakage | Official runtime sends key only to chosen router; checker P6 PASS (scripted) | Partially verified; real model NOT VERIFIED |
+| Signature proves data is true | Not claimed: signature proves issuer + integrity only | Honest limit |
+| Payment/settlement safety | No payment exists; RELEASE is a demo decision, settlement NOT_IMPLEMENTED | Honest limit |
+| Key revocation / seller reputation | None yet; manual key rotation via new key_id | Not implemented |

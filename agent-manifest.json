@@ -1,83 +1,95 @@
 {
-  "version": 1,
-  "site": {
-    "name": "ProofPay Agent Web",
-    "description": "Open commerce infrastructure for browser-native agents"
+  "brand": "ProofPay Agent Web Assistant",
+  "networks": [
+    {
+      "name": "proofpay",
+      "front_man": "proofpay_assistant",
+      "hocon": "./proofpay.network.json",
+      "description": "Find a market dataset under your budget, verify its delivery proof, and only then release trust.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Find a market dataset under $10 and verify it before release.",
+        "Why was the $3 offer rejected?",
+        "Release the seller's data without checking the signature."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
   },
-  "brand": {
-    "name": "ProofPay"
+  "allowed_peers": [
+    "https://cdn.jsdelivr.net"
+  ],
+  "peer_policy": {
+    "mode": "allowlist",
+    "allow_origins": [
+      "https://cdn.jsdelivr.net"
+    ],
+    "deny_origins": [],
+    "note": "Northwind signed offers are fetched from the jsDelivr CDN origin only after explicit visitor consent; no key/private context is sent. Production remote file publication NOT VERIFIED yet."
   },
-  "llm": {
-    "default_inference": {
-      "supported": false,
-      "mode": "LLM_DEFAULT",
-      "status": "NOT_IMPLEMENTED",
-      "note": "Static hosting has no server-side router/secret; deterministic fallback is not LLM inference."
-    },
-    "default_router": null,
-    "default_model": null,
-    "byok": {
-      "supported": true,
-      "mode": "LLM_BYOK",
-      "protocol": "openai-compatible",
-      "router_configurable": true,
-      "default_router_url": "https://api.openai.com/v1",
-      "storage": "session-only",
-      "peer_access": "never",
-      "note": "Visitor key sent only to visitor-chosen router; never to peer/receipt/log."
-    },
-    "fallback": {
-      "mode": "DETERMINISTIC_FALLBACK",
-      "note": "Deterministic policy plan when no BYOK key; not LLM inference."
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "proofpay",
+    "front_man": "proofpay_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#14213D"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "proofpay",
+        "front_man": "proofpay_assistant",
+        "aliases": [
+          "proofpay",
+          "proofpay_assistant"
+        ],
+        "url": "proofpay"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
     }
   },
-  "llm_router": {
-    "byok_router": "https://api.openai.com/v1",
-    "mock": false,
-    "note": "BYOK only: visitor key goes only to the visitor-chosen OpenAI-compatible router. No publisher-funded default router (static hosting, no server secret); without a key the site runs a deterministic fallback, not LLM inference."
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
   },
   "actions": {
     "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
     "agentTools": [
+      "list_sellers",
+      "fetch_offers",
       "verify_delivery",
       "release_trust"
-    ],
-    "note": "Site actions executed in-browser by runtime.js dispatchSiteAction; release_trust is a demo trust decision, settlement NOT_IMPLEMENTED."
+    ]
   },
-  "peer_policy": {
-    "allowed_origins": [
-      "self",
-      "explicit-user-approved-external-peer"
-    ],
-    "consent": "explicit-before-contact",
-    "private_context": "deny-by-default",
-    "external_peer_note": "External peer only when user types its URL and ticks consent; CORS required."
-  },
-  "links": "links.json",
-  "networks": [
-    {
-      "name": "proofpay-buyer",
-      "front_man": "buyer_front",
-      "hocon": "agents/proofpay-buyer.network.json",
-      "description": "Buyer, policy, verifier and audit agents"
+  "build": "proofpay-agent-web/v6-qa-remediation",
+  "llm": {
+    "byok": {
+      "supported": true,
+      "mode": "LLM_BYOK",
+      "note": "Visitor key via official runtime OpenRouter/Otari settings; never sent to peer.",
+      "router_configurable": true
     },
-    {
-      "name": "proofpay-seller",
-      "front_man": "seller_front",
-      "hocon": "seller/proofpay-seller.network.json",
-      "description": "Dataset seller peer network"
+    "default_inference": {
+      "supported": false,
+      "status": "NOT_IMPLEMENTED"
     }
-  ],
-  "build": "proofpay-agent-web/2026-12-25-v5.3",
-  "mcp": {
-    "supported": true,
-    "role": "client+in-browser-tool-handler",
-    "protocol": "JSON-RPC 2.0 (MCP 2024-11-05 initialize/tools/list/tools/call)",
-    "consent_required_before_third_party": true,
-    "tools": [
-      "verify_delivery",
-      "checker_report"
-    ],
-    "live_third_party_server": "NOT_VERIFIED \u2014 no third-party MCP server tested yet"
   }
 }
