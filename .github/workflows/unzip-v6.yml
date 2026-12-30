@@ -1,0 +1,34 @@
+name: Unzip v6
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v6
+          fetch-depth: 0
+      - name: Extract v6 zip as repository tree
+        run: |
+          set -eux
+          mkdir -p /tmp/v6src
+          unzip -q proofpay-v6-b36f768.zip -d /tmp/v6src
+          ls -la /tmp/v6src
+          src=/tmp/v6src
+          count=$(find /tmp/v6src -mindepth 1 -maxdepth 1 ! -name __MACOSX | wc -l)
+          if [ "$count" = "1" ]; then
+            only=$(find /tmp/v6src -mindepth 1 -maxdepth 1 ! -name __MACOSX)
+            if [ -d "$only" ]; then src="$only"; fi
+          fi
+          rm -rf "$src/.git" "$src/__MACOSX" /tmp/v6src/__MACOSX
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "$src"/. .
+          rm -f proofpay-v6-b36f768.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "ProofPay v6 (b36f768)"
+          git push origin HEAD:v6
