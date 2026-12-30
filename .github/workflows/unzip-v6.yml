@@ -1,5 +1,8 @@
 name: Unzip v6
-on: workflow_dispatch
+on:
+  push:
+    branches: [v6]
+    paths: [.github/workflows/unzip-v6.yml]
 permissions:
   contents: write
 jobs:
