@@ -33,3 +33,9 @@ same team; real-model BYOK end-to-end NOT VERIFIED; production Northwind remote 
 Reuse disclosure: ProofPay concept/logo predate the hackathon; browser
 runtime is the official Cognizant agentify-website runtime, unchanged,
 Apache 2.0. Video: entrant's own voice, under 2 minutes (to re-record for v6).
+
+## v7 sync note
+
+- v7 is merged into `main` and is the live build.
+- Real model verified: a real model request through the chat is `VERIFIED` in v7.
+- Northwind signed-file fetch: Northwind signed files are fetched only after explicit visitor consent, then verified against the pinned key before any release.

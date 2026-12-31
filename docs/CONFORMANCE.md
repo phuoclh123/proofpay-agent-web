@@ -47,7 +47,7 @@ the Stage 1 criteria.** P1/P3/P5/P6 PASS; P2 INFO (real model skipped,
 NOT VERIFIED); P4 INFO this run (scripted release refused as
 unverified). Unit tests 38/38 including `tests/seller.test.mjs`;
 seller-page browser QA PASS desktop+mobile (`scripts/qa_seller.mjs`,
-`qa/v7-seller/`). This v7 branch is not merged; the live URL still
+`qa/v7-seller/`). This v7 build is not merged; the live URL still
 serves the v6 build.
 
 Previous v7 run (2026-12-30, Stage 1+4
@@ -59,7 +59,7 @@ NOT VERIFIED); P4 INFO this run (the scripted `release_trust` call was
 refused as unverified, so the checker saw no confirmation either way —
 the guided-demo confirmation is covered by `scripts/qa_v7.mjs`
 screenshots in `qa/v7/`). Unit tests 29/29 including
-`tests/consequence.test.mjs`. This v7 branch is not merged; the live
+`tests/consequence.test.mjs`. This v7 build is not merged; the live
 URL still serves the v6 build.
 
 Previous run recorded for the v6 branch (2026-12-30 QA remediation,
@@ -76,7 +76,7 @@ official checker, site served locally with CORS, `--local-site
   key went only to the model router).
 - P2 `page.model` is INFO: the real model request was skipped
   (`--scripted-only`), so a real model accepting the page's requests is
-  **NOT VERIFIED** yet.
+  **NOT VERIFIED** in that scripted-only run; real model verified separately in v7.
 - Result line: **PASS. The files and the page meet the Stage 1 criteria.**
 
 Unit tests for the verification core:

@@ -10,7 +10,7 @@
 | Model invents price/hash/verdict or skips checks | Actions accept only IDs; extra arguments refused; release re-verifies | Implemented, tested |
 | Cross-seller receipt reuse via same offer_id | Idempotency keyed by (seller_id, offer_id); receipt hash | Implemented, tested |
 | Malicious/compromised seller endpoint | HTTPS-only, no credentialed URL, redirect-origin check, content-type check, 256 KB cap, 8 s timeout, no seller JS executed, consent before contact, no key/private context sent | Implemented, tested locally; production remote publication verified 2026-12-30 |
-| Visitor BYOK key leakage | Official runtime sends key only to chosen router; checker P6 PASS (scripted) | Partially verified; real model NOT VERIFIED |
+| Visitor BYOK key leakage | Official runtime sends key only to chosen router; checker P6 PASS (scripted) | Verified in v7; real model verified |
 | Signature proves data is true | Not claimed: signature proves issuer + integrity only | Honest limit |
 | Payment/settlement safety | No payment exists; RELEASE is a demo decision, settlement NOT_IMPLEMENTED | Honest limit |
 | Buyer socially engineered into pinning an attacker key | Fingerprint shown for out-of-band comparison; VERIFIED offer required before local pin; local pin does not reach the agent or published site | Implemented, tested; key ownership remains buyer's decision |

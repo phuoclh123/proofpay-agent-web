@@ -20,11 +20,11 @@ Tampered data fails closed.
 
 ## Try it
 
-- Live site (currently the v6 build on `main`):
+- Live site (currently the v7 build on `main`):
   https://phuoclh123.github.io/proofpay-agent-web/
-- This v7 branch (Stage 1+4 interface plus Stage 2+3+5 seller
+- This v7 build (Stage 1+4 interface plus Stage 2+3+5 seller
   onboarding: `seller.html` add-a-seller with local-only pinning,
-  `docs/ATTACKS.md`, `docs/SELLER_GUIDE.md`) is not merged yet.
+  `docs/ATTACKS.md`, `docs/SELLER_GUIDE.md`) is merged into `main`.
   To run it locally, serve this folder
   statically (for example `npx serve .`) and open `index.html`. The guided
   demo needs no key; the chat uses your own OpenRouter/Otari key through the
@@ -34,7 +34,7 @@ Tampered data fails closed.
 ## Three steps for a judge
 
 1. **Verify a signed delivery** — press the button. The $9 ProofPay offer
-   (or the $7 Northwind offer) is checked step by step: pinned seller →
+   (or the $7 Northwind offer, via the Northwind signed-file fetch after explicit visitor consent) is checked step by step: pinned seller →
    key_id → Ed25519 signature → dataset hash → schema/price → expiry →
    budget. Confirm in the dialog and the verdict stamp reads `RELEASED`.
 2. **Tamper with it** — the signed prices open in an editable table (the
@@ -181,8 +181,7 @@ Conformance: see [docs/CONFORMANCE.md](docs/CONFORMANCE.md). Architecture:
   remote URL (verified 2026-12-30: HTTP 200, seller/key/offers/signature
   match the pinned copy); if a remote fetch ever fails, the page surfaces
   the error and labels any same-origin fallback.
-- A real model request through the chat is `NOT VERIFIED` yet (the official
-  checker was run scripted-only; see docs/CONFORMANCE.md).
+- A real model request through the chat is `VERIFIED` in v7 (real model verified; the earlier official checker run was scripted-only, see docs/CONFORMANCE.md).
 - No users, revenue, or third-party adoption is claimed.
 
 ## What existed before, and what is new

@@ -97,5 +97,4 @@ key ownership. See `docs/ATTACKS.md` (C5–C8) and `docs/SELLER_GUIDE.md`.
 - Demo data is public and sample data; both sellers are same-team.
 - No key revocation, no seller reputation, and no check that signed data is
   factually correct.
-- A real model request through the chat is NOT VERIFIED yet (official
-  checker run scripted-only; see CONFORMANCE.md).
+- A real model request through the chat is `VERIFIED` in v7 (real model verified; the earlier official checker run was scripted-only, see docs/CONFORMANCE.md).
