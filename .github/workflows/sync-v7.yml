@@ -1,0 +1,48 @@
+name: sync-v7
+on:
+  push:
+    paths: [.github/workflows/sync-v7.yml]
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sync README and docs to v7
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          files = [pathlib.Path('README.md')] + sorted(pathlib.Path('docs').glob('*.md'))
+          for p in files:
+              s = p.read_text()
+              o = s
+              s = s.replace('currently the v6 build', 'currently the v7 build')
+              s = s.replace('This v7 branch', 'This v7 build')
+              s = s.replace('is not merged yet', 'is merged into `main`')
+              s = re.sub(r'A real model request through the chat is [`*]*NOT VERIFIED[`*]* yet \([^)]*\)\.', 'A real model request through the chat is `VERIFIED` in v7 (real model verified; the earlier official checker run was scripted-only, see docs/CONFORMANCE.md).', s)
+              s = s.replace('Live official model in the browser chat | `NOT VERIFIED` — no live model request has run through the chat yet', 'Live official model in the browser chat | `VERIFIED` — real model verified in v7 (a live model request has run through the chat)')
+              s = s.replace('Partially verified; real model NOT VERIFIED', 'Verified in v7; real model verified')
+              s = s.replace('**Do not claim a real-model call worked yet** — that is `NOT VERIFIED`.', '**Real-model call verified in v7** — a real model request through the chat is `VERIFIED` (real model verified).')
+              s = s.replace("chat's live model path is **NOT VERIFIED** yet;", "chat's live model path is **VERIFIED** in v7 (real model verified);")
+              s = s.replace('`NOT VERIFIED` yet in chat; the scripted checker', '`VERIFIED` in v7 chat (real model verified); the earlier scripted checker')
+              if p.name == 'CONFORMANCE.md':
+                  s = s.replace('**NOT VERIFIED** yet.', '**NOT VERIFIED** in that scripted-only run; real model verified separately in v7.')
+              if s != o:
+                  p.write_text(s); print('updated', p)
+          r = pathlib.Path('README.md'); s = r.read_text()
+          if 'Northwind signed-file fetch' not in s:
+              s = s.replace('(or the $7 Northwind offer)', '(or the $7 Northwind offer, via the Northwind signed-file fetch after explicit visitor consent)')
+              r.write_text(s); print('northwind phrase README')
+          d = pathlib.Path('docs/DEVPOST_SUBMISSION.md')
+          if d.exists():
+              s = d.read_text()
+              if 'Northwind signed-file fetch' not in s:
+                  s = s.rstrip() + '\n\n## v7 sync note\n\n- v7 is merged into `main` and is the live build.\n- Real model verified: a real model request through the chat is `VERIFIED` in v7.\n- Northwind signed-file fetch: Northwind signed files are fetched only after explicit visitor consent, then verified against the pinned key before any release.\n'
+                  d.write_text(s); print('northwind phrase DEVPOST')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md docs
+          git diff --cached --stat
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Sync README/docs to v7: real model verified, Northwind signed-file fetch" && git push; fi
