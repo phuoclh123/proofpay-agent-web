@@ -17,12 +17,17 @@ Show the hero: "Don't release payment approval for data you can't verify."
 
 ### 0:15–0:35 — Tamper with it
 
-Press `Tamper with it`. Change one number in the signed payload, press
-`Verify this copy`. Verdict stamp: `BLOCKED: signature does not match`.
-Press `Restore original` and verify again: the checks pass.
+Press `Tamper with it`: the approval price in the price-edit table goes
+from the signed $9 to $90, and the consequence panel shows blind approval
+would overpay by $81 and break the $10 budget. Verdict stamp:
+`BLOCKED: signature does not match`, kept visible by the sticky verdict
+bar while scrolling. Press `Restore original` and verify again: the
+checks pass.
 
-> "Every offer is signed with Ed25519. I change one number — blocked.
-> The signature does not match. Restore the original, and it verifies."
+> "Every offer is signed with Ed25519. I raise the price from nine to
+> ninety dollars — the page shows the eighty-one-dollar overpay, and
+> verification blocks it. The signature does not match. Restore the
+> original, and it verifies."
 
 ### 0:35–1:10 — Ask the agent
 
@@ -49,10 +54,13 @@ Verdict stamp: `RELEASED`, with the receipt.
 
 ### 1:30–1:50 — Joining and limits
 
-Show the README seller steps briefly.
+Show `seller.html` (Add a seller) briefly: load the Northwind example,
+verify, pin locally. Say the pin is local to this browser and Northwind
+is same-team via jsDelivr — not an independent seller.
 
-> "Any seller can join: create a key, sign offers with our open tool, and
-> register the public key. Honest limits: a signature proves who issued
+> "Any seller can join: create a key offline, sign offers with our open
+> tool, publish the signed file, and buyers pin the public key — after
+> verifying it here. A local pin changes nothing on the published site. Honest limits: a signature proves who issued
 > data, not that it is true; there is no payment yet; the demo data is
 > sample data from our own two sellers."
 

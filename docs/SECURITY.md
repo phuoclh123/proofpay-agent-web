@@ -77,6 +77,19 @@ publication of the signed file at that remote URL was verified
 2026-12-30 (HTTP 200, content matches the pinned copy); the page still
 labels any same-origin fallback if a remote fetch fails.
 
+## Adding a seller
+
+`seller.html` + `seller.mjs` validate a candidate pin (HTTPS endpoint,
+Ed25519 public JWK only — private material refused, no duplicates or key
+reuse), fetch the signed file only after an explicit consent click
+through the same guarded path, and require a `VERIFIED` offer before a
+local pin. A local pin lives in that visitor's browser only: it does
+not edit `trusted-sellers.json`, `allowed_peers`, or the agent's seller
+enum. Maintainer pinning uses `tools/add-seller.mjs` (dry run by
+default). Pinning an attacker's key remains the buyer's decision — the
+page shows a key fingerprint to compare out of band and cannot decide
+key ownership. See `docs/ATTACKS.md` (C5–C8) and `docs/SELLER_GUIDE.md`.
+
 ## Known gaps
 
 - No payment, escrow, or settlement; release is a recorded demo decision,

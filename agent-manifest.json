@@ -79,7 +79,7 @@
       "release_trust"
     ]
   },
-  "build": "proofpay-agent-web/v6-qa-remediation",
+  "build": "proofpay-agent-web/v7-stage2-3-5-seller",
   "llm": {
     "byok": {
       "supported": true,

@@ -39,7 +39,30 @@ cd agentic-web
 node conformance/check_site.mjs https://phuoclh123.github.io/proofpay-agent-web/
 ```
 
-Latest run recorded for this v6 branch (2026-12-30 QA remediation,
+Latest run recorded for this v7 branch (2026-12-30, Stage 2+3+5 seller
+onboarding, official checker, site served locally with CORS,
+`--local-site --scripted-only`, headless Chrome; full output in
+`qa/checker-v7-seller.txt`): Result **PASS. The files and the page meet
+the Stage 1 criteria.** P1/P3/P5/P6 PASS; P2 INFO (real model skipped,
+NOT VERIFIED); P4 INFO this run (scripted release refused as
+unverified). Unit tests 38/38 including `tests/seller.test.mjs`;
+seller-page browser QA PASS desktop+mobile (`scripts/qa_seller.mjs`,
+`qa/v7-seller/`). This v7 branch is not merged; the live URL still
+serves the v6 build.
+
+Previous v7 run (2026-12-30, Stage 1+4
+interface, official checker, site served locally with CORS,
+`--local-site --scripted-only`, headless Chrome; full output in
+`qa/checker-v7.txt`): Result **PASS. The files and the page meet the
+Stage 1 criteria.** P1/P3/P5/P6 PASS; P2 INFO (real model skipped,
+NOT VERIFIED); P4 INFO this run (the scripted `release_trust` call was
+refused as unverified, so the checker saw no confirmation either way —
+the guided-demo confirmation is covered by `scripts/qa_v7.mjs`
+screenshots in `qa/v7/`). Unit tests 29/29 including
+`tests/consequence.test.mjs`. This v7 branch is not merged; the live
+URL still serves the v6 build.
+
+Previous run recorded for the v6 branch (2026-12-30 QA remediation,
 official checker, site served locally with CORS, `--local-site
 --scripted-only`, headless Chrome; full output in
 `qa/checker-v6-qa-remediation.txt`):
@@ -59,12 +82,14 @@ official checker, site served locally with CORS, `--local-site
 Unit tests for the verification core:
 
 ```sh
-node --test tests/verify.test.mjs
+node --test tests/verify.test.mjs tests/qa-remediation.test.mjs tests/consequence.test.mjs tests/seller.test.mjs
 ```
 
-21/21 pass (tests/verify.test.mjs + tests/qa-remediation.test.mjs),
+38/38 pass (verify + qa-remediation + consequence + seller),
 including signed invalid expiry failing closed, strict dataset schema,
-per-seller idempotency, consent gating, and guarded remote fetch.
+per-seller idempotency, consent gating, guarded remote fetch, and
+seller onboarding (private-key/duplicate/key-reuse refusal, candidate
+verification, add-seller CLI, honest Northwind presentation).
 
 ## Verification status
 

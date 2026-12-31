@@ -7,6 +7,7 @@ import { homedir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { canonical, sha256Hex } from "../verify.mjs";
+import { mergeTrustedEntries } from "../seller.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const keyDir = join(homedir(), ".proofpay-keys");
@@ -58,5 +59,11 @@ for (const s of SELLERS) {
   trusted.push({ seller_id: s.seller_id, base_url: "./" + s.dir + "/", key_id: s.key_id, public_key_jwk: publicJwk });
   console.log("signed", s.seller_id, s.offers.length, "offers");
 }
-await writeFile(join(root, "trusted-sellers.json"), JSON.stringify(trusted, null, 2) + "\n");
-console.log("wrote trusted-sellers.json with", trusted.length, "pinned sellers");
+// Preserve maintainer-pinned remote origins (Northwind jsDelivr) and any
+// seller this tool does not generate: regenerating must never silently
+// unpin a remote seller. See seller.mjs mergeTrustedEntries.
+let existing = [];
+try { existing = JSON.parse(await readFile(join(root, "trusted-sellers.json"), "utf8")); } catch {}
+const merged = mergeTrustedEntries(existing, trusted);
+await writeFile(join(root, "trusted-sellers.json"), JSON.stringify(merged, null, 2) + "\n");
+console.log("wrote trusted-sellers.json with", merged.length, "pinned sellers");

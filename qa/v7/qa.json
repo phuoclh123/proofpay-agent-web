@@ -1,0 +1,103 @@
+{
+  "base": "http://127.0.0.1:45371/",
+  "generated_at": "2026-12-30T08:37:33.712Z",
+  "states": [
+    {
+      "name": "desktop-1366-0-initial-facts",
+      "logoLoaded": true,
+      "priceInputs": 5,
+      "pageHeight": 4258,
+      "northwindCollapsed": true,
+      "rawJsonCollapsed": true
+    },
+    {
+      "name": "desktop-1366-1-initial",
+      "stamp": "NOT RUN",
+      "reason": "No delivery checked yet.",
+      "overflow": -15,
+      "confirmVisible": false
+    },
+    {
+      "name": "desktop-1366-2-price-table-consequence",
+      "stamp": "NOT RUN",
+      "reason": "No delivery checked yet.",
+      "overflow": -15,
+      "confirmVisible": false
+    },
+    {
+      "name": "desktop-1366-sticky",
+      "stamp": "BLOCKED",
+      "reason": "BLOCKED: signature does not match."
+    },
+    {
+      "name": "desktop-1366-3-blocked-sticky",
+      "stamp": "BLOCKED",
+      "reason": "BLOCKED: signature does not match.",
+      "overflow": -15,
+      "confirmVisible": false
+    },
+    {
+      "name": "desktop-1366-4-confirm",
+      "stamp": "VERIFIED",
+      "reason": "Delivery verified. Confirm to release.",
+      "overflow": -15,
+      "confirmVisible": true
+    },
+    {
+      "name": "desktop-1366-5-released",
+      "stamp": "RELEASED",
+      "reason": "Verified delivery released.",
+      "overflow": -15,
+      "confirmVisible": false
+    },
+    {
+      "name": "mobile-390-0-initial-facts",
+      "logoLoaded": true,
+      "priceInputs": 5,
+      "pageHeight": 6353,
+      "northwindCollapsed": true,
+      "rawJsonCollapsed": true
+    },
+    {
+      "name": "mobile-390-1-initial",
+      "stamp": "NOT RUN",
+      "reason": "No delivery checked yet.",
+      "overflow": 0,
+      "confirmVisible": false
+    },
+    {
+      "name": "mobile-390-2-price-table-consequence",
+      "stamp": "NOT RUN",
+      "reason": "No delivery checked yet.",
+      "overflow": 0,
+      "confirmVisible": false
+    },
+    {
+      "name": "mobile-390-sticky",
+      "stamp": "BLOCKED",
+      "reason": "BLOCKED: signature does not match."
+    },
+    {
+      "name": "mobile-390-3-blocked-sticky",
+      "stamp": "BLOCKED",
+      "reason": "BLOCKED: signature does not match.",
+      "overflow": 0,
+      "confirmVisible": false
+    },
+    {
+      "name": "mobile-390-4-confirm",
+      "stamp": "VERIFIED",
+      "reason": "Delivery verified. Confirm to release.",
+      "overflow": 0,
+      "confirmVisible": true
+    },
+    {
+      "name": "mobile-390-5-released",
+      "stamp": "RELEASED",
+      "reason": "Verified delivery released.",
+      "overflow": 0,
+      "confirmVisible": false
+    }
+  ],
+  "console_errors": []
+}

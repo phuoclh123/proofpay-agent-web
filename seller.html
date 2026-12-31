@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Add a seller to ProofPay: pin an Ed25519 public key you obtained out of band, fetch the seller's signed offers, and verify them before trusting anything.">
+<title>ProofPay — Add a seller</title>
+<link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<style>
+:root{--paper:#F7F5EF;--card:#FFFDF7;--ink:#14213D;--muted:#46536B;--line:#D8D2C2;--red:#B3261E;--red-bg:#F9E8E6;--green:#0F7A4F;--green-bg:#E4F2EA;--amber:#9A6700;--amber-bg:#F7ECD2;--code:#EFEADD;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--paper:#101623;--card:#161F33;--ink:#EDF1F8;--muted:#B9C4D8;--line:#33415E;--red:#FF8A80;--red-bg:#3D1D1B;--green:#4CC38A;--green-bg:#123527;--amber:#E8B84B;--amber-bg:#3A2E12;--code:#0B1120}}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}
+.wrap{width:min(860px,100% - 36px);margin:auto;padding:28px 0 56px}
+a{color:var(--ink);text-underline-offset:3px}:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.brand{display:flex;gap:12px;align-items:center}.brand img{width:46px;height:46px;border:2px solid var(--ink);border-radius:12px;background:#101623;padding:3px}
+h1{font-size:clamp(28px,4vw,38px);line-height:1.12;margin:18px 0 8px}.sub{color:var(--muted);max-width:720px}
+.card{background:var(--card);border:2px solid var(--ink);padding:20px;margin-top:20px}
+.note{border-left:4px solid var(--amber);background:var(--amber-bg);padding:12px 16px;margin-top:18px}
+.note p{margin:6px 0}
+label{font-weight:750;display:block;margin:16px 0 6px}label:first-child{margin-top:0}
+.hint{color:var(--muted);font-size:13.5px;margin:0 0 6px}
+input,textarea{width:100%;min-height:48px;padding:11px 13px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font-family:var(--mono);font-size:14px}
+textarea{min-height:120px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{min-height:48px;padding:12px 18px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font:inherit;font-weight:750;cursor:pointer}
+button.secondary{background:var(--card);color:var(--ink)}
+button:disabled{opacity:.5;cursor:not-allowed}
+@media (prefers-color-scheme:dark){button{color:#101623}button.secondary{color:var(--ink)}}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code);border:1px solid var(--line);padding:14px;font-family:var(--mono);font-size:12.5px;line-height:1.55;max-height:420px;overflow:auto}
+.result{margin-top:16px;border:1.5px solid var(--line);background:var(--card);padding:14px 16px;font-weight:700}
+.result.ok{border-color:var(--green);color:var(--green);background:var(--green-bg)}
+.result.blocked{border-color:var(--red);color:var(--red);background:var(--red-bg)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1.5px solid var(--ink);font-size:14.5px;margin-top:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.mono{font-family:var(--mono);overflow-wrap:anywhere}
+ol.steps li{margin:8px 0}
+footer{margin-top:28px;color:var(--muted);font-size:13.5px}
+@media(max-width:560px){.row button{flex:1 1 100%}th:nth-child(3),td:nth-child(3){display:none}table{font-size:13.5px}th,td{padding:8px}td.mono{word-break:break-word}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand"><img src="assets/brand/logo.svg" alt="ProofPay logo" width="46" height="46"><div><strong>ProofPay Agent Web</strong><br><a href="index.html">← Back to the verification ledger</a></div></div>
+  <h1>Add a seller</h1>
+  <p class="sub">A seller is trusted only because <strong>you</strong> pinned its Ed25519 public key — obtained out of band, never from the seller&rsquo;s own response. Paste a candidate below, fetch its signed offers, and verify them against that key before pinning anything.</p>
+
+  <div class="note" role="note">
+    <p><strong>What &ldquo;add&rdquo; means here, honestly:</strong> pinning on this page stores the entry in <em>this browser only</em> (localStorage). It publishes nothing, does not edit <span class="mono">trusted-sellers.json</span>, and does not give the agent a new seller — the agent actions keep their fixed seller list until a maintainer reviews the entry into the repo and adds the origin to <span class="mono">allowed_peers</span>. Use <em>Export entry</em> to hand the verified entry to a maintainer.</p>
+    <p><strong>Never paste a private key.</strong> Only the public JWK belongs here; a JWK containing private material (<span class="mono">"d"</span>) is refused.</p>
+    <p><strong>Northwind example:</strong> the second demo seller is run by the <strong>same team</strong> as ProofPay. Its signed file lives in a separate repo and is served from the jsDelivr CDN origin, pinned to commit <span class="mono">33db23a</span> — a different origin, not an independent third party and not an agent-to-agent call. Loading the example only fills the form; nothing is fetched until you press the fetch button.</p>
+  </div>
+
+  <section class="card" aria-labelledby="candidate-title">
+    <h2 id="candidate-title" style="margin-top:0">Candidate seller</h2>
+    <label for="sellerId">seller_id</label>
+    <p class="hint">Lowercase letters, digits and hyphens. Must match the signed payload exactly.</p>
+    <input id="sellerId" autocomplete="off" placeholder="e.g. northwind-seller">
+    <label for="keyId">key_id</label>
+    <p class="hint">The identifier of the pinned key, as signed in the payload.</p>
+    <input id="keyId" autocomplete="off" placeholder="e.g. northwind-2027-01">
+    <label for="offersUrl">Signed offers URL (HTTPS)</label>
+    <p class="hint">Where <span class="mono">offers.signed.json</span> is published. Fetched only when you press the button below: HTTPS only, no credentials, no cross-origin redirect, 256&nbsp;KB cap, seller JavaScript is never imported or run, and no API key or private context is sent.</p>
+    <input id="offersUrl" autocomplete="off" placeholder="https://seller.example/offers.signed.json">
+    <label for="publicKey">Public key JWK (Ed25519)</label>
+    <p class="hint">The public half only: <span class="mono">{"kty":"OKP","crv":"Ed25519","x":"…"}</span>. Compare its fingerprint with the seller out of band before pinning — pinning an attacker&rsquo;s key is the one decision this page cannot make for you.</p>
+    <textarea id="publicKey" spellcheck="false" placeholder='{"kty":"OKP","crv":"Ed25519","x":"…"}'></textarea>
+    <label for="budget">Budget for the verification test (USD)</label>
+    <input id="budget" type="number" value="10" min="0" step="1">
+    <div class="row">
+      <button id="loadExample" class="secondary" type="button">Load Northwind example (same team)</button>
+      <button id="verifyBtn" type="button">Consent: fetch signed offers &amp; verify</button>
+    </div>
+    <p class="result" id="result" aria-live="polite">Not checked yet. Nothing has been fetched.</p>
+    <div id="offerTable"></div>
+    <p class="mono" id="fingerprint" aria-live="polite"></p>
+    <div class="row">
+      <button id="addBtn" type="button" disabled>Add seller locally (this browser)</button>
+      <button id="exportBtn" class="secondary" type="button" disabled>Export entry JSON</button>
+    </div>
+    <pre id="exportOut" hidden aria-live="polite"></pre>
+  </section>
+
+  <section class="card" aria-labelledby="local-title">
+    <h2 id="local-title" style="margin-top:0">Sellers pinned in this browser</h2>
+    <p class="sub">Local pins only. They do not change the agent&rsquo;s seller list, and clearing them changes nothing on the published site.</p>
+    <div id="localList"><p class="sub">None yet.</p></div>
+    <div class="row"><button id="clearBtn" class="secondary" type="button">Remove all local pins</button></div>
+  </section>
+
+  <section class="card" aria-labelledby="guide-title">
+    <h2 id="guide-title" style="margin-top:0">Selling instead?</h2>
+    <ol class="steps">
+      <li>Generate an Ed25519 key pair <strong>offline</strong> and keep the private key outside any repo.</li>
+      <li>Sign your offers file (<span class="mono">proofpay-signed-offers/v1</span>) with the shared tool — see the seller guide.</li>
+      <li>Publish <span class="mono">offers.signed.json</span> over HTTPS with CORS, and give buyers your <span class="mono">seller_id</span>, <span class="mono">key_id</span> and public JWK out of band.</li>
+      <li>A buyer verifies here first; a maintainer pins with <span class="mono">tools/add-seller.mjs</span> (dry run by default) before the agent may use you.</li>
+    </ol>
+    <p>Full guide: <a href="docs/SELLER_GUIDE.md">docs/SELLER_GUIDE.md</a> · Attack catalogue: <a href="docs/ATTACKS.md">docs/ATTACKS.md</a> · Pinned demo sellers: <a href="trusted-sellers.json">trusted-sellers.json</a></p>
+  </section>
+
+  <footer>ProofPay Agent Web · RELEASE is a demo trust decision, settlement NOT_IMPLEMENTED · A signature proves who issued data and that it was not changed — not that the data is true.</footer>
+</main>
+<script type="module">
+import { validateSellerEntry, verifySellerCandidate, addSeller, keyFingerprint } from "./seller.mjs";
+import { fetchRemoteSigned } from "./site-actions.js";
+
+const $ = id => document.getElementById(id);
+const STORE = "proofpay.localSellers.v1";
+let verifiedEntry = null;
+
+const readLocal = () => { try { return JSON.parse(localStorage.getItem(STORE)) || []; } catch { return []; } };
+function renderLocal() {
+  const list = readLocal();
+  const box = $("localList");
+  box.replaceChildren();
+  if (!list.length) { const p = document.createElement("p"); p.className = "sub"; p.textContent = "None yet."; box.append(p); return; }
+  const table = document.createElement("table");
+  table.innerHTML = "<thead><tr><th>seller_id</th><th>key_id</th><th>Origin</th></tr></thead>";
+  const body = document.createElement("tbody");
+  for (const s of list) {
+    const tr = document.createElement("tr");
+    for (const value of [s.seller_id, s.key_id, s.remote_base_url || s.base_url || "—"]) {
+      const td = document.createElement("td"); td.className = "mono"; td.textContent = value; tr.append(td);
+    }
+    body.append(tr);
+  }
+  table.append(body); box.append(table);
+}
+function setResult(text, kind) { const r = $("result"); r.textContent = text; r.className = "result" + (kind ? " " + kind : ""); }
+function candidate() {
+  let jwk;
+  try { jwk = JSON.parse($("publicKey").value); }
+  catch { return { error: "Public key JWK is not valid JSON." }; }
+  return { entry: { seller_id: $("sellerId").value.trim(), key_id: $("keyId").value.trim(),
+    remote_base_url: $("offersUrl").value.trim(), public_key_jwk: jwk } };
+}
+
+$("loadExample").onclick = async () => {
+  // Public demo values from the pinned list; filling the form fetches
+  // nothing from the seller origin.
+  try {
+    const trusted = await (await fetch("trusted-sellers.json")).json();
+    const n = trusted.find(s => s.seller_id === "northwind-seller");
+    $("sellerId").value = n.seller_id;
+    $("keyId").value = n.key_id;
+    $("offersUrl").value = n.remote_base_url + "offers.signed.json";
+    $("publicKey").value = JSON.stringify(n.public_key_jwk, null, 2);
+    setResult("Northwind example loaded (same team, jsDelivr CDN origin, pinned commit in the URL). Nothing fetched yet — press the fetch button to consent.", "");
+  } catch (e) { setResult("BLOCKED: could not load the pinned example: " + e.message, "blocked"); }
+};
+
+$("verifyBtn").onclick = async () => {
+  verifiedEntry = null; $("addBtn").disabled = true; $("exportBtn").disabled = true;
+  $("offerTable").replaceChildren(); $("fingerprint").textContent = ""; $("exportOut").hidden = true;
+  const { entry, error } = candidate();
+  if (error) { setResult("BLOCKED: " + error, "blocked"); return; }
+  const v = validateSellerEntry(entry);
+  if (!v.ok) { setResult("BLOCKED: " + v.reason, "blocked"); return; }
+  const budget = Number($("budget").value);
+  if (!Number.isFinite(budget) || budget < 0) { setResult("BLOCKED: budget must be a number ≥ 0.", "blocked"); return; }
+  setResult("Fetching the signed offers file from " + v.origin + " …", "");
+  try {
+    const signed = await fetchRemoteSigned(v.entry.remote_base_url + "offers.signed.json");
+    const check = await verifySellerCandidate(entry, signed, { budget_usd: budget });
+    const table = document.createElement("table");
+    table.innerHTML = "<thead><tr><th>Offer</th><th>Price</th><th>Valid until</th><th>Verdict</th></tr></thead>";
+    const body = document.createElement("tbody");
+    for (const r of check.results || []) {
+      const tr = document.createElement("tr");
+      const cells = [r.offer_id, "$" + r.price_usd, r.valid_until,
+        r.decision + (r.reason ? " — " + r.reason : "")];
+      cells.forEach((value, i) => { const td = document.createElement("td");
+        if (i === 0) td.className = "mono"; td.textContent = value; tr.append(td); });
+      body.append(tr);
+    }
+    table.append(body); $("offerTable").append(table);
+    $("fingerprint").textContent = "Key fingerprint (compare out of band): " + await keyFingerprint(v.entry);
+    if (check.ok) {
+      verifiedEntry = check.entry;
+      $("addBtn").disabled = false; $("exportBtn").disabled = false;
+      setResult("VERIFIED: at least one offer passes signature, hash, schema, expiry and budget against the candidate key. You may pin it locally or export it for a maintainer.", "ok");
+    } else {
+      setResult("BLOCKED: " + (check.reason || "no offer verified against the candidate key. Do not pin this seller."), "blocked");
+    }
+  } catch (e) { setResult("BLOCKED: " + e.message, "blocked"); }
+};
+
+$("addBtn").onclick = () => {
+  if (!verifiedEntry) return;
+  const added = addSeller(readLocal(), verifiedEntry);
+  if (!added.ok) { setResult("BLOCKED: " + added.reason, "blocked"); return; }
+  localStorage.setItem(STORE, JSON.stringify(added.trusted));
+  renderLocal();
+  setResult("Pinned locally in this browser: " + verifiedEntry.seller_id + " (" + verifiedEntry.key_id + "). The published site and the agent are unchanged.", "ok");
+};
+$("exportBtn").onclick = () => {
+  if (!verifiedEntry) return;
+  const out = $("exportOut");
+  out.hidden = false;
+  out.textContent = JSON.stringify(verifiedEntry, null, 2);
+};
+$("clearBtn").onclick = () => { localStorage.removeItem(STORE); renderLocal(); };
+renderLocal();
+</script>
+</body>
+</html>

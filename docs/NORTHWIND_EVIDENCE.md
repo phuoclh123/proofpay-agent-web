@@ -26,4 +26,11 @@
   The $7 offer verifies against the pinned key (21/21 tests pass).
   If a remote fetch fails, the page surfaces the error and labels any
   same-origin fallback.
-- Both sellers are run by the same team; this is not third-party adoption.
+- Both sellers are run by the same team; Northwind is not an independent
+  third party and this is not third-party adoption. What is proven is a
+  consent-first guarded fetch of a signed file from a different origin
+  (jsDelivr CDN, separate repo, pinned commit) verified against a pinned
+  key — not an agent-to-agent call to a partner agent network. The repo
+  name `proofpay-independent-seller` is not a claim of independence.
+  `seller.html` presents Northwind the same way and offers it as the
+  worked add-a-seller example.

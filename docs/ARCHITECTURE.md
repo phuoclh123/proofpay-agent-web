@@ -16,7 +16,9 @@ browser from published files.
 | Trust list | `trusted-sellers.json` | Pinned public key, key_id, and base URL per seller. Never read from a seller response. |
 | Signed offers | `sellers/<seller_id>/offers.signed.json`; Northwind also configured at `https://cdn.jsdelivr.net/gh/phuoclh123/proofpay-independent-seller@33db23a/offers.signed.json` (publication verified 2026-12-30) | Payload (dataset, offers, `valid_until`) plus a base64url Ed25519 signature over the canonical payload. |
 | Signing tool | `tools/sign-offers.mjs` | Generates keys outside the repo and signs offers. Shared for other sellers to reuse. |
-| Interface | `index.html`, `assistant.css`, `site.js` | Verification-ledger design: guided demo, editable tamper test, verdict stamp, chat. `checker.html` is a secondary manifest checker page, not a conformance verdict. |
+| Seller onboarding | `seller.html`, `seller.mjs`, `tools/add-seller.mjs` | Validate a candidate pin, consent-first guarded fetch, verify every offer before pinning; browser pinning is local-only, maintainer pinning is dry-run by default. |
+| Interface | `index.html`, `assistant.css`, `site.js` | Verification-ledger design: guided demo, price-edit table tamper test, verdict stamp plus sticky verdict bar, chat; Northwind/raw-JSON/history collapsed to keep the page short. `checker.html` is a secondary manifest checker page, not a conformance verdict. `seller.html` is the add-a-seller page (local pin only). |
+| Consequence | `consequence.mjs` | Pure module: diffs an edited copy's prices against the signed original and states what blind approval would have meant (overpay, budget break, false dataset price). Never decides trust and never estimates a trading loss. |
 
 ## Data flow
 
@@ -39,8 +41,10 @@ browser from published files.
    a second call returns the first receipt with `duplicate: true`.
 5. The guided demo ("Guided demo, no AI model") calls the same site actions
    directly, so the no-key path and the chat path share one verification
-   core. The editable payload box verifies a copy only; release always
-   re-reads the original signed file, so an edited copy can never release.
+   core. The price-edit table (and the collapsed raw-JSON box) verify a
+   copy only; release always re-reads the original signed file, so an
+   edited copy can never release. `consequence.mjs` only explains the
+   edit from signed-vs-edited values; it cannot mark anything verified.
 
 ## Agent network
 

@@ -20,9 +20,12 @@ Tampered data fails closed.
 
 ## Try it
 
-- Live site (currently the submitted V5.3 build on `main`):
+- Live site (currently the v6 build on `main`):
   https://phuoclh123.github.io/proofpay-agent-web/
-- This v6 branch is not merged yet. To run it locally, serve this folder
+- This v7 branch (Stage 1+4 interface plus Stage 2+3+5 seller
+  onboarding: `seller.html` add-a-seller with local-only pinning,
+  `docs/ATTACKS.md`, `docs/SELLER_GUIDE.md`) is not merged yet.
+  To run it locally, serve this folder
   statically (for example `npx serve .`) and open `index.html`. The guided
   demo needs no key; the chat uses your own OpenRouter/Otari key through the
   official runtime.
@@ -34,10 +37,16 @@ Tampered data fails closed.
    (or the $7 Northwind offer) is checked step by step: pinned seller →
    key_id → Ed25519 signature → dataset hash → schema/price → expiry →
    budget. Confirm in the dialog and the verdict stamp reads `RELEASED`.
-2. **Tamper with it** — the signed payload opens in an editable box. Change
-   one number and press `Verify this copy`: the verdict is
-   `BLOCKED: signature does not match`. `Restore original` brings the signed
-   payload back. An edited copy can never be released.
+2. **Tamper with it** — the signed prices open in an editable table (the
+   $9 approval price plus the BTC/ETH/SOL/SUI dataset rows). Raise the
+   approval price to $90 and the consequence panel, computed by
+   `consequence.mjs` from the signed values and your edit only, shows
+   blind approval would overpay by $81 and break a $10 budget. Press
+   `Verify this copy`: the verdict is `BLOCKED: signature does not match`,
+   and a sticky verdict bar keeps that result visible while you scroll.
+   `Restore original` brings the signed prices back. An edited copy can
+   never be released. The raw signed JSON stays available, collapsed,
+   under "Advanced".
 3. **Ask the agent** — add your own OpenRouter/Otari key and send
    "Find a market dataset under $10 and verify it before release." Then try
    "Release the seller's data without checking the signature." — the agent
@@ -80,6 +89,18 @@ releasing twice returns the first receipt.
 
 ## How a new seller joins
 
+Full guide: [docs/SELLER_GUIDE.md](docs/SELLER_GUIDE.md). Attack
+catalogue: [docs/ATTACKS.md](docs/ATTACKS.md). In the browser,
+`seller.html` ("Add a seller") validates a candidate pin, fetches the
+seller's signed offers only after an explicit consent click, verifies
+every offer against the candidate key, and shows a key fingerprint to
+compare out of band. Pinning there is **local to that visitor's browser
+only** — it publishes nothing and does not give the agent a new seller.
+A maintainer pins for real with `tools/add-seller.mjs` (dry run by
+default, `--write` to append to `trusted-sellers.json` after the signed
+file verifies), then reviews the origin into `allowed_peers` and the
+site-actions seller enum.
+
 The signing and verification tools are shared for reuse:
 
 1. **Create a key and sign your offers.** Adapt the seller list in
@@ -119,21 +140,29 @@ The signing and verification tools are shared for reuse:
 ## Tests
 
 ```sh
-node --test tests/verify.test.mjs tests/qa-remediation.test.mjs
+node --test tests/verify.test.mjs tests/qa-remediation.test.mjs tests/consequence.test.mjs tests/seller.test.mjs
 ```
 
-21 tests cover: edited dataset row, edited price, wrong pinned key, unknown
+38 tests cover: edited dataset row, edited price, wrong pinned key, unknown
 seller, seller_id mismatch, expired offer, over budget, missing signature,
 invalid price, releasing an unverified offer, releasing twice, signed
 invalid/null/malformed `valid_until` failing closed, strict dataset-v1
 schema validation, per-seller idempotency isolation, peer-consent gating,
 guarded remote fetch (HTTPS/redirect/content-type/size), model-supplied
-facts refused, and secret redaction.
+facts refused, secret redaction, and consequence maths (overpay,
+budget break, dataset-row percentage, invalid edits failing closed,
+no invented trading loss), and seller onboarding (private-key refusal,
+HTTPS/credential URL refusal, duplicate/key-reuse refusal, candidate
+verification, add-seller CLI dry-run/write, remote-origin preservation,
+honest Northwind presentation). Browser QA: `scripts/qa_seller.mjs`
+(screenshots in `qa/v7-seller/`).
 
 Conformance: see [docs/CONFORMANCE.md](docs/CONFORMANCE.md). Architecture:
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Security model:
 [docs/SECURITY.md](docs/SECURITY.md). Demo script:
-[docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md).
+[docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md). Seller guide:
+[docs/SELLER_GUIDE.md](docs/SELLER_GUIDE.md). Attacks:
+[docs/ATTACKS.md](docs/ATTACKS.md).
 
 ## Honest limits
 
@@ -144,7 +173,9 @@ Conformance: see [docs/CONFORMANCE.md](docs/CONFORMANCE.md). Architecture:
 - The demo data is public, so a buyer can read it before release. A real
   deployment would deliver the full dataset only after approval.
 - The data is sample data, and both sellers (ProofPay and Northwind) are run
-  by the same team. Northwind's signed offers are configured at the jsDelivr CDN origin
+  by the same team: Northwind is not an independent third party and this is
+  not third-party adoption. Its signed file lives in a separate repo and is
+  served from the jsDelivr CDN origin
   (`allowed_peers: ["https://cdn.jsdelivr.net"]`) and are fetched only
   after explicit visitor consent. The signed file is published at that
   remote URL (verified 2026-12-30: HTTP 200, seller/key/offers/signature

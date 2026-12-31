@@ -43,16 +43,15 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);l
 a{color:var(--ink);text-underline-offset:3px}
 button,input,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.wrap{width:min(1180px,100% - 40px);margin:auto;padding:0 0 56px}
+.wrap{width:min(1180px,100% - 40px);margin:auto;padding:0 0 40px}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:2px solid var(--line-strong)}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
-.mark{width:42px;height:42px;flex:none;display:flex;align-items:center;justify-content:center;border:2px solid var(--line-strong);border-radius:50%;font-weight:800;letter-spacing:.02em;background:var(--card)}
-.brand .mark{display:flex}.brand strong{display:block;font-size:17px}.brand span{display:block;color:var(--muted);font-size:13px}
+.brand-logo{width:46px;height:46px;flex:none;border:2px solid var(--line-strong);border-radius:12px;background:#101623;padding:3px}.brand strong{display:block;font-size:17px}.brand span{display:block;color:var(--muted);font-size:13px}
 .nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
 .nav a,.theme-btn{min-height:44px;display:inline-flex;align-items:center;padding:8px 12px;border:1px solid transparent;background:none;font-size:14px;font-weight:650;cursor:pointer;text-decoration:none}
 .nav a:hover{border-color:var(--line-strong)}
 .theme-btn{border-color:var(--line)}
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);gap:32px;align-items:start;padding:26px 0 26px;border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);gap:28px;align-items:start;padding:20px 0 20px;border-bottom:1px solid var(--line)}
 .eyebrow{display:inline-block;padding:5px 10px;border:1px solid var(--line-strong);font-size:12.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;background:var(--card)}
 h1{margin:16px 0 14px;font-size:clamp(36px,4.6vw,58px);line-height:1.04;letter-spacing:-.02em;max-width:640px}
 .lead{margin:0;color:var(--muted);font-size:18px;max-width:600px}
@@ -65,7 +64,7 @@ h1{margin:16px 0 14px;font-size:clamp(36px,4.6vw,58px);line-height:1.04;letter-s
 .facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;font-size:13px;color:var(--muted)}
 .facts span{border:1px solid var(--line);background:var(--card);padding:6px 10px}
 .facts .mono{font-family:var(--mono);font-size:12.5px}
-.verdict-card{background:var(--card);border:2px solid var(--line-strong);box-shadow:6px 6px 0 rgba(20,33,61,.16);padding:20px}
+.verdict-card{background:var(--card);border:2px solid var(--line-strong);box-shadow:6px 6px 0 rgba(20,33,61,.16);padding:18px;position:sticky;top:14px}
 .verdict-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
 .verdict-head h2{margin:0;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
 .verdict-head span{color:var(--muted);font-size:12.5px}
@@ -80,7 +79,7 @@ h1{margin:16px 0 14px;font-size:clamp(36px,4.6vw,58px);line-height:1.04;letter-s
 #verdictReason{margin:0;font-size:16.5px;font-weight:650}
 #verdictDetail{margin:6px 0 0;color:var(--muted);font-size:14px}
 .checklist{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
-.checklist li{display:flex;gap:10px;align-items:baseline;padding:6px 2px;border-bottom:1px dotted var(--line);font-size:14.5px}
+.checklist li{display:flex;gap:10px;align-items:baseline;padding:4px 2px;border-bottom:1px dotted var(--line);font-size:14.5px}
 .checklist .mark2{flex:none;width:22px;height:22px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;transform:translateY(4px)}
 .checklist li.pass{color:var(--ink)}.checklist li.pass .mark2{color:var(--green)}
 .checklist li.fail{font-weight:700}.checklist li.fail .mark2{color:var(--red)}
@@ -103,7 +102,7 @@ details.collapse[open]>summary::after{content:" — hide"}
 .meta small{display:block;color:var(--faint);font-size:11px;text-transform:uppercase;letter-spacing:.07em}
 .meta strong{display:block;font-size:14px;overflow-wrap:anywhere}
 .mono{font-family:var(--mono)}
-section.block{padding:30px 0;border-bottom:1px solid var(--line)}
+section.block{padding:20px 0;border-bottom:1px solid var(--line)}
 section.block h2{margin:0 0 6px;font-size:clamp(24px,3vw,32px);letter-spacing:-.015em}
 .sub{color:var(--muted);margin:0 0 16px;max-width:760px}
 .controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
@@ -149,6 +148,29 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   .field,.field input{width:100%}
   table.ledger th:nth-child(3),table.ledger td:nth-child(3){display:none}
 }
+.sticky-verdict{position:fixed;left:50%;transform:translate(-50%,140%);bottom:14px;z-index:60;width:min(720px,calc(100% - 24px));display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 14px;border:2px solid var(--line-strong);background:var(--card);box-shadow:6px 6px 0 rgba(20,33,61,.18);transition:transform .18s ease}
+.sticky-verdict.show{transform:translate(-50%,0)}
+.sticky-verdict .sv-stamp{flex:none;font-weight:850;letter-spacing:.05em;padding:6px 10px;border:2px solid currentColor;border-radius:999px;font-size:13px}
+.sticky-verdict .sv-stamp.released{color:var(--green);background:var(--green-bg)}
+.sticky-verdict .sv-stamp.blocked{color:var(--red);background:var(--red-bg)}
+.sticky-verdict .sv-stamp.rejected,.sticky-verdict .sv-stamp.verified{color:var(--amber);background:var(--amber-bg)}
+.sticky-verdict p{margin:0;font-size:14px;font-weight:650;min-width:0}
+.sticky-verdict button{flex:none;min-height:44px;padding:8px 14px;border:2px solid var(--line-strong);background:var(--btn);color:var(--btn-text);font-weight:750;cursor:pointer}
+body.has-sticky{padding-bottom:96px}
+table.price-edit{width:100%;border-collapse:collapse;background:var(--card);border:1.5px solid var(--line-strong);font-size:15px}
+table.price-edit th,table.price-edit td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.price-edit th{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+table.price-edit td.num,table.price-edit th.num{text-align:right;font-variant-numeric:tabular-nums}
+table.price-edit input{width:150px;min-height:44px;padding:8px 10px;border:1.5px solid var(--line-strong);background:var(--paper);text-align:right;font-variant-numeric:tabular-nums}
+table.price-edit tr.changed td{background:var(--red-bg)}
+table.price-edit .delta{font-weight:800;white-space:nowrap}
+table.price-edit .delta.up{color:var(--red)}table.price-edit .delta.down{color:var(--amber)}
+.consequence{margin-top:14px;border:2px solid var(--line-strong);background:var(--card);padding:14px 16px}
+.consequence strong{display:block;font-size:16.5px}
+.consequence ul{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:14.5px}
+.consequence.blocked{border-color:var(--red);background:var(--red-bg)}
+.consequence.ok{border-color:var(--green);background:var(--green-bg)}
+@media(max-width:560px){table.price-edit th:nth-child(2),table.price-edit td:nth-child(2){display:none}table.price-edit input{width:118px}.sticky-verdict p{font-size:13px}body.has-sticky{padding-bottom:128px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 <script type="module" src="site.js"></script>
@@ -156,12 +178,17 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 <body>
 <main class="wrap">
   <header class="topbar">
-    <div class="brand"><span class="mark" aria-hidden="true">PP</span><div><strong>ProofPay Agent Web</strong><span>Verification ledger for agent commerce</span></div></div>
+    <div class="brand"><img class="brand-logo" src="assets/brand/logo.svg" alt="ProofPay logo" width="46" height="46"><div><strong>ProofPay Agent Web</strong><span>Verification ledger for agent commerce</span></div></div>
     <nav class="nav" aria-label="Primary">
-      <a href="#demo">Guided demo</a><a href="#tamper">Tamper test</a><a href="#assistant">Ask the agent</a><a href="checker.html">Manifest checker</a><a href="https://github.com/phuoclh123/proofpay-agent-web">GitHub</a>
+      <a href="#demo">Guided demo</a><a href="#tamper">Tamper test</a><a href="#assistant">Ask the agent</a><a href="seller.html">Add a seller</a><a href="checker.html">Manifest checker</a><a href="https://github.com/phuoclh123/proofpay-agent-web">GitHub</a>
       <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle dark mode">Dark / light</button>
     </nav>
   </header>
+  <div class="sticky-verdict" id="stickyVerdict" role="status" aria-label="Current verification verdict">
+    <span class="sv-stamp" id="stickyStamp">NOT RUN</span>
+    <p id="stickyReason">No delivery checked yet.</p>
+    <button type="button" id="stickyView">View verdict</button>
+  </div>
 
   <section class="hero">
     <div>
@@ -235,31 +262,51 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
       <pre id="receipt">Not run yet.</pre>
       <button class="btn secondary" id="exportReceipt" type="button">Export receipt JSON</button>
     </details>
-    <h3 style="margin:22px 0 4px;font-size:17px">Ledger history</h3>
-    <ul class="history" id="history"><li>No entries yet.</li></ul>
+    <details>
+      <summary>Ledger history</summary>
+      <ul class="history" id="history"><li>No entries yet.</li></ul>
+    </details>
   </section>
 
   <section class="block" id="northwind" aria-labelledby="northwind-title">
-    <h2 id="northwind-title">External seller: Northwind (consent first)</h2>
-    <p class="sub">Northwind&rsquo;s signed offers are configured at a different origin
-    (<span class="mono">https://cdn.jsdelivr.net</span>). Nothing is fetched from that
-    origin until you consent. Only the signed offers file is requested &mdash; no API key,
-    private context, or visitor data is sent, and seller JavaScript is never imported or run.
-    The signature is checked against the public key pinned on this site.</p>
+    <details class="collapse"><summary id="northwind-title">Second demo seller: Northwind — same team, jsDelivr origin (consent first)</summary>
+    <p class="sub">Northwind is a second demo seller run by the <strong>same team</strong> as
+    ProofPay &mdash; not an independent third party and not third-party adoption. Its signed
+    offers file lives in a separate repo and is served from the jsDelivr CDN origin
+    (<span class="mono">https://cdn.jsdelivr.net</span>, pinned to commit
+    <span class="mono">33db23a</span>), so this is a consent-first fetch of a signed file from a
+    different origin, verified against the public key pinned on this site &mdash; not an
+    agent-to-agent call. Nothing is fetched from that origin until you consent. Only the signed
+    offers file is requested &mdash; no API key, private context, or visitor data is sent, and
+    seller JavaScript is never imported or run. If the remote fetch fails, the error is shown
+    and any same-origin fallback is labelled as such. Want to sell or pin your own seller?
+    See <a href="seller.html">Add a seller</a>.</p>
     <div class="tamper-result" id="consentCard">
       <p style="margin:0 0 10px"><strong>Peer consent:</strong> contact
-      <span class="mono">cdn.jsdelivr.net</span> to fetch Northwind&rsquo;s signed offers?</p>
+      <span class="mono">cdn.jsdelivr.net</span> (jsDelivr CDN, same-team demo seller) to fetch Northwind&rsquo;s signed offers?</p>
       <button class="btn" id="consentBtn" type="button">Consent and fetch Northwind offers</button>
       <button class="btn secondary" id="consentDecline" type="button">Do not contact</button>
     </div>
     <p class="tamper-result" id="northwindResult" aria-live="polite">Not contacted yet.</p>
+    </details>
   </section>
 
   <section class="block" id="tamper" aria-labelledby="tamper-title">
-    <h2 id="tamper-title">Break it yourself</h2>
-    <p class="sub">This is the seller&rsquo;s signed payload, exactly as published. Change any number &mdash; a price, a dataset row &mdash; then verify your copy. The Ed25519 signature will not match, and an edited copy can never be released: release always re-reads the original signed file.</p>
-    <label for="payload" style="font-weight:750;display:block;margin-bottom:8px">Signed offers payload (editable copy)</label>
-    <textarea id="payload" spellcheck="false" aria-describedby="tamperResult">Loading signed payload&hellip;</textarea>
+    <h2 id="tamper-title">Break it yourself: edit a signed price</h2>
+    <p class="sub">These are the seller&rsquo;s signed prices, exactly as published. Change any price in the table, read what blind approval would have meant, then verify your copy. The Ed25519 signature will not match, and an edited copy can never be released: release always re-reads the original signed file.</p>
+    <table class="price-edit" id="priceTable" aria-label="Editable signed prices">
+      <thead><tr><th>Signed item</th><th class="num">Signed price</th><th class="num">Your edit (USD)</th><th class="num">Change</th></tr></thead>
+      <tbody id="priceRows"><tr><td colspan="4">Loading signed prices&hellip;</td></tr></tbody>
+    </table>
+    <div class="consequence" id="consequenceBox" aria-live="polite">
+      <strong id="consequenceHeadline">Edit any price above to see the consequence.</strong>
+      <ul id="consequenceLines"><li>Consequence numbers are computed from the signed values and your edit only &mdash; nothing is estimated.</li></ul>
+    </div>
+    <details>
+      <summary>Advanced: raw signed payload (JSON, editable copy)</summary>
+      <label for="payload" style="font-weight:750;display:block;margin:8px 0">Signed offers payload (editable copy)</label>
+      <textarea id="payload" spellcheck="false" aria-describedby="tamperResult">Loading signed payload&hellip;</textarea>
+    </details>
     <div class="controls" style="margin-top:14px">
       <button class="btn" id="verifyCopyBtn" type="button">Verify this copy</button>
       <button class="btn secondary" id="restoreBtn" type="button">Restore original</button>
@@ -309,13 +356,14 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 </section>
 
   <footer>
-    <span>ProofPay Agent Web &middot; Cognizant Open Agentic Web &middot; Build: proofpay-agent-web/v6-qa-remediation</span>
-    <span><a href="checker.html">Manifest checker</a> &middot; <a href="agent-manifest.json">Agent manifest</a> &middot; <a href="sellers/proofpay-seller/offers.signed.json">Signed offers</a> &middot; <a href="trusted-sellers.json">Pinned keys</a> &middot; <a href="LICENSE">MIT License</a></span>
+    <span>ProofPay Agent Web &middot; Cognizant Open Agentic Web &middot; Build: proofpay-agent-web/v7-stage2-3-5-seller</span>
+    <span><a href="seller.html">Add a seller</a> &middot; <a href="docs/SELLER_GUIDE.md">Seller guide</a> &middot; <a href="docs/ATTACKS.md">Attack catalogue</a> &middot; <a href="checker.html">Manifest checker</a> &middot; <a href="agent-manifest.json">Agent manifest</a> &middot; <a href="sellers/proofpay-seller/offers.signed.json">Signed offers</a> &middot; <a href="trusted-sellers.json">Pinned keys</a> &middot; <a href="LICENSE">MIT License</a></span>
   </footer>
 </main>
 
 <script type="module">
 import { listSellers, fetchOffers, verifyOffer, releaseOffer, loadSigned, verifyCopy, grantPeerConsent } from './site-actions.js';
+import { consequenceOf, fmtUsd, fmtPct } from './consequence.mjs';
 const $ = id => document.getElementById(id);
 const SELLER = 'proofpay-seller', FRESH = 'proofpay-fresh-9';
 const CHECKS = [
@@ -327,6 +375,7 @@ const CHECKS = [
   ['Within budget', 'Signed price is inside your budget'],
 ];
 let originalText = '';
+let originalSigned = null;
 
 function renderChecklist(states) {
   $('checklist').innerHTML = CHECKS.map(([name, desc], i) => {
@@ -342,8 +391,27 @@ function setVerdict(stamp, cls, reason, detail, states) {
   $('stamp').className = 'stamp ' + cls;
   $('verdictReason').textContent = reason;
   $('verdictDetail').textContent = detail;
+  $('stickyStamp').textContent = stamp;
+  $('stickyStamp').className = 'sv-stamp ' + cls;
+  $('stickyReason').textContent = reason;
+  updateSticky();
   if (states) renderChecklist(states);
 }
+// Sticky verdict bar: appears only when the verdict card is off-screen
+// and a verdict exists, so the result stays visible while scrolling
+// the tamper table or the chat. Clicking returns to the full card.
+let verdictCardVisible = true;
+function updateSticky() {
+  const hasVerdict = $('stickyStamp').textContent !== 'NOT RUN';
+  const show = hasVerdict && !verdictCardVisible;
+  $('stickyVerdict').classList.toggle('show', show);
+  document.body.classList.toggle('has-sticky', show);
+}
+new IntersectionObserver(entries => {
+  verdictCardVisible = entries[0].isIntersecting;
+  updateSticky();
+}, { threshold: 0.12 }).observe($('verdictCard'));
+$('stickyView').onclick = () => $('verdictCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
 function log(text, ok = true, evidence = '') {
   const ul = $('log');
   if (ul.firstChild && ul.firstChild.textContent === 'Nothing run yet.') ul.innerHTML = '';
@@ -468,19 +536,97 @@ async function verifyEditedCopy(scrollToVerdict) {
       log('Edited copy blocked', false, v.reason);
       addHistory('BLOCKED — edited copy failed verification');
     }
+    const consequence = renderConsequence(v);
     setMeta(SELLER, FRESH, '$9.00', copy.payload?.key_id || '—', copy.payload?.dataset_sha256);
-    $('receipt').textContent = JSON.stringify({ decision: v.ok ? 'VERIFIED' : 'BLOCKED', reason: v.reason || 'Signature matches.', source: 'edited copy (never releasable)', settlement: 'NOT_IMPLEMENTED' }, null, 2);
+    $('receipt').textContent = JSON.stringify({ decision: v.ok ? 'VERIFIED' : 'BLOCKED', reason: v.reason || 'Signature matches.', source: 'edited copy (never releasable)', consequence, settlement: 'NOT_IMPLEMENTED' }, null, 2);
   } finally {
     busy(false);
     if (scrollToVerdict) $('verdictCard').scrollIntoView({ behavior: 'instant', block: 'center' });
   }
 }
 
+// Price-edit table: one editable input per signed price (the fresh
+// offer + every dataset row). Editing syncs the raw JSON copy and the
+// consequence preview; verification still runs on the edited copy.
+function editedCopyFromTable() {
+  const copy = JSON.parse(originalText);
+  document.querySelectorAll('#priceRows input').forEach(input => {
+    const value = input.value === '' ? null : Number(input.value);
+    if (input.dataset.kind === 'offer') {
+      const offer = copy.payload.offers.find(o => o.id === FRESH);
+      if (offer) offer.price_usd = value;
+    } else {
+      const row = copy.payload.dataset.rows.find(r => r.symbol === input.dataset.symbol);
+      if (row) row.price_usd = value;
+    }
+  });
+  return copy;
+}
+function renderConsequence(verifyResult = null) {
+  if (!originalSigned) return null;
+  let edited;
+  try { edited = JSON.parse($('payload').value); }
+  catch { return null; }
+  const c = consequenceOf({ original: originalSigned, edited, offerId: FRESH,
+    budgetUsd: Number($('budget').value) || 10, verifyResult });
+  $('consequenceHeadline').textContent = c.headline;
+  $('consequenceLines').innerHTML = '';
+  for (const line of c.lines) {
+    const li = document.createElement('li');
+    li.textContent = line;
+    $('consequenceLines').appendChild(li);
+  }
+  $('consequenceBox').className = 'consequence ' + (c.changed ? 'blocked' : 'ok');
+  return c;
+}
+function syncTableDeltas() {
+  document.querySelectorAll('#priceRows tr').forEach(tr => {
+    const input = tr.querySelector('input');
+    const cell = tr.querySelector('.delta');
+    if (!input || !cell) return;
+    const signed = Number(input.dataset.signed);
+    const edited = input.value === '' ? NaN : Number(input.value);
+    const changed = !Number.isFinite(edited) || edited !== signed;
+    tr.classList.toggle('changed', changed);
+    if (!changed) { cell.textContent = '—'; cell.className = 'delta'; }
+    else if (!Number.isFinite(edited)) { cell.textContent = 'not a number'; cell.className = 'delta up'; }
+    else {
+      const d = edited - signed;
+      cell.textContent = `${d > 0 ? '+' : ''}${fmtUsd(d).replace('$-', '-$')} (${fmtPct(signed ? d / signed * 100 : NaN)})`;
+      cell.className = 'delta ' + (d > 0 ? 'up' : 'down');
+    }
+  });
+}
+function onTableEdit() {
+  if (!originalText) return;
+  $('payload').value = JSON.stringify(editedCopyFromTable(), null, 2);
+  syncTableDeltas();
+  renderConsequence();
+}
+function renderPriceTable(signed) {
+  const fresh = signed.payload.offers.find(o => o.id === FRESH);
+  const rows = [
+    { kind: 'offer', label: `Offer ${FRESH} (approval price)`, signed: fresh.price_usd },
+    ...signed.payload.dataset.rows.map(r => ({ kind: 'row', symbol: r.symbol, label: `${r.symbol} dataset price`, signed: r.price_usd })),
+  ];
+  $('priceRows').innerHTML = rows.map(r => `<tr>
+    <td>${r.label}</td>
+    <td class="num">${fmtUsd(r.signed)}</td>
+    <td class="num"><input type="number" step="any" min="0" value="${r.signed}"
+      data-kind="${r.kind}" ${r.symbol ? `data-symbol="${r.symbol}"` : ''}
+      data-signed="${r.signed}" aria-label="Edit ${r.label}"></td>
+    <td class="num delta">—</td></tr>`).join('');
+  document.querySelectorAll('#priceRows input').forEach(input =>
+    input.addEventListener('input', onTableEdit));
+}
 async function initPayload() {
   try {
     const signed = await loadSigned(SELLER);
+    originalSigned = signed;
     originalText = JSON.stringify(signed, null, 2);
     $('payload').value = originalText;
+    renderPriceTable(signed);
+    renderConsequence();
     const fresh = signed.payload.offers.find(o => o.id === FRESH);
     if (fresh) { $('factOffer').textContent = '$' + fresh.price_usd; $('factValid').textContent = fresh.valid_until.slice(0, 10); }
     $('factSeller').textContent = signed.payload.seller_id;
@@ -495,11 +641,11 @@ $('runBtn').onclick = () => runVerify(Number($('budget').value) || 10);
 $('rejectBtn').onclick = () => { $('budget').value = 1; runVerify(1); $('verdictCard').scrollIntoView({ behavior: 'instant', block: 'center' }); };
 $('consentDecline').onclick = () => {
   $('northwindResult').className = 'tamper-result blocked';
-  $('northwindResult').textContent = 'BLOCKED: consent declined. The external seller was not contacted.';
+  $('northwindResult').textContent = 'BLOCKED: consent declined. The jsDelivr origin was not contacted.';
 };
 $('consentBtn').onclick = async () => {
   grantPeerConsent('northwind-seller');
-  $('northwindResult').textContent = 'Fetching signed offers from the external origin…';
+  $('northwindResult').textContent = 'Fetching Northwind signed offers from jsDelivr (same-team demo seller)…';
   try {
     const fetched = await fetchOffers('northwind-seller');
     if (!fetched.ok) throw new Error(fetched.reason || 'fetch failed');
@@ -508,7 +654,7 @@ $('consentBtn').onclick = async () => {
     $('northwindResult').textContent = (v.ok
       ? 'VERIFIED: Northwind $7 offer signature, hash, schema, expiry and budget all pass.'
       : v.decision + ': ' + v.reason)
-      + (fetched.remote_error ? ' Source note: remote fetch failed (' + fetched.remote_error + '); same-origin fallback used for this run.' : ' Source: external origin.');
+      + (fetched.remote_error ? ' Source note: remote fetch failed (' + fetched.remote_error + '); same-origin fallback used for this run.' : ' Source: jsDelivr CDN origin (separate origin, same team).');
   } catch (e) {
     $('northwindResult').className = 'tamper-result blocked';
     $('northwindResult').textContent = 'BLOCKED: ' + e.message;
@@ -516,16 +662,19 @@ $('consentBtn').onclick = async () => {
 };
 $('tamperBtn').onclick = async () => {
   if (!originalText) await initPayload();
-  try {
-    const copy = JSON.parse(originalText);
-    copy.payload.dataset.rows[0].price_usd += 1; // change one number after signing
-    $('payload').value = JSON.stringify(copy, null, 2);
-  } catch { /* payload load failure already shown */ }
+  // Raise the approval price 10x in the table: $9 signed -> $90 edited.
+  const offerInput = document.querySelector('#priceRows input[data-kind="offer"]');
+  if (offerInput) {
+    offerInput.value = Number(offerInput.dataset.signed) * 10;
+    onTableEdit();
+  }
   await verifyEditedCopy(true);
 };
 $('verifyCopyBtn').onclick = () => verifyEditedCopy(false);
+$('payload').addEventListener('input', () => renderConsequence());
 $('restoreBtn').onclick = () => {
   $('payload').value = originalText;
+  if (originalSigned) { renderPriceTable(originalSigned); renderConsequence(); }
   $('tamperResult').className = 'tamper-result';
   $('tamperResult').textContent = 'Original restored. Verify this copy to see it pass, or change a number first.';
   setVerdict('NOT RUN', '', 'Original payload restored.', 'Run the guided demo or tamper with the copy below.', []);
